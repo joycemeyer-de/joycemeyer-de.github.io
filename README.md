@@ -1,0 +1,92 @@
+# Joyce Meyer Deutsch (`joycemeyer-de.github.io`)
+
+Automated, zero-dependency, German-language (`de`, LTR) static web platform for GitHub Pages (`*.github.io`).  
+All content is synchronized directly from official German Joyce Meyer Ministries sources ([joyce-meyer.de](https://www.joyce-meyer.de/) and [`@JoyceMeyerDeutsch`](https://www.youtube.com/@JoyceMeyerDeutsch)) into a build-time SQLite database (`node:sqlite` + FTS5) and compiled into fast static HTML pages — **with no admin dashboard and no always-on backend server**.
+
+> **Disclaimer:** This is an independent, non-commercial German archive and web project. It is not officially affiliated with or endorsed by Joyce Meyer Ministries.
+
+---
+
+<!-- AUTO-README-SNAPSHOT-START -->
+## Current Snapshot (`2026-12-20`)
+
+| Metric | Value |
+| :--- | ---: |
+| **Static HTML Pages Generated** | **722** |
+| **Daily Devotionals** | **300** |
+| **Articles & Reading Plans** | **14** |
+| **YouTube Videos & Shorts (`@JoyceMeyerDeutsch`)** | **263** (216 Videos + 47 Shorts) |
+| **Unified Thematic Categories** | **9** |
+| **German Bible Books Indexed** | **66** (`LUT2017`, `NLB`, `NGU2011`, `HFA` via Bible.com) |
+| **Client Search Index Entries** | **577** |
+| **Public API Endpoints (`v1`)** | **11** (`/api/v1/*.json` + OpenAPI 3.1 + Live Tester at `/api/`) |
+| **Runtime npm Dependencies** | **0** (Node.js 22.5+/24/26 native `node:sqlite` & `node:test`) |
+<!-- AUTO-README-SNAPSHOT-END -->
+
+---
+
+## Key Features
+
+- **100% German UI (`lang="de" dir="ltr"`):** Warm Light & Dark Mode using CSS Logical Properties, inline SVG icon library, locally self-hosted `Inter-Variable.woff2` (zero Google Fonts / zero third-party analytics), KPI hero strip, reading progress bar, back-to-top button, German date formatting, responsive mobile/tablet drawer with live search, and footer language switcher (`DE` · `EN` · `FA`).
+- **Automated Content Pipeline:** Synchronizes official German daily devotionals (`joyce_andacht`) and reading plans (`joyce_leseplan`) directly via `joyce-meyer.de/wp-json/wp/v2/` as well as YouTube videos & Shorts from `@JoyceMeyerDeutsch` — with SHA-256 deduplication, XSS sanitization, YouTube boilerplate cleanup, automatic 9-category classification, and German Bible reference extraction.
+- **Daily Inspiration & Verse of the Day (`Bibelvers des Tages`):** Rolling 7-day Daily Inspiration with anti-repeat protection plus daily sync of the official **Bible.com Verse of the Day** (`syncBibleComVerseOfTheDay()`) and `Europe/Berlin` midnight switching.
+- **Global German Search (`/search/` + Live Dropdown):** Instant autocomplete dropdown under desktop, mobile/tablet drawer, and search inputs with umlaut- and `ß`-tolerant matching (`ä`/`ae`/`a`, `ö`/`oe`/`o`, `ü`/`ue`/`u`, `ß`/`ss`), type/category filters, and sorting.
+- **Bible.com Integration & License Gate (`/bible/`):** Translation Selector (`LUT2017`, `NLB`, `NGU2011`, `HFA`), all 66 Old and New Testament Bible books with live book filter and chapter links, Bible Modal, and strict copyright gating (no unlicensed full Bible text is ever stored or rendered).
+- **Official German Resources (`/resources/`):** Dedicated pages for **Reading Plans** (`/reading-plans/`), **Podcasts & Audio** (`/podcasts/`), **E-Books & Study Guides** (`/ebooks/`), and **TV & Broadcasts** (`/tv-schedule/`).
+- **Privacy & Cookies:** GDPR-oriented Cookie Consent Manager plus a **Two-Click YouTube privacy wall** (`youtube-nocookie.com` loaded only after user consent).
+- **Public Read-Only JSON API (`/api/v1/` & `/api/`):** Versioned static JSON endpoints (`meta`, `daily`, `devotionals`, `posts`, `videos`, `categories`, `resources`, `bible/translations`, `bible/books`, `search-index`, `openapi.json`) with a built-in interactive Live API Tester at `/api/`.
+- **Accessible Modal System:** Video, Devotional, Article, and Bible modals with `dvh` mobile-safe scrollbars, `Escape` closing, focus trapping, and instant YouTube stop on close.
+
+---
+
+## Quick Start (Local Testing)
+
+Requires **Node.js >= 22.5** (built-in `node:sqlite` and `node:test`).
+
+```bash
+# 1. Run SQLite migrations, sync official German sources, and generate dist/
+npm run build:all
+
+# 2. Run automated unit, integration, security, and static build tests
+npm test
+
+# 3. Start local preview server on http://127.0.0.1:4173
+npm run preview
+```
+
+For an offline build from cached archives:
+```bash
+SKIP_LIVE_FETCH=1 npm run sync && npm run build
+```
+
+---
+
+## GitHub & GitHub Pages Configuration
+
+This repository is deployed automatically to **`https://joycemeyer-de.github.io/`** using the following GitHub setup:
+
+1. **Self-Contained Official Sync (No External Tokens Needed):**
+   - `joycemeyer-de.github.io` syncs directly from public official German sources (`joyce-meyer.de` and `@JoyceMeyerDeutsch`) — no separate upstream repository or `CONTENT_REPO_TOKEN` secret is required.
+2. **GitHub Organization (`joycemeyer-de`):**
+   - Hosted under the GitHub Organization [`joycemeyer-de`](https://github.com/joycemeyer-de) as `joycemeyer-de.github.io` so GitHub Pages serves the site directly at `https://joycemeyer-de.github.io/` (`BASE_PATH=""`).
+3. **Pages Build and Deployment (`Source: GitHub Actions`):**
+   - Configured **Settings → Pages → Build and deployment → Source** to **GitHub Actions** with **Enforce HTTPS** enabled.
+   - `.github/workflows/sync-and-deploy.yml` runs automatically twice daily (`08:15` and `20:15 UTC`), on `workflow_dispatch`, and on every `push` to `main` — running SQLite migrations, official content sync, static generation, `npm test`, and automatic `README.md` / archive persistence before deploying the `dist/` artifact.
+
+---
+
+## Project Documentation (`.agent/`)
+
+All engineering, architecture, database, copyright, testing, and deployment docs live under [`.agent/`](./.agent/):
+- [`.agent/PLAN.md`](./.agent/PLAN.md) — Master development plan
+- [`.agent/TASKS.md`](./.agent/TASKS.md) — Phase-by-phase task checklist
+- [`.agent/architecture/ARCHITECTURE.md`](./.agent/architecture/ARCHITECTURE.md) — Static Site Generator architecture
+- [`.agent/architecture/DATABASE.md`](./.agent/architecture/DATABASE.md) — Build-time SQLite & FTS5 schema
+- [`.agent/architecture/DESIGN_SYSTEM.md`](./.agent/architecture/DESIGN_SYSTEM.md) — Design tokens & UI components
+- [`.agent/specs/BIBLE_AND_COPYRIGHT.md`](./.agent/specs/BIBLE_AND_COPYRIGHT.md) — `LUT2017`/`NLB`/`NGU2011`/`HFA` licensing & copyright governance
+- [`.agent/specs/SECURITY_AND_PRIVACY.md`](./.agent/specs/SECURITY_AND_PRIVACY.md) — CSP, XSS/SQLi protection, Cookie Consent
+- [`.agent/specs/SEO_AND_PERFORMANCE.md`](./.agent/specs/SEO_AND_PERFORMANCE.md) — German SEO, JSON-LD, Core Web Vitals
+- [`.agent/specs/PUBLIC_API.md`](./.agent/specs/PUBLIC_API.md) — Public static JSON API `v1` & OpenAPI 3.1 specification
+- [`.agent/ops/AUTOMATION.md`](./.agent/ops/AUTOMATION.md) — Sync pipeline & GitHub Actions workflows
+- [`.agent/ops/TESTING.md`](./.agent/ops/TESTING.md) — Automated & manual QA guide
+- [`.agent/ops/DEPLOYMENT.md`](./.agent/ops/DEPLOYMENT.md) — GitHub Pages & Deployment setup

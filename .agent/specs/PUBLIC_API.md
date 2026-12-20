@@ -1,0 +1,16 @@
+# Public Static JSON API (`v1`) — `joycemeyer-de.github.io`
+
+All endpoints are static, read-only JSON files served under `/api/v1/` with an interactive Live API Explorer at `/api/`.
+
+## Endpoints
+- `/api/v1/meta.json` — API version, language (`de`), `readOnly: true`, generation timestamp, and content counts.
+- `/api/v1/daily.json` — 7-day rolling Daily Inspiration and Verse of the Day windows.
+- `/api/v1/devotionals.json` — German daily devotionals list.
+- `/api/v1/posts.json` — German articles and reading plans list.
+- `/api/v1/videos.json` — `@JoyceMeyerDeutsch` YouTube videos and Shorts.
+- `/api/v1/categories.json` — 9 thematic German categories.
+- `/api/v1/resources.json` — Official German reading plans, podcasts, ebooks, and TV schedule.
+- `/api/v1/bible/translations.json` — German Bible translations and license status.
+- `/api/v1/bible/books.json` — 66 German Bible books with USFM codes.
+- `/api/v1/search-index.json` — Normalized client search index.
+- `/api/v1/openapi.json` — OpenAPI 3.1.0 specification.

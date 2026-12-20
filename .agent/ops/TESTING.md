@@ -1,0 +1,9 @@
+# Testing & Quality Assurance — `joycemeyer-de.github.io`
+
+## Automated Test Suite (`npm test`)
+Uses Node.js built-in `node --test tests/*.test.mjs`:
+1. **`textNormalizer`:** Verifies German lowercase, umlaut/ß folding (`ä->ae/a`, `ö->oe/o`, `ü->ue/u`, `ß->ss`), and German date formatting.
+2. **`bibleParser`:** Verifies German Bible reference extraction (`Johannes 3,16`, `Psalm 68,6-7`, `1. Korinther 12,1-11`) and `bible.com/de/bible/...` URLs.
+3. **`categorizer`:** Verifies metadata priority and weighted German keyword classification across all 9 categories.
+4. **`sanitizeTextToHtml`:** Verifies XSS `<script>` stripping and official `joyce-meyer.de` link formatting.
+5. **End-to-End Pipeline:** Runs SQLite migrations, idempotent sync, FTS5 search, strict Bible license gate (`licensed_text_local IS NULL`), 7-day daily engine (`Europe/Berlin`), and full static build verification (`index.html`, `404.html`, `sitemap.xml`, `robots.txt`, `.nojekyll`, `/api/v1/*.json`, `/resources/`, `/reading-plans/`, `/podcasts/`, `/ebooks/`, `/tv-schedule/`).
