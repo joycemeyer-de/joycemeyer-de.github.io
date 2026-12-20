@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-20T10:46:08.141Z",
+  "syncedAt": "2026-12-20T23:37:48.961Z",
   "readingPlans": [
     {
       "title": "🎄🎁✨ 4 Geschenke von Gott für dich",
@@ -74,30 +74,25 @@
   ],
   "podcasts": [
     {
-      "title": "Audio-Podcasts – Das Leben genießen",
+      "title": "Audio-Podcasts",
       "url": "https://www.joyce-meyer.de/fuer-dich/audio-podcasts/",
-      "subtitle": "Offizielle deutsche Predigten und Audio-Podcasts von Joyce Meyer auf joyce-meyer.de."
+      "subtitle": "Offizieller deutscher Podcast auf joyce-meyer.de"
     },
     {
-      "title": "Gedanken tanken – Kurze Audio-Impulse",
+      "title": "Gedanken tanken",
       "url": "https://www.joyce-meyer.de/gedanken-tanken/",
-      "subtitle": "Ermutigende geistliche Impulse für zwischendurch auf joyce-meyer.de."
-    },
-    {
-      "title": "Tägliche Andacht von Joyce Meyer",
-      "url": "https://www.joyce-meyer.de/fuer-dich/taegliche-andacht-von-joyce-meyer/",
-      "subtitle": "Tägliche biblische Ermutigungen zum Lesen und Anhören auf joyce-meyer.de."
+      "subtitle": "Offizieller deutscher Podcast auf joyce-meyer.de"
     }
   ],
   "ebooks": [
     {
-      "title": "Endlich Ängste überwinden",
-      "url": "https://www.joyce-meyer.de/alltagsratgeber/endlich-aengste-ueberwinden/",
+      "title": "Du bist geliebt!",
+      "url": "https://www.joyce-meyer.de/alltagsratgeber/du-bist-geliebt-valentinstag/",
       "subtitle": "Kostenloser Alltagsratgeber & Studienhilfe auf joyce-meyer.de"
     },
     {
-      "title": "Du bist geliebt!",
-      "url": "https://www.joyce-meyer.de/alltagsratgeber/du-bist-geliebt-valentinstag/",
+      "title": "Endlich Ängste überwinden!",
+      "url": "https://www.joyce-meyer.de/alltagsratgeber/endlich-aengste-ueberwinden/",
       "subtitle": "Kostenloser Alltagsratgeber & Studienhilfe auf joyce-meyer.de"
     },
     {
@@ -133,6 +128,11 @@
     {
       "title": "Bibellesen leicht gemacht",
       "url": "https://www.joyce-meyer.de/alltagsratgeber/bibellesen-leicht-gemacht/",
+      "subtitle": "Kostenloser Alltagsratgeber & Studienhilfe auf joyce-meyer.de"
+    },
+    {
+      "title": "Christliche Feiertage und ihre Bedeutung",
+      "url": "https://www.joyce-meyer.de/alltagsratgeber/christliche-feiertage-und-ihre-bedeutung/",
       "subtitle": "Kostenloser Alltagsratgeber & Studienhilfe auf joyce-meyer.de"
     }
   ],
