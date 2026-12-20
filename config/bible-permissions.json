@@ -1,0 +1,82 @@
+[
+  {
+    "code": "LUT2017",
+    "nameLocal": "Lutherbibel 2017",
+    "nameEn": "Luther Bible 2017",
+    "publisher": "Deutsche Bibelgesellschaft",
+    "rightsHolder": "Deutsche Bibelgesellschaft",
+    "youversionVersionId": "157",
+    "bibleComUrl": "https://www.bible.com/de/versions/157-lut2017",
+    "isDefault": true,
+    "isActive": true,
+    "permission": {
+      "licenseType": "Proprietary — Written Permission Required",
+      "status": "permission_required",
+      "allowFullTextDisplay": false,
+      "allowSqliteStorage": false,
+      "allowSearchIndexing": false,
+      "requiredCopyrightText": "Lutherbibel, revidiert 2017, © 2016 Deutsche Bibelgesellschaft, Stuttgart.",
+      "copyrightTextLocal": "Lutherbibel 2017 (LUT2017), © Deutsche Bibelgesellschaft. Ohne schriftliche Verlagsgenehmigung werden ausschließlich Bibelstellenverweise und direkte Links zu Bible.com angezeigt."
+    }
+  },
+  {
+    "code": "NLB",
+    "nameLocal": "Neues Leben. Die Bibel",
+    "nameEn": "Neues Leben Bibel",
+    "publisher": "SCM R.Brockhaus",
+    "rightsHolder": "SCM R.Brockhaus",
+    "youversionVersionId": "877",
+    "bibleComUrl": "https://www.bible.com/de/versions/877-nlb",
+    "isDefault": false,
+    "isActive": true,
+    "permission": {
+      "licenseType": "Proprietary — Written Permission Required",
+      "status": "permission_required",
+      "allowFullTextDisplay": false,
+      "allowSqliteStorage": false,
+      "allowSearchIndexing": false,
+      "requiredCopyrightText": "Neues Leben. Die Bibel, © SCM R.Brockhaus im Verlag SCM Verlagsgruppe GmbH, Witten.",
+      "copyrightTextLocal": "Neues Leben. Die Bibel (NLB), © SCM R.Brockhaus. Aktuell werden ausschließlich Bibelstellenverweise und direkte Links zu Bible.com bereitgestellt."
+    }
+  },
+  {
+    "code": "NGU2011",
+    "nameLocal": "Neue Genfer Übersetzung",
+    "nameEn": "New Geneva Translation",
+    "publisher": "Genfer Bibelgesellschaft",
+    "rightsHolder": "Genfer Bibelgesellschaft",
+    "youversionVersionId": "108",
+    "bibleComUrl": "https://www.bible.com/de/versions/108-ngu2011",
+    "isDefault": false,
+    "isActive": true,
+    "permission": {
+      "licenseType": "Proprietary — Written Permission Required",
+      "status": "permission_required",
+      "allowFullTextDisplay": false,
+      "allowSqliteStorage": false,
+      "allowSearchIndexing": false,
+      "requiredCopyrightText": "Neue Genfer Übersetzung (NGÜ), © Genfer Bibelgesellschaft.",
+      "copyrightTextLocal": "Neue Genfer Übersetzung (NGU2011), © Genfer Bibelgesellschaft. Aktuell werden ausschließlich Bibelstellenverweise und direkte Links zu Bible.com angezeigt."
+    }
+  },
+  {
+    "code": "HFA",
+    "nameLocal": "Hoffnung für alle",
+    "nameEn": "Hoffnung für alle",
+    "publisher": "Biblica",
+    "rightsHolder": "Biblica, Inc.",
+    "youversionVersionId": "73",
+    "bibleComUrl": "https://www.bible.com/de/versions/73-hfa",
+    "isDefault": false,
+    "isActive": true,
+    "permission": {
+      "licenseType": "Proprietary — Written Permission Required",
+      "status": "permission_required",
+      "allowFullTextDisplay": false,
+      "allowSqliteStorage": false,
+      "allowSearchIndexing": false,
+      "requiredCopyrightText": "Hoffnung für alle®, Copyright © 1983, 1996, 2002, 2015 by Biblica, Inc.®",
+      "copyrightTextLocal": "Hoffnung für alle® (HFA), © Biblica, Inc. Aktuell werden ausschließlich Bibelstellenverweise und direkte Links zu Bible.com bereitgestellt."
+    }
+  }
+]

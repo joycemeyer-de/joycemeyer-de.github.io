@@ -1,0 +1,26 @@
+{
+  "siteName": "Joyce Meyer Deutsch",
+  "siteTagline": "Unabhängiges deutsches Archiv für tägliche Andachten, Videos und biblische Ermutigungen",
+  "siteDescription": "Eine übersichtliche und regelmäßig aktualisierte Sammlung deutschsprachiger Andachten, YouTube-Videos, Lesepläne und Bibelstellen von Joyce Meyer mit Hell- und Dunkelmodus.",
+  "language": "de",
+  "locale": "de_DE",
+  "direction": "ltr",
+  "timezone": "Europe/Berlin",
+  "siteUrl": "https://joycemeyer-de.github.io",
+  "basePath": "",
+  "websiteRepo": "https://github.com/joycemeyer-de/joycemeyer-de.github.io",
+  "youtubeChannelUrl": "https://www.youtube.com/@JoyceMeyerDeutsch",
+  "youtubeChannelId": "UCTMS7rn-M32wTp2pamzJxdQ",
+  "facebookUrl": "https://www.facebook.com/joycemeyerdeutschland/",
+  "instagramUrl": "https://www.instagram.com/joycemeyergermany/",
+  "pinterestUrl": "https://www.pinterest.de/joycemeyerDE/",
+  "officialSiteUrl": "https://www.joyce-meyer.de/",
+  "officialDevotionalsUrl": "https://www.joyce-meyer.de/fuer-dich/taegliche-andacht-von-joyce-meyer/",
+  "contactEmail": "info@joycemeyer-de.example",
+  "pagination": {
+    "devotionalsPerPage": 12,
+    "postsPerPage": 12,
+    "videosPerPage": 12,
+    "searchPerPage": 12
+  }
+}

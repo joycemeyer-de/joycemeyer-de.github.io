@@ -1,0 +1,1609 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { openDatabase } from '../../db/database.mjs';
+import { escapeHtml } from '../sync/sourceAdapter.mjs';
+import { buildSearchableGerman, formatGermanDate } from '../sync/textNormalizer.mjs';
+import { buildBibleComUrl } from '../sync/bibleParser.mjs';
+import { formatDateInTimezone } from '../sync/dailySelector.mjs';
+import { loadCachedResources } from '../sync/resourcesSync.mjs';
+import {
+  renderLayout,
+  renderContentCard,
+  renderTranslationSelector,
+  renderPagination,
+  renderDateBadge,
+  withBase,
+  contentUrl,
+  CONTENT_TYPE_LABELS,
+} from './templates.mjs';
+import { renderIcon } from './icons.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT_DIR = path.resolve(__dirname, '../..');
+const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
+const DIST_DIR = path.join(ROOT_DIR, 'dist');
+const CONFIG_DIR = path.join(ROOT_DIR, 'config');
+
+function copyDirRecursive(src, dest) {
+  if (!fs.existsSync(src)) return;
+  fs.mkdirSync(dest, { recursive: true });
+  for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    const srcPath = path.join(src, entry.name);
+    const destPath = path.join(dest, entry.name);
+    if (entry.isDirectory()) {
+      copyDirRecursive(srcPath, destPath);
+    } else {
+      fs.copyFileSync(srcPath, destPath);
+    }
+  }
+}
+
+function renderBibleRefsChips(refs) {
+  if (!refs || refs.length === 0) return '';
+  return `
+    <div style="margin-top:1.5rem;">
+      <h2 style="font-size:1rem;margin:0 0 0.6rem;">Genannte Bibelstellen:</h2>
+      <div class="bible-ref-chips">
+        ${refs
+          .map(
+            (r) => `
+          <button type="button" class="bible-ref-chip"
+            data-open-bible-modal
+            data-ref-display="${escapeHtml(r.display_local)}"
+            data-ref-path="${escapeHtml(r.bible_com_path)}">
+            ${renderIcon('bible', 14)} ${escapeHtml(r.display_local)}
+          </button>
+        `
+          )
+          .join('')}
+      </div>
+    </div>
+  `;
+}
+
+export function buildStaticSite(options = {}) {
+  const siteConfigBase = JSON.parse(fs.readFileSync(path.join(CONFIG_DIR, 'site.json'), 'utf8'));
+  const siteConfig = {
+    ...siteConfigBase,
+    basePath: options.basePath ?? process.env.BASE_PATH ?? siteConfigBase.basePath ?? '',
+    siteUrl: options.siteUrl ?? process.env.SITE_URL ?? siteConfigBase.siteUrl,
+  };
+
+  const outDir = options.distDir || DIST_DIR;
+  const db = openDatabase(options.dbPath);
+  const basePath = siteConfig.basePath || '';
+
+  try {
+    const categories = db
+      .prepare(`
+        SELECT cat.*, COUNT(DISTINCT c.id) AS item_count
+        FROM categories cat
+        LEFT JOIN content_categories cc ON cc.category_id = cat.id
+        LEFT JOIN contents c ON c.id = cc.content_id AND c.status = 'published'
+        GROUP BY cat.id
+        ORDER BY cat.sort_order ASC
+      `)
+      .all();
+    const translations = db
+      .prepare(`
+        SELECT bt.*, bp.status, bp.allow_full_text_display, bp.copyright_text_local, bp.required_copyright_text, bp.license_type
+        FROM bible_translations bt
+        LEFT JOIN bible_permissions bp ON bp.translation_code = bt.code
+        WHERE bt.is_active = 1
+        ORDER BY bt.is_default DESC, bt.code ASC
+      `)
+      .all();
+
+    const defaultTranslation = translations.find((t) => t.is_default) || translations[0];
+    const versionIdMap = Object.fromEntries(translations.map((t) => [t.code, t.youversion_version_id]));
+    const versionIdMapJson = JSON.stringify(versionIdMap);
+
+    const allContents = db
+      .prepare(`
+        SELECT
+          c.*,
+          vm.youtube_video_id, vm.kind AS video_kind, vm.duration_seconds, vm.duration_text,
+          vm.view_count, vm.playlist_title, vm.playlist_id,
+          cp.copyright_notice_local, cp.source_url AS copyright_source_url
+        FROM contents c
+        LEFT JOIN video_metadata vm ON vm.content_id = c.id
+        LEFT JOIN copyright_permissions cp ON cp.id = c.copyright_permission_id
+        WHERE c.status = 'published'
+        ORDER BY c.published_at DESC, c.id DESC
+      `)
+      .all();
+
+    const catsByContentId = new Map();
+    for (const row of db
+      .prepare(`
+        SELECT cc.content_id, cat.id, cat.slug, cat.name_local, cat.icon
+        FROM content_categories cc
+        INNER JOIN categories cat ON cat.id = cc.category_id
+        ORDER BY cc.confidence DESC
+      `)
+      .all()) {
+      if (!catsByContentId.has(row.content_id)) catsByContentId.set(row.content_id, []);
+      catsByContentId.get(row.content_id).push(row);
+    }
+
+    const refsByContentId = new Map();
+    for (const row of db
+      .prepare(`
+        SELECT cbr.content_id, br.*
+        FROM content_bible_references cbr
+        INNER JOIN bible_references br ON br.id = cbr.bible_reference_id
+        ORDER BY br.id ASC
+      `)
+      .all()) {
+      if (!refsByContentId.has(row.content_id)) refsByContentId.set(row.content_id, []);
+      refsByContentId.get(row.content_id).push(row);
+    }
+
+    for (const item of allContents) {
+      item.categories = catsByContentId.get(item.id) || [];
+      item.bibleRefs = refsByContentId.get(item.id) || [];
+    }
+
+    const contentById = new Map(allContents.map((c) => [c.id, c]));
+    const devotionals = allContents.filter((c) => c.content_type === 'devotional');
+    const posts = allContents.filter((c) => c.content_type === 'post' || c.content_type === 'article');
+    const videos = allContents.filter((c) => c.content_type === 'video' || c.content_type === 'short');
+
+    const dailyHighlightsRows = db.prepare('SELECT * FROM daily_highlights ORDER BY highlight_date ASC').all();
+    const dailyVersesRows = db
+      .prepare(`
+        SELECT dv.*, br.ref_key, br.book_code, br.book_name_local, br.chapter, br.verse_start, br.verse_end, br.display_local, br.bible_com_path
+        FROM daily_bible_verses dv
+        INNER JOIN bible_references br ON br.id = dv.bible_reference_id
+        ORDER BY dv.verse_date ASC
+      `)
+      .all();
+
+    const todayIso = formatDateInTimezone(new Date(), siteConfig.timezone);
+    const todayHighlightRow =
+      dailyHighlightsRows.find((r) => r.highlight_date === todayIso) || dailyHighlightsRows[0];
+    const todayHighlight = todayHighlightRow
+      ? contentById.get(todayHighlightRow.content_id) || devotionals[0] || allContents[0]
+      : devotionals[0] || allContents[0];
+
+    const todayVerseRow =
+      dailyVersesRows.find((r) => r.verse_date === todayIso) || dailyVersesRows[0] || null;
+
+    const bibleBooks = JSON.parse(fs.readFileSync(path.join(CONFIG_DIR, 'bible-books.json'), 'utf8'));
+    const allRefs = db.prepare('SELECT * FROM bible_references ORDER BY book_code ASC, chapter ASC').all();
+    const refsByBook = new Map();
+    for (const r of allRefs) {
+      if (!refsByBook.has(r.book_code)) refsByBook.set(r.book_code, []);
+      refsByBook.get(r.book_code).push(r);
+    }
+
+    const resourcesData = loadCachedResources();
+
+    // Clean & copy static assets
+    fs.rmSync(outDir, { recursive: true, force: true });
+    fs.mkdirSync(outDir, { recursive: true });
+    copyDirRecursive(PUBLIC_DIR, outDir);
+
+    const sitemapRoutes = [];
+    let totalPages = 0;
+
+    function writePage(route, html) {
+      const cleanRoute = route.startsWith('/') ? route : `/${route}`;
+      const filePath =
+        cleanRoute === '/'
+          ? path.join(outDir, 'index.html')
+          : cleanRoute.endsWith('.html')
+          ? path.join(outDir, cleanRoute.slice(1))
+          : path.join(outDir, cleanRoute.slice(1), 'index.html');
+      fs.mkdirSync(path.dirname(filePath), { recursive: true });
+      fs.writeFileSync(filePath, html, 'utf8');
+      if (!cleanRoute.endsWith('404.html')) {
+        sitemapRoutes.push(cleanRoute);
+      }
+      totalPages += 1;
+    }
+
+    function writeJson(relPath, data) {
+      const filePath = path.join(outDir, relPath.replace(/^\/+/, ''));
+      fs.mkdirSync(path.dirname(filePath), { recursive: true });
+      fs.writeFileSync(filePath, JSON.stringify(data), 'utf8');
+    }
+
+    // Client JSON data files
+    const dailyHighlightsMap = {};
+    for (const row of dailyHighlightsRows) {
+      const item = contentById.get(row.content_id);
+      if (!item) continue;
+      dailyHighlightsMap[row.highlight_date] = {
+        slug: item.slug,
+        title: item.title,
+        description: item.description,
+        url: contentUrl('', item),
+        dateDisplay: formatGermanDate(item.published_at).formatted,
+      };
+    }
+    if (todayHighlight) {
+      dailyHighlightsMap._fallback = {
+        slug: todayHighlight.slug,
+        title: todayHighlight.title,
+        description: todayHighlight.description,
+        url: contentUrl('', todayHighlight),
+        dateDisplay: formatGermanDate(todayHighlight.published_at).formatted,
+      };
+    }
+    writeJson('/data/daily-highlights.json', dailyHighlightsMap);
+
+    const dailyVersesMap = {};
+    for (const row of dailyVersesRows) {
+      dailyVersesMap[row.verse_date] = {
+        refKey: row.ref_key,
+        displayLocal: row.display_local,
+        bibleComPath: row.bible_com_path,
+        bibleComUrl: buildBibleComUrl(
+          defaultTranslation.youversion_version_id,
+          row.book_code,
+          row.chapter,
+          row.verse_start,
+          row.verse_end
+        ),
+      };
+    }
+    if (todayVerseRow) {
+      dailyVersesMap._fallback = dailyVersesMap[todayVerseRow.verse_date];
+    }
+    writeJson('/data/daily-verses.json', dailyVersesMap);
+    writeJson('/data/bible-translations.json', translations);
+
+    const searchIndex = allContents.map((item) => ({
+      id: item.id,
+      type: item.content_type,
+      title: item.title,
+      description: item.description,
+      date: item.published_at,
+      dateDisplay: formatGermanDate(item.published_at).shortDate,
+      url: contentUrl('', item),
+      categories: item.categories.map((c) => c.slug),
+      categoryNames: item.categories.map((c) => c.name_local),
+      tNorm: buildSearchableGerman(item.title),
+      dNorm: buildSearchableGerman(`${item.description} ${item.body_markdown}`),
+      cNorm: buildSearchableGerman(item.categories.map((c) => c.name_local).join(' ')),
+      rNorm: buildSearchableGerman(item.bibleRefs.map((r) => r.display_local).join(' ')),
+    }));
+    writeJson('/data/search-index.json', searchIndex);
+
+    // 1. HOME PAGE (/)
+    const featuredDevotionals = devotionals.slice(0, 6);
+    const latestVideos = videos.slice(0, 6);
+    const heroFeatured = devotionals[0] || allContents[0] || null;
+    const homeHtml = renderLayout({
+      siteConfig,
+      title: '',
+      canonicalPath: '/',
+      activeNav: 'home',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: siteConfig.siteName,
+        url: siteConfig.siteUrl,
+        inLanguage: 'de-DE',
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: `${siteConfig.siteUrl}/search/?q={search_term_string}`,
+          'query-input': 'required name=search_term_string',
+        },
+      },
+      bodyHtml: `
+        <section class="hero-section">
+          <div class="container hero-grid">
+            <div>
+              <span class="badge badge-accent">${renderIcon('sparkles', 14)} Willkommen bei Joyce Meyer Deutsch</span>
+              <h1 class="hero-title"><span class="gradient-text">Tägliche Andachten, Videos</span> und biblische Ermutigung auf Deutsch</h1>
+              <p class="hero-lead">${escapeHtml(siteConfig.siteDescription)}</p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="${withBase(basePath, '/devotionals/')}">${renderIcon('devotional', 16)} Tägliche Andachten lesen</a>
+                <a class="btn btn-secondary" href="${withBase(basePath, '/videos/')}">${renderIcon('video', 16)} Videos ansehen (${videos.length})</a>
+                <a class="btn btn-ghost" href="${withBase(basePath, '/bible/')}">${renderIcon('bible', 16)} Bibelstellen-Index</a>
+              </div>
+              <div class="hero-kpis" aria-label="Statistiken">
+                <div class="kpi-tile"><span class="kpi-value" data-live-stat="devotionals">${devotionals.length}</span><span class="kpi-label">Tägliche Andachten</span></div>
+                <div class="kpi-tile"><span class="kpi-value" data-live-stat="videos">${videos.length}</span><span class="kpi-label">Videos &amp; Shorts</span></div>
+                <div class="kpi-tile"><span class="kpi-value" data-live-stat="categories">${categories.length}</span><span class="kpi-label">Themenbereiche</span></div>
+                <div class="kpi-tile"><span class="kpi-value" data-live-stat="bibleBooks">${bibleBooks.length}</span><span class="kpi-label">Bücher der Bibel</span></div>
+              </div>
+            </div>
+            ${
+              heroFeatured
+                ? `
+              <article class="hero-featured-card">
+                <div class="card-meta" style="margin-bottom:0.5rem;">
+                  <span class="badge">Empfohlene Andacht</span>
+                  ${renderDateBadge(heroFeatured.published_at)}
+                </div>
+                <h2 style="margin:0 0 0.6rem;font-size:1.25rem;">
+                  <a href="${escapeHtml(contentUrl(basePath, heroFeatured))}" style="color:var(--text-primary);">${escapeHtml(heroFeatured.title)}</a>
+                </h2>
+                <p style="margin:0 0 1.1rem;color:var(--text-secondary);font-size:0.95rem;">${escapeHtml(heroFeatured.description)}</p>
+                <a class="btn btn-primary btn-sm" href="${escapeHtml(contentUrl(basePath, heroFeatured))}">${renderIcon('book-open', 15)} Weiterlesen</a>
+              </article>
+            `
+                : ''
+            }
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="daily-grid">
+              ${
+                todayHighlight
+                  ? `
+                <article id="daily-highlight-card" class="daily-card daily-card-primary" data-date="${escapeHtml(todayIso)}">
+                  <div class="card-meta">
+                    <span class="badge">${renderIcon('sparkles', 14)} Impuls des Tages</span>
+                    ${renderDateBadge(todayHighlight.published_at)}
+                    <span class="badge badge-neutral">${escapeHtml(CONTENT_TYPE_LABELS[todayHighlight.content_type] || todayHighlight.content_type)}</span>
+                  </div>
+                  <h2 style="margin:0;font-size:1.25rem;">
+                    <a data-daily-title href="${escapeHtml(contentUrl(basePath, todayHighlight))}" style="color:var(--text-primary);">${escapeHtml(todayHighlight.title)}</a>
+                  </h2>
+                  <p data-daily-excerpt style="margin:0;color:var(--text-secondary);">${escapeHtml(todayHighlight.description)}</p>
+                  <div style="margin-top:auto;">
+                    <a data-daily-cta class="btn btn-primary btn-sm" href="${escapeHtml(contentUrl(basePath, todayHighlight))}">${renderIcon('sparkles', 15)} Heutigen Impuls lesen</a>
+                  </div>
+                </article>
+              `
+                  : ''
+              }
+              ${
+                todayVerseRow
+                  ? `
+                <article id="daily-verse-card" class="daily-card daily-card-accent" data-date="${escapeHtml(todayIso)}">
+                  <div class="card-meta">
+                    <span class="badge badge-accent">Bibelvers des Tages</span>
+                    <span data-active-translation-label>${escapeHtml(defaultTranslation.name_local)} (${escapeHtml(defaultTranslation.code)})</span>
+                  </div>
+                  <h2 data-verse-display style="margin:0;font-size:1.35rem;color:var(--brand-accent);">${escapeHtml(todayVerseRow.display_local)}</h2>
+                  <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);">
+                    Aus Respekt vor den Urheberrechten der Bibelübersetzungen wird der Volltext direkt über offizielle Bible.com-Links geöffnet.
+                  </p>
+                  <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:auto;">
+                    <button type="button" class="btn btn-primary btn-sm"
+                      data-open-bible-modal
+                      data-ref-display="${escapeHtml(todayVerseRow.display_local)}"
+                      data-ref-path="${escapeHtml(todayVerseRow.bible_com_path)}">${renderIcon('bible', 15)} Im Bibel-Fenster öffnen</button>
+                    <a class="btn btn-secondary btn-sm"
+                      data-bible-path="${escapeHtml(todayVerseRow.bible_com_path)}"
+                      href="${escapeHtml(
+                        buildBibleComUrl(defaultTranslation.youversion_version_id, todayVerseRow.book_code, todayVerseRow.chapter, todayVerseRow.verse_start, todayVerseRow.verse_end)
+                      )}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} Auf Bible.com lesen</a>
+                  </div>
+                </article>
+              `
+                  : ''
+              }
+            </div>
+          </div>
+        </section>
+
+        <section class="section section-alt">
+          <div class="container">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Aktuelle Tägliche Andachten</h2>
+                <p class="section-subtitle">Automatisch synchronisierte deutsche Andachten von Joyce Meyer Ministries</p>
+              </div>
+              <a class="btn btn-ghost btn-sm" href="${withBase(basePath, '/devotionals/')}">Alle ansehen (${devotionals.length}) ${renderIcon('arrowRight', 15)}</a>
+            </div>
+            <div class="cards-grid">
+              ${featuredDevotionals.map((d) => renderContentCard(basePath, d)).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Neueste YouTube-Videos</h2>
+                <p class="section-subtitle">Sendungen von „Das Leben genießen“ und Shorts mit Zwei-Klick-Datenschutz</p>
+              </div>
+              <a class="btn btn-ghost btn-sm" href="${withBase(basePath, '/videos/')}">Alle ansehen (${videos.length}) ${renderIcon('arrowRight', 15)}</a>
+            </div>
+            <div class="cards-grid">
+              ${latestVideos.map((v) => renderContentCard(basePath, v)).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="section section-alt">
+          <div class="container">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Beliebte Themen</h2>
+                <p class="section-subtitle">Einheitliche Kategorisierung für alle Andachten, Beiträge und Videos</p>
+              </div>
+              <a class="btn btn-ghost btn-sm" href="${withBase(basePath, '/categories/')}">Alle Themen ${renderIcon('arrowRight', 15)}</a>
+            </div>
+            <div class="categories-grid">
+              ${categories
+                .map(
+                  (c) => `
+                <a class="card" href="${withBase(basePath, `/categories/${c.slug}/`)}" style="text-decoration:none;">
+                  <div class="card-meta" style="justify-content:space-between;">
+                    <span class="cat-icon-box">${renderIcon(c.icon, 19)}</span>
+                    <span class="badge">${c.item_count} Inhalte</span>
+                  </div>
+                  <h3 class="card-title">${escapeHtml(c.name_local)}</h3>
+                  <p class="card-excerpt" style="font-size:0.86rem;">${escapeHtml(c.description_local)}</p>
+                </a>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Neueste Beiträge &amp; Lesepläne</h2>
+                <p class="section-subtitle">Geistliche Ermutigungen und praktische Beiträge auf Deutsch</p>
+              </div>
+              <a class="btn btn-ghost btn-sm" href="${withBase(basePath, '/posts/')}">Alle ansehen (${posts.length}) ${renderIcon('arrowRight', 15)}</a>
+            </div>
+            <div class="cards-grid">
+              ${posts.slice(0, 3).map((p) => renderContentCard(basePath, p)).join('')}
+            </div>
+          </div>
+        </section>
+      `,
+    });
+    writePage('/', homeHtml);
+
+    // 2. LISTING & DETAIL PAGES (Devotionals, Posts, Videos)
+    function buildPaginatedSection({ items, perPage, sectionRoot, title, subtitle, navKey }) {
+      const totalPages = Math.max(1, Math.ceil(items.length / perPage));
+      for (let page = 1; page <= totalPages; page += 1) {
+        const slice = items.slice((page - 1) * perPage, page * perPage);
+        const route = page === 1 ? sectionRoot : `${sectionRoot}page/${page}/`;
+        writePage(
+          route,
+          renderLayout({
+            siteConfig,
+            title: page === 1 ? title : `${title} – Seite ${page}`,
+            description: subtitle,
+            canonicalPath: route,
+            activeNav: navKey,
+            bodyHtml: `
+              <section class="section">
+                <div class="container">
+                  <div class="section-header">
+                    <div>
+                      <h1 class="section-title">${escapeHtml(title)}</h1>
+                      <p class="section-subtitle">${escapeHtml(subtitle)} — insgesamt ${items.length} Einträge (Seite ${page} von ${totalPages})</p>
+                    </div>
+                  </div>
+                  ${
+                    slice.length > 0
+                      ? `<div class="cards-grid">${slice.map((item) => renderContentCard(basePath, item)).join('')}</div>`
+                      : `<div class="empty-state">Noch keine Einträge vorhanden.</div>`
+                  }
+                  ${renderPagination(basePath, sectionRoot, page, totalPages)}
+                </div>
+              </section>
+            `,
+          })
+        );
+      }
+    }
+
+    buildPaginatedSection({
+      items: devotionals,
+      perPage: siteConfig.pagination.devotionalsPerPage,
+      sectionRoot: '/devotionals/',
+      title: 'Tägliche Andachten',
+      subtitle: 'Deutschsprachige tägliche Andachten von Joyce Meyer mit Bibelstellen',
+      navKey: 'devotionals',
+    });
+
+    buildPaginatedSection({
+      items: posts,
+      perPage: siteConfig.pagination.postsPerPage,
+      sectionRoot: '/posts/',
+      title: 'Beiträge & Lesepläne',
+      subtitle: 'Geistliche Impulse, Artikel und Lesepläne auf Deutsch',
+      navKey: 'posts',
+    });
+
+    buildPaginatedSection({
+      items: videos,
+      perPage: siteConfig.pagination.videosPerPage,
+      sectionRoot: '/videos/',
+      title: 'YouTube-Videos & Shorts',
+      subtitle: 'Offizielle deutschsprachige Predigten und Kurzimpulse von @JoyceMeyerDeutsch',
+      navKey: 'videos',
+    });
+
+    // Detail pages
+    for (const item of allContents) {
+      const route = contentUrl('', item);
+      const isVideo = item.content_type === 'video' || item.content_type === 'short';
+      const activeNav = item.content_type === 'devotional' ? 'devotionals' : isVideo ? 'videos' : 'posts';
+      const typeLabel = CONTENT_TYPE_LABELS[item.content_type] || item.content_type;
+      const primaryCatSlug = item.categories[0]?.slug;
+      const relatedItems = primaryCatSlug
+        ? allContents
+            .filter((other) => other.id !== item.id && other.categories.some((c) => c.slug === primaryCatSlug))
+            .slice(0, 3)
+        : [];
+
+      const sectionRoute =
+        item.content_type === 'devotional'
+          ? '/devotionals/'
+          : isVideo
+          ? '/videos/'
+          : '/posts/';
+      const sectionLabel =
+        item.content_type === 'devotional'
+          ? 'Tägliche Andachten'
+          : isVideo
+          ? 'Videos'
+          : 'Beiträge';
+
+      writePage(
+        route,
+        renderLayout({
+          siteConfig,
+          title: item.title,
+          description: item.description,
+          canonicalPath: route,
+          activeNav,
+          jsonLd: {
+            '@context': 'https://schema.org',
+            '@type': isVideo ? 'VideoObject' : 'Article',
+            headline: item.title,
+            name: item.title,
+            description: item.description,
+            datePublished: item.published_at,
+            inLanguage: 'de-DE',
+            author: { '@type': 'Person', name: 'Joyce Meyer' },
+          },
+          bodyHtml: `
+            <section class="section">
+              <div class="container prose-container">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                  <a href="${withBase(basePath, '/')}">Startseite</a>
+                  <span class="breadcrumb-sep" aria-hidden="true">/</span>
+                  <a href="${withBase(basePath, sectionRoute)}">${escapeHtml(sectionLabel)}</a>
+                  <span class="breadcrumb-sep" aria-hidden="true">/</span>
+                  <span aria-current="page">${escapeHtml(item.title)}</span>
+                </nav>
+                <article class="prose-card">
+                  <div class="card-meta" style="margin-bottom:0.8rem;">
+                    <span class="badge">${escapeHtml(typeLabel)}</span>
+                    ${renderDateBadge(item.published_at)}
+                    ${item.categories
+                      .map(
+                        (c) =>
+                          `<a class="badge badge-neutral" href="${withBase(basePath, `/categories/${c.slug}/`)}">${escapeHtml(c.name_local)}</a>`
+                      )
+                      .join('')}
+                  </div>
+                  <h1 style="margin:0 0 1.2rem;font-size:clamp(1.45rem,2.5vw,1.95rem);line-height:1.4;">${escapeHtml(item.title)}</h1>
+                  ${
+                    isVideo && item.youtube_video_id
+                      ? `<div class="yt-embed-box" data-yt-embed="${escapeHtml(item.youtube_video_id)}" data-yt-title="${escapeHtml(item.title)}" style="margin-bottom:1.35rem;"></div>`
+                      : ''
+                  }
+                  <div class="prose-body">
+                    ${item.body_html || `<p>${escapeHtml(item.description)}</p>`}
+                  </div>
+                  ${
+                    isVideo
+                      ? `
+                    <div style="margin-top:1.25rem;">
+                      <h2 style="font-size:0.95rem;margin:0 0 0.6rem;color:var(--text-secondary);">Offizielle Kanäle von Joyce Meyer Deutschland:</h2>
+                      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                        <a class="btn btn-secondary btn-sm" href="${escapeHtml(siteConfig.officialSiteUrl)}" target="_blank" rel="noopener noreferrer">${renderIcon('globe', 15)} <span>Offizielle Website (joyce-meyer.de)</span> ${renderIcon('external', 13)}</a>
+                        <a class="btn btn-secondary btn-sm" href="${escapeHtml(siteConfig.facebookUrl)}" target="_blank" rel="noopener noreferrer">${renderIcon('facebook', 15)} <span>Facebook</span> ${renderIcon('external', 13)}</a>
+                        <a class="btn btn-secondary btn-sm" href="${escapeHtml(siteConfig.instagramUrl)}" target="_blank" rel="noopener noreferrer">${renderIcon('instagram', 15)} <span>Instagram</span> ${renderIcon('external', 13)}</a>
+                        <a class="btn btn-secondary btn-sm" href="${escapeHtml(siteConfig.pinterestUrl)}" target="_blank" rel="noopener noreferrer">${renderIcon('pinterest', 15)} <span>Pinterest</span> ${renderIcon('external', 13)}</a>
+                      </div>
+                    </div>
+                  `
+                      : ''
+                  }
+                  ${renderBibleRefsChips(item.bibleRefs)}
+                  <div class="notice-box" style="margin-top:1.75rem;">
+                    <strong>Quelle &amp; Urheberrecht:</strong>
+                    <p style="margin:0.35rem 0 0.65rem;">
+                      ${escapeHtml(item.copyright_notice_local || 'Originalquelle: Joyce Meyer Ministries Deutschland')}
+                    </p>
+                    <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+                      ${item.devotional_url ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(item.devotional_url)}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} Auf joyce-meyer.de lesen</a>` : ''}
+                      ${item.external_url ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(item.external_url)}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} ${isVideo ? 'Auf YouTube ansehen' : 'Originalquelle öffnen'}</a>` : ''}
+                    </div>
+                  </div>
+                </article>
+              </div>
+              ${
+                relatedItems.length > 0
+                  ? `
+                <div class="container" style="margin-top:2.5rem;">
+                  <div class="section-header">
+                    <h2 class="section-title" style="font-size:1.22rem;">Ähnliche Beiträge &amp; Videos</h2>
+                  </div>
+                  <div class="cards-grid">
+                    ${relatedItems.map((rel) => renderContentCard(basePath, rel)).join('')}
+                  </div>
+                </div>
+              `
+                  : ''
+              }
+            </section>
+          `,
+        })
+      );
+    }
+
+    // 3. BIBLE PAGE (/bible/)
+    const otBooks = bibleBooks.filter((b) => b.testament === 'OT');
+    const ntBooks = bibleBooks.filter((b) => b.testament === 'NT');
+    writePage(
+      '/bible/',
+      renderLayout({
+        siteConfig,
+        title: 'Bibelstellen & Deutsche Übersetzungen',
+        description: 'Deutsche Bibelübersetzungen (LUT2017, NLB, NGU2011, HFA) und alle 66 Bücher der Bibel.',
+        canonicalPath: '/bible/',
+        activeNav: 'bible',
+        bodyHtml: `
+          <section class="section">
+            <div class="container">
+              <div class="section-header">
+                <div>
+                  <h1 class="section-title">Deutsche Bibel &amp; Bible.com-Integration</h1>
+                  <p class="section-subtitle">Wähle deine deutsche Bibelübersetzung, durchsuche alle 66 Bücher der Bibel und entdecke passende Andachten</p>
+                </div>
+              </div>
+
+              <div style="margin-bottom:1.75rem;">
+                <h2 style="font-size:1.1rem;margin:0 0 0.75rem;">Deutsche Übersetzung wählen (LUT2017 · NLB · NGU2011 · HFA)</h2>
+                ${renderTranslationSelector(translations)}
+              </div>
+
+              <div class="notice-box notice-box-warning" style="margin-bottom:1.5rem;">
+                <strong>Respekt vor den Urheberrechten der Bibel:</strong>
+                Vollständige Bibeltexte werden ohne Genehmigung der Verlage niemals lokal gespeichert oder angezeigt. Mit Klick auf ein Buch oder einen Vers öffnet sich der direkte Link zur gewählten Übersetzung auf <a href="https://www.bible.com/de/bible/" target="_blank" rel="noopener noreferrer">Bible.com</a> zusammen mit passenden Andachten.
+              </div>
+
+              <div class="filter-bar" style="margin-bottom:1.75rem;">
+                <label class="sr-only" for="bible-book-filter">Bibelbuch schnell filtern</label>
+                <input id="bible-book-filter" type="search" placeholder="Bibelbuch schnell suchen (z. B. Johannes, Psalmen, Römer, Philipper)..." autocomplete="off" style="width:100%;">
+              </div>
+
+              <h2 style="font-size:1.2rem;margin:0 0 0.9rem;">Neues Testament (${ntBooks.length} Bücher)</h2>
+              <div class="books-grid" style="margin-bottom:2rem;">
+                ${ntBooks
+                  .map((b) => {
+                    const count = (refsByBook.get(b.usfm) || []).length;
+                    return `<a class="book-tile" data-book-name="${escapeHtml(b.nameLocal)}" href="${withBase(basePath, `/bible/${b.usfm.toLowerCase()}/`)}">
+                      <span>${escapeHtml(b.nameLocal)}</span>
+                      <span class="badge ${count > 0 ? 'badge-accent' : 'badge-neutral'}">${count > 0 ? count : b.chapters}</span>
+                    </a>`;
+                  })
+                  .join('')}
+              </div>
+
+              <h2 style="font-size:1.2rem;margin:0 0 0.9rem;">Altes Testament (${otBooks.length} Bücher)</h2>
+              <div class="books-grid">
+                ${otBooks
+                  .map((b) => {
+                    const count = (refsByBook.get(b.usfm) || []).length;
+                    return `<a class="book-tile" data-book-name="${escapeHtml(b.nameLocal)}" href="${withBase(basePath, `/bible/${b.usfm.toLowerCase()}/`)}">
+                      <span>${escapeHtml(b.nameLocal)}</span>
+                      <span class="badge ${count > 0 ? 'badge-accent' : 'badge-neutral'}">${count > 0 ? count : b.chapters}</span>
+                    </a>`;
+                  })
+                  .join('')}
+              </div>
+            </div>
+          </section>
+        `,
+      })
+    );
+
+    // Per-book Bible pages (/bible/<usfm>/)
+    for (const book of bibleBooks) {
+      const bookRefs = refsByBook.get(book.usfm) || [];
+      const matchingItems = allContents.filter((c) =>
+        c.bibleRefs.some((r) => r.book_code === book.usfm)
+      );
+      const chaptersHtml = Array.from({ length: book.chapters }, (_, i) => i + 1)
+        .map(
+          (ch) => `
+          <a class="page-link"
+            data-bible-path="${escapeHtml(book.usfm)}.${ch}"
+            href="${escapeHtml(buildBibleComUrl(defaultTranslation.youversion_version_id, book.usfm, ch))}"
+            target="_blank" rel="noopener noreferrer"
+            title="Kapitel ${ch} auf Bible.com lesen">${ch}</a>
+        `
+        )
+        .join('');
+
+      writePage(
+        `/bible/${book.usfm.toLowerCase()}/`,
+        renderLayout({
+          siteConfig,
+          title: `Buch ${book.nameLocal}`,
+          description: `Bibelstellen und passende Andachten zum biblischen Buch ${book.nameLocal}.`,
+          canonicalPath: `/bible/${book.usfm.toLowerCase()}/`,
+          activeNav: 'bible',
+          bodyHtml: `
+            <section class="section">
+              <div class="container">
+                <div class="section-header">
+                  <div>
+                    <h1 class="section-title">${escapeHtml(book.nameLocal)}</h1>
+                    <p class="section-subtitle">${book.chapters} Kapitel · ${bookRefs.length} erkannte Bibelstellen in Andachten &amp; Videos</p>
+                  </div>
+                  <a class="btn btn-secondary btn-sm" href="${withBase(basePath, '/bible/')}">Zurück zur Buchübersicht</a>
+                </div>
+
+                <div style="margin-bottom:1.5rem;">
+                  ${renderTranslationSelector(translations)}
+                </div>
+
+                <h2 style="font-size:1.1rem;margin:0 0 0.75rem;">Kapitel auf Bible.com lesen</h2>
+                <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:2rem;">
+                  ${chaptersHtml}
+                </div>
+
+                ${
+                  bookRefs.length > 0
+                    ? `
+                  <h2 style="font-size:1.1rem;margin:0 0 0.75rem;">Genannte Verse aus ${escapeHtml(book.nameLocal)}</h2>
+                  <div class="bible-ref-chips" style="margin-bottom:2rem;">
+                    ${bookRefs
+                      .map(
+                        (r) => `
+                      <button type="button" class="bible-ref-chip"
+                        data-open-bible-modal
+                        data-ref-display="${escapeHtml(r.display_local)}"
+                        data-ref-path="${escapeHtml(r.bible_com_path)}">
+                        ${renderIcon('bible', 14)} ${escapeHtml(r.display_local)}
+                      </button>
+                    `
+                      )
+                      .join('')}
+                  </div>
+                `
+                    : ''
+                }
+
+                ${
+                  matchingItems.length > 0
+                    ? `
+                  <h2 style="font-size:1.15rem;margin:0 0 1rem;">Passende Andachten &amp; Videos zu ${escapeHtml(book.nameLocal)}</h2>
+                  <div class="cards-grid">
+                    ${matchingItems.slice(0, 12).map((m) => renderContentCard(basePath, m)).join('')}
+                  </div>
+                `
+                    : `<div class="empty-state">Noch keine verknüpften Andachten für ${escapeHtml(book.nameLocal)} gefunden.</div>`
+                }
+              </div>
+            </section>
+          `,
+        })
+      );
+    }
+
+    // 4. CATEGORIES (/categories/ & /categories/<slug>/)
+    writePage(
+      '/categories/',
+      renderLayout({
+        siteConfig,
+        title: 'Themenbereiche',
+        description: 'Alle 9 thematischen Kategorien für Andachten, Videos und Beiträge.',
+        canonicalPath: '/categories/',
+        activeNav: 'categories',
+        bodyHtml: `
+          <section class="section">
+            <div class="container">
+              <div class="section-header">
+                <div>
+                  <h1 class="section-title">Themen &amp; Kategorien</h1>
+                  <p class="section-subtitle">Einheitliche Kategorisierung für tägliche Andachten, Beiträge und YouTube-Videos</p>
+                </div>
+              </div>
+              <div class="categories-grid">
+                ${categories
+                  .map(
+                    (c) => `
+                  <a class="card" href="${withBase(basePath, `/categories/${c.slug}/`)}" style="text-decoration:none;">
+                    <div class="card-meta" style="justify-content:space-between;">
+                      <span class="cat-icon-box">${renderIcon(c.icon, 19)}</span>
+                      <span class="badge">${c.item_count} Inhalte</span>
+                    </div>
+                    <h2 class="card-title">${escapeHtml(c.name_local)}</h2>
+                    <p class="card-excerpt">${escapeHtml(c.description_local)}</p>
+                  </a>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
+          </section>
+        `,
+      })
+    );
+
+    for (const cat of categories) {
+      const catItems = allContents.filter((item) =>
+        item.categories.some((ic) => ic.slug === cat.slug)
+      );
+      writePage(
+        `/categories/${cat.slug}/`,
+        renderLayout({
+          siteConfig,
+          title: cat.name_local,
+          description: cat.description_local,
+          canonicalPath: `/categories/${cat.slug}/`,
+          activeNav: 'categories',
+          bodyHtml: `
+            <section class="section">
+              <div class="container">
+                <div class="section-header">
+                  <div>
+                    <h1 class="section-title">${escapeHtml(cat.name_local)}</h1>
+                    <p class="section-subtitle">${escapeHtml(cat.description_local)} (${catItems.length} Einträge)</p>
+                  </div>
+                  <a class="btn btn-secondary btn-sm" href="${withBase(basePath, `/search/?category=${cat.slug}`)}">Erweiterter Filter in der Suche</a>
+                </div>
+                ${
+                  catItems.length > 0
+                    ? `<div class="cards-grid">${catItems.slice(0, 36).map((item) => renderContentCard(basePath, item)).join('')}</div>`
+                    : '<div class="empty-state">In dieser Kategorie sind aktuell keine Einträge vorhanden.</div>'
+                }
+              </div>
+            </section>
+          `,
+        })
+      );
+    }
+
+    // 5. RESOURCES & SUBPAGES
+    const renderResourceSubpage = ({ route, title, subtitle, sourceUrl, icon, items }) => {
+      writePage(
+        route,
+        renderLayout({
+          siteConfig,
+          title,
+          description: subtitle,
+          canonicalPath: route,
+          activeNav: 'resources',
+          bodyHtml: `
+            <section class="section">
+              <div class="container">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                  <a href="${withBase(basePath, '/')}">Startseite</a>
+                  <span class="breadcrumb-sep" aria-hidden="true">/</span>
+                  <a href="${withBase(basePath, '/resources/')}">Ressourcen</a>
+                  <span class="breadcrumb-sep" aria-hidden="true">/</span>
+                  <span aria-current="page">${escapeHtml(title)}</span>
+                </nav>
+
+                <div class="section-header">
+                  <div>
+                    <h1 class="section-title">${escapeHtml(title)}</h1>
+                    <p class="section-subtitle">${escapeHtml(subtitle)} (${items.length} Einträge)</p>
+                  </div>
+                  <a class="btn btn-secondary btn-sm" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} Offizielle Seite auf joyce-meyer.de</a>
+                </div>
+
+                ${
+                  items.length > 0
+                    ? `<div class="cards-grid">${items
+                        .map(
+                          (r) => `
+                      <article class="card">
+                        <div class="card-meta">
+                          <span class="cat-icon-box">${renderIcon(icon, 17)}</span>
+                          <span class="badge">Offizielle Quelle</span>
+                        </div>
+                        <h2 class="card-title">${escapeHtml(r.title)}</h2>
+                        <p class="card-excerpt">${escapeHtml(r.subtitle || 'Verfügbar über die offizielle Website von Joyce Meyer Deutschland')}</p>
+                        <div class="card-actions">
+                          <a class="btn btn-primary btn-sm" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} Auf joyce-meyer.de öffnen</a>
+                        </div>
+                      </article>
+                    `
+                        )
+                        .join('')}</div>`
+                    : `<div class="empty-state">Die Übersicht wird bei der nächsten Synchronisation von <a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">joyce-meyer.de</a> aktualisiert.</div>`
+                }
+              </div>
+            </section>
+          `,
+        })
+      );
+    };
+
+    writePage(
+      '/resources/',
+      renderLayout({
+        siteConfig,
+        title: 'Deutsche Ressourcen',
+        description: 'Offizielle deutsche Lesepläne, Podcasts, E-Books und TV-Sendezeiten von Joyce Meyer Deutschland.',
+        canonicalPath: '/resources/',
+        activeNav: 'resources',
+        bodyHtml: `
+          <section class="section">
+            <div class="container">
+              <div class="section-header">
+                <div>
+                  <h1 class="section-title">Offizielle deutsche Ressourcen</h1>
+                  <p class="section-subtitle">Automatisch synchronisierte Lesepläne, Podcasts, Ratgeber und TV-Sendezeiten von joyce-meyer.de</p>
+                </div>
+              </div>
+              <div class="categories-grid" style="margin-bottom:2rem;">
+                <a class="card" href="${withBase(basePath, '/reading-plans/')}" style="text-decoration:none;">
+                  <div class="card-meta" style="justify-content:space-between;">
+                    <span class="cat-icon-box">${renderIcon('calendar', 19)}</span>
+                    <span class="badge">${resourcesData.readingPlans.length} Einträge</span>
+                  </div>
+                  <h2 class="card-title">Lesepläne</h2>
+                  <p class="card-excerpt" style="font-size:0.86rem;">Offizielle Lesepläne von Joyce Meyer Deutschland auf joyce-meyer.de.</p>
+                </a>
+                <a class="card" href="${withBase(basePath, '/podcasts/')}" style="text-decoration:none;">
+                  <div class="card-meta" style="justify-content:space-between;">
+                    <span class="cat-icon-box">${renderIcon('headphones', 19)}</span>
+                    <span class="badge">${resourcesData.podcasts.length} Einträge</span>
+                  </div>
+                  <h2 class="card-title">Podcasts &amp; Audio</h2>
+                  <p class="card-excerpt" style="font-size:0.86rem;">Predigten und tägliche Ermutigungen zum Anhören.</p>
+                </a>
+                <a class="card" href="${withBase(basePath, '/ebooks/')}" style="text-decoration:none;">
+                  <div class="card-meta" style="justify-content:space-between;">
+                    <span class="cat-icon-box">${renderIcon('book-open', 19)}</span>
+                    <span class="badge">${resourcesData.ebooks.length} Einträge</span>
+                  </div>
+                  <h2 class="card-title">E-Books &amp; Ratgeber</h2>
+                  <p class="card-excerpt" style="font-size:0.86rem;">Kostenlose Studienhilfen und geistliche Ratgeber.</p>
+                </a>
+                <a class="card" href="${withBase(basePath, '/tv-schedule/')}" style="text-decoration:none;">
+                  <div class="card-meta" style="justify-content:space-between;">
+                    <span class="cat-icon-box">${renderIcon('tv', 19)}</span>
+                    <span class="badge">${resourcesData.tvSchedule.channels.length} Sender</span>
+                  </div>
+                  <h2 class="card-title">TV-Sendezeiten</h2>
+                  <p class="card-excerpt" style="font-size:0.86rem;">Deutschsprachige Ausstrahlungen von „Das Leben genießen“.</p>
+                </a>
+              </div>
+              <div class="notice-box notice-box-warning">
+                <strong>Urheberrechtshinweis:</strong>
+                Auf dieser Website werden keine Audio- oder Buchdateien neu gehostet; alle Links führen direkt zu den offiziellen Seiten auf <bdi dir="ltr">joyce-meyer.de</bdi>.
+              </div>
+            </div>
+          </section>
+        `,
+      })
+    );
+
+    renderResourceSubpage({
+      route: '/reading-plans/',
+      title: 'Offizielle Lesepläne',
+      subtitle: 'Offizielle deutsche Lesepläne von Joyce Meyer Deutschland auf joyce-meyer.de',
+      sourceUrl: 'https://www.joyce-meyer.de/leseplaene/',
+      icon: 'calendar',
+      items: resourcesData.readingPlans || [],
+    });
+
+    renderResourceSubpage({
+      route: '/podcasts/',
+      title: 'Podcasts & Audio',
+      subtitle: 'Offizielle deutsche Podcasts und Audio-Impulse von joyce-meyer.de',
+      sourceUrl: 'https://www.joyce-meyer.de/fuer-dich/podcast/',
+      icon: 'headphones',
+      items: resourcesData.podcasts || [],
+    });
+
+    renderResourceSubpage({
+      route: '/ebooks/',
+      title: 'E-Books & Ratgeber',
+      subtitle: 'Kostenlose Studienhilfen und geistliche Ratgeber auf joyce-meyer.de',
+      sourceUrl: 'https://www.joyce-meyer.de/ratgeber/',
+      icon: 'book-open',
+      items: resourcesData.ebooks || [],
+    });
+
+    const tvScheduleChannels = resourcesData.tvSchedule?.channels || [];
+    const tvScheduleBody = `
+      <section class="section">
+        <div class="container prose-container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="${withBase(basePath, '/')}">Startseite</a>
+            <span class="breadcrumb-sep" aria-hidden="true">/</span>
+            <a href="${withBase(basePath, '/resources/')}">Ressourcen</a>
+            <span class="breadcrumb-sep" aria-hidden="true">/</span>
+            <span aria-current="page">TV-Sendezeiten</span>
+          </nav>
+
+          <article class="prose-card">
+            <div class="section-header" style="margin-bottom:1rem;">
+              <div>
+                <h1 class="section-title">${renderIcon('tv', 22)} TV-Sendezeiten</h1>
+                <p class="section-subtitle">${escapeHtml(resourcesData.tvSchedule?.intro || 'Deutschsprachige TV-Sendungen von Joyce Meyer („Das Leben genießen“).')}</p>
+              </div>
+              <a class="btn btn-secondary btn-sm" href="${escapeHtml(resourcesData.tvSchedule?.url || 'https://www.joyce-meyer.de/sendungen/')}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} Offizielle Quelle</a>
+            </div>
+
+            ${
+              tvScheduleChannels.length > 0
+                ? `<div class="info-pillars-grid">${tvScheduleChannels
+                    .map(
+                      (ch) => `
+                  <div class="pillar-card">
+                    <h3>${renderIcon('tv', 17)} ${escapeHtml(ch.name)}</h3>
+                    <p style="margin:0 0 0.5rem;font-size:0.88rem;color:var(--text-primary);">${escapeHtml(ch.schedule)}</p>
+                    ${ch.details ? `<p style="margin:0;font-size:0.8rem;color:var(--text-muted);">${escapeHtml(ch.details)}</p>` : ''}
+                  </div>
+                `
+                    )
+                    .join('')}</div>`
+                : `<div class="empty-state">Die Sendezeiten werden bei der nächsten Synchronisation aktualisiert.</div>`
+            }
+
+            <div class="notice-box" style="margin-top:1rem;">
+              Die Sendezeiten verweisen direkt auf <a href="${escapeHtml(resourcesData.tvSchedule?.url || 'https://www.joyce-meyer.de/sendungen/')}" target="_blank" rel="noopener noreferrer">joyce-meyer.de/sendungen/</a>.
+            </div>
+          </article>
+        </div>
+      </section>
+    `;
+
+    writePage(
+      '/tv-schedule/',
+      renderLayout({
+        siteConfig,
+        title: 'TV-Sendezeiten',
+        description: 'Deutschsprachige TV-Sendezeiten von Joyce Meyer.',
+        canonicalPath: '/tv-schedule/',
+        activeNav: 'resources',
+        bodyHtml: tvScheduleBody,
+      })
+    );
+
+    writePage(
+      '/airing-schedule/',
+      renderLayout({
+        siteConfig,
+        title: 'TV-Sendezeiten',
+        description: 'Deutschsprachige TV-Sendezeiten von Joyce Meyer.',
+        canonicalPath: '/airing-schedule/',
+        activeNav: 'resources',
+        bodyHtml: tvScheduleBody,
+      })
+    );
+
+    renderResourceSubpage({
+      route: '/audiobooks/',
+      title: 'Hörbücher & Audio',
+      subtitle: 'Offizielle deutsche Hörbücher und Podcasts von Joyce Meyer Deutschland',
+      sourceUrl: 'https://www.joyce-meyer.de/fuer-dich/podcast/',
+      icon: 'headphones',
+      items: resourcesData.podcasts || [],
+    });
+
+    renderResourceSubpage({
+      route: '/audio/',
+      title: 'Audio-Archiv',
+      subtitle: 'Offizielle deutsche Audio-Impulse und Podcasts auf joyce-meyer.de',
+      sourceUrl: 'https://www.joyce-meyer.de/fuer-dich/podcast/',
+      icon: 'headphones',
+      items: resourcesData.podcasts || [],
+    });
+
+    // 6. GLOBAL SEARCH PAGE (/search/)
+    writePage(
+      '/search/',
+      renderLayout({
+        siteConfig,
+        title: 'Suche',
+        description: 'Durchsuche alle deutschsprachigen Andachten, Videos, Beiträge und Bibelstellen.',
+        canonicalPath: '/search/',
+        extraScripts: ['/assets/js/search.js'],
+        bodyHtml: `
+          <section class="section">
+            <div class="container">
+              <div class="section-header">
+                <div>
+                  <h1 class="section-title">Globale Suche</h1>
+                  <p class="section-subtitle">Durchsuche alle deutschsprachigen Andachten, Videos, Beiträge und Bibelstellen</p>
+                </div>
+              </div>
+              <form id="global-search-form" class="filter-bar" role="search">
+                <label class="sr-only" for="search-q">Suchbegriff</label>
+                <div class="search-input-wrap">
+                  <input id="search-q" type="search" name="q" placeholder="z. B. Frieden, Vergebung, Johannes, Glaube..." autocomplete="off" data-live-search-input>
+                  <div class="live-search-dropdown" data-live-search-dropdown role="listbox" hidden></div>
+                </div>
+                <select id="search-type" name="type" aria-label="Inhaltstyp">
+                  <option value="all">Alle Typen</option>
+                  <option value="devotional">Tägliche Andachten</option>
+                  <option value="video">Videos</option>
+                  <option value="short">Shorts</option>
+                  <option value="post">Beiträge</option>
+                </select>
+                <select id="search-category" name="category" aria-label="Thema">
+                  <option value="all">Alle Themen</option>
+                  ${categories.map((c) => `<option value="${escapeHtml(c.slug)}">${escapeHtml(c.name_local)}</option>`).join('')}
+                </select>
+                <select id="search-sort" name="sort" aria-label="Sortierung">
+                  <option value="relevance">Relevanz</option>
+                  <option value="date_desc">Neueste zuerst</option>
+                  <option value="date_asc">Älteste zuerst</option>
+                </select>
+                <button type="submit" class="btn btn-primary">${renderIcon('search', 16)} Suchen</button>
+              </form>
+              <p id="search-summary" style="color:var(--text-secondary);margin-bottom:1rem;font-weight:600;"></p>
+              <div id="search-results"></div>
+              <div id="search-pagination" class="pagination"></div>
+            </div>
+          </section>
+        `,
+      })
+    );
+
+    // 7. PUBLIC READ-ONLY JSON API v1 & LIVE EXPLORER (/api/ & /api/v1/*.json)
+    const apiMeta = {
+      name: siteConfig.siteName,
+      version: '1.0.0',
+      language: 'de',
+      readOnly: true,
+      generatedAt: new Date().toISOString(),
+      counts: {
+        total: allContents.length,
+        devotionals: devotionals.length,
+        posts: posts.length,
+        videos: videos.length,
+        categories: categories.length,
+        bibleBooks: bibleBooks.length,
+      },
+    };
+    writeJson('/api/v1/meta.json', apiMeta);
+    writeJson('/api/v1/daily.json', { highlights: dailyHighlightsMap, verses: dailyVersesMap });
+    writeJson('/api/v1/devotionals.json', devotionals.map((d) => ({ id: d.id, slug: d.slug, title: d.title, date: d.published_at, description: d.description, url: contentUrl('', d), externalUrl: d.devotional_url })));
+    writeJson('/api/v1/posts.json', posts.map((p) => ({ id: p.id, slug: p.slug, title: p.title, date: p.published_at, description: p.description, url: contentUrl('', p), externalUrl: p.external_url })));
+    writeJson('/api/v1/videos.json', videos.map((v) => ({ id: v.id, slug: v.slug, title: v.title, date: v.published_at, youtubeVideoId: v.youtube_video_id, kind: v.video_kind, url: contentUrl('', v), externalUrl: v.external_url })));
+    writeJson('/api/v1/categories.json', categories);
+    writeJson('/api/v1/resources.json', resourcesData);
+    writeJson('/api/v1/bible/translations.json', translations);
+    writeJson('/api/v1/bible/books.json', bibleBooks);
+    writeJson('/api/v1/search-index.json', searchIndex);
+    writeJson('/api/v1/openapi.json', {
+      openapi: '3.1.0',
+      info: { title: 'Joyce Meyer Deutsch Static JSON API', version: '1.0.0' },
+      servers: [{ url: siteConfig.siteUrl }],
+      paths: {
+        '/api/v1/meta.json': { get: { summary: 'API Metadaten & Zähler' } },
+        '/api/v1/daily.json': { get: { summary: 'Impuls & Bibelvers des Tages (7-Tage-Fenster)' } },
+        '/api/v1/devotionals.json': { get: { summary: 'Liste täglicher Andachten' } },
+        '/api/v1/posts.json': { get: { summary: 'Liste der Beiträge' } },
+        '/api/v1/videos.json': { get: { summary: 'Liste der YouTube-Videos' } },
+        '/api/v1/categories.json': { get: { summary: '9 Themenbereiche' } },
+        '/api/v1/resources.json': { get: { summary: 'Offizielle deutsche Ressourcen' } },
+        '/api/v1/bible/translations.json': { get: { summary: 'Deutsche Bibelübersetzungen' } },
+        '/api/v1/bible/books.json': { get: { summary: '66 Bücher der Bibel' } },
+        '/api/v1/search-index.json': { get: { summary: 'Vollständiger Suchindex' } },
+      },
+    });
+
+    const apiEndpoints = [
+      { path: '/api/v1/meta.json', label: 'API-Metadaten & Zähler' },
+      { path: '/api/v1/daily.json', label: 'Impuls & Bibelvers des Tages (7-Tage-Fenster)' },
+      { path: '/api/v1/devotionals.json', label: 'Alle täglichen Andachten' },
+      { path: '/api/v1/posts.json', label: 'Beiträge & Lesepläne' },
+      { path: '/api/v1/videos.json', label: 'YouTube-Videos & Shorts (@JoyceMeyerDeutsch)' },
+      { path: '/api/v1/categories.json', label: '9 Themenbereiche' },
+      { path: '/api/v1/resources.json', label: 'Offizielle deutsche Ressourcen' },
+      { path: '/api/v1/bible/translations.json', label: 'Deutsche Bibelübersetzungen & Lizenzstatus' },
+      { path: '/api/v1/bible/books.json', label: '66 Bücher der Bibel' },
+      { path: '/api/v1/search-index.json', label: 'Vollständiger Suchindex' },
+      { path: '/api/v1/openapi.json', label: 'OpenAPI 3.1.0 Spezifikation' },
+    ];
+
+    writePage(
+      '/api/',
+      renderLayout({
+        siteConfig,
+        title: 'Entwickler & Öffentliche API (v1)',
+        description: 'Statische, schreibgeschützte JSON-API v1 mit OpenAPI 3.1 und interaktivem Live-Tester.',
+        canonicalPath: '/api/',
+        extraScripts: ['/assets/js/apiExplorer.js'],
+        bodyHtml: `
+          <section class="section">
+            <div class="container">
+              <div class="section-header">
+                <div>
+                  <span class="badge">REST JSON API · v1.0.0</span>
+                  <h1 class="section-title" style="margin-top:0.5rem;">Öffentliche JSON-API (v1) &amp; Live-Tester</h1>
+                  <p class="section-subtitle">Kostenlose, schreibgeschützte (Read-Only) Endpunkte ohne API-Key über GitHub Pages CDN</p>
+                </div>
+                <a class="btn btn-secondary btn-sm" href="${withBase(basePath, '/api/v1/openapi.json')}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} OpenAPI 3.1 JSON</a>
+              </div>
+
+              <div class="api-console" style="margin-bottom:2rem;">
+                <div class="filter-bar" style="margin:0;padding:0.75rem;">
+                  <label class="sr-only" for="api-endpoint-select">Endpunkt wählen</label>
+                  <select id="api-endpoint-select" style="flex:1;min-width:240px;">
+                    ${apiEndpoints.map((e) => `<option value="${escapeHtml(e.path)}">${escapeHtml(e.path)} — ${escapeHtml(e.label)}</option>`).join('')}
+                  </select>
+                  <button id="api-run-btn" type="button" class="btn btn-primary btn-sm">${renderIcon('send', 14)} Anfrage testen</button>
+                  <button id="api-copy-url-btn" type="button" class="btn btn-secondary btn-sm">${renderIcon('copy', 14)} URL kopieren</button>
+                  <button id="api-copy-curl-btn" type="button" class="btn btn-secondary btn-sm">${renderIcon('code', 14)} cURL kopieren</button>
+                  <button id="api-copy-json-btn" type="button" class="btn btn-secondary btn-sm">${renderIcon('copy', 14)} JSON kopieren</button>
+                </div>
+
+                <div class="api-url-bar">
+                  <span class="api-method-pill">GET</span>
+                  <span id="api-url-preview"></span>
+                </div>
+
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;">
+                  <span id="api-status-badge" class="badge badge-neutral">Bereit</span>
+                  <span id="api-response-meta" style="font-size:0.82rem;color:var(--text-muted);"></span>
+                </div>
+
+                <pre id="api-response-output" class="api-output-pre">Lädt...</pre>
+              </div>
+
+              <div class="prose-card" style="margin-bottom:2rem;overflow-x:auto;">
+                <h2 style="margin:0 0 1rem;font-size:1.2rem;">Endpunkte der Version v1</h2>
+                <table class="api-endpoint-table">
+                  <thead>
+                    <tr>
+                      <th>Methode</th>
+                      <th>Pfad (Endpoint)</th>
+                      <th>Beschreibung</th>
+                      <th>Test</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${apiEndpoints
+                      .map(
+                        (e) => `
+                      <tr>
+                        <td><span class="api-method-pill">GET</span></td>
+                        <td><code>${escapeHtml(e.path)}</code></td>
+                        <td>${escapeHtml(e.label)}</td>
+                        <td><button type="button" class="btn btn-secondary btn-sm" data-api-quick-endpoint="${escapeHtml(e.path)}">${renderIcon('play', 13)} Live testen</button></td>
+                      </tr>
+                    `
+                      )
+                      .join('')}
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="notice-box notice-box-warning">
+                <strong>Nutzungsbedingungen &amp; Urheberrecht der API:</strong>
+                Die Nutzung dieser schreibgeschützten API ist für nicht-kommerzielle Projekte unter Angabe der Originalquellen (<bdi dir="ltr">Joyce Meyer Ministries Deutschland</bdi> und Bibelverlage) frei. Es werden keine unlizenzierten Bibelvolltexte ausgeliefert, und Videos enthalten ausschließlich offizielle YouTube-Metadaten.
+              </div>
+            </div>
+          </section>
+        `,
+      })
+    );
+
+    // 8. STATIC INFO & LEGAL PAGES (1:1 Parity with FA)
+    const staticPages = [
+      {
+        route: '/about-joyce-meyer/',
+        nav: 'about-jm',
+        title: 'Über Joyce Meyer',
+        body: `
+          <div class="about-jm-hero">
+            <figure class="about-jm-portrait" style="margin:0;">
+              <img src="${withBase(basePath, '/assets/images/joyce-meyer-editorial.jpg')}" alt="Joyce Meyer beim Bibelstudium" loading="eager">
+            </figure>
+            <div>
+              <span class="badge badge-accent">${renderIcon('user', 14)} Bibellehrerin &amp; Bestsellerautorin</span>
+              <h1 style="margin:0.6rem 0 0.75rem;font-size:clamp(1.45rem,2.6vw,1.95rem);line-height:1.35;">Über Joyce Meyer</h1>
+              <p style="margin:0;color:var(--text-secondary);">
+                Joyce Meyer (geboren am 4. Juni 1943 in St. Louis, Missouri) gehört zu den weltweit bekanntesten praktischen Bibellehrerinnen und Autorinnen. Ihre klaren, alltagsnahen Lehren helfen Menschen, biblische Wahrheiten auf konkrete Herausforderungen des Lebens anzuwenden.
+              </p>
+            </div>
+          </div>
+
+          <h2>Lebensgeschichte &amp; Dienst</h2>
+          <p>
+            Nach einer sehr schwierigen Kindheit erlebte Joyce Meyer tiefgreifende innere Heilung und Freiheit durch den Glauben an Jesus Christus. Diese Erfahrung wurde zum Kern ihrer Botschaft: Deine Vergangenheit bestimmt nicht deine Zukunft in Gott.
+          </p>
+          <p>
+            1985 gründete sie <strong>Joyce Meyer Ministries</strong>. Heute erreichen ihre Sendungen, täglichen Andachten und Bücher Millionen Menschen weltweit — auch auf Deutsch über <a href="${escapeHtml(siteConfig.officialSiteUrl)}" target="_blank" rel="noopener noreferrer">joyce-meyer.de</a> und <a href="${escapeHtml(siteConfig.youtubeChannelUrl)}" target="_blank" rel="noopener noreferrer">@JoyceMeyerDeutsch</a>.
+          </p>
+
+          <div class="info-pillars-grid">
+            <div class="pillar-card">
+              <h3>${renderIcon('video', 18)} Das Leben genießen</h3>
+              <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);">
+                Die internationale TV- und Online-Sendung (<bdi dir="ltr">Enjoying Everyday Life</bdi>) mit über <span data-live-stat="videos">${videos.length}</span> deutschsprachigen Videos und Shorts zu Glaube, Frieden und Alltag.
+              </p>
+            </div>
+            <div class="pillar-card">
+              <h3>${renderIcon('heart', 18)} Hand of Hope</h3>
+              <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);">
+                Das humanitäre Hilfswerk von Joyce Meyer Ministries für Ernährung, sauberes Wasser, medizinische Hilfe und Katastrophenhilfe weltweit.
+              </p>
+            </div>
+            <div class="pillar-card">
+              <h3>${renderIcon('devotional', 18)} Bücher &amp; Tägliche Andachten</h3>
+              <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);">
+                Über 130 Bücher — darunter der Bestseller <em>„Das Schlachtfeld der Gedanken“</em> (<bdi dir="ltr">Battlefield of the Mind</bdi>) — übersetzt in zahlreiche Sprachen.
+              </p>
+            </div>
+          </div>
+
+          <h2>Schwerpunkte der Lehren von Joyce Meyer</h2>
+          <ul>
+            <li><strong>Erneuerung des Denkens:</strong> Sorgen, Entmutigung und negative Gedankenmuster mit Gottes Wort überwinden.</li>
+            <li><strong>Vergebung &amp; innere Heilung:</strong> Freiheit von Bitterkeit, Scham und alten Verletzungen durch Gottes Gnade.</li>
+            <li><strong>Identität in Christus:</strong> Den eigenen Wert in Gottes Augen erkennen und ein gesundes Selbstwertgefühl entwickeln.</li>
+            <li><strong>Praktischer Glaube im Alltag:</strong> Gebet, Dankbarkeit, Selbstbeherrschung und gesunde Beziehungen in Ehe, Familie und Beruf.</li>
+          </ul>
+
+          <h2>Offizielle deutsche Kanäle</h2>
+          <div class="social-icon-row" role="group" aria-label="Offizielle deutsche Kanäle von Joyce Meyer">
+            <a class="social-icon-btn" href="${escapeHtml(siteConfig.officialSiteUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Offizielle deutsche Website" title="joyce-meyer.de">${renderIcon('globe', 20)}</a>
+            <a class="social-icon-btn" href="${escapeHtml(siteConfig.facebookUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Facebook Joyce Meyer Deutschland" title="Facebook">${renderIcon('facebook', 20)}</a>
+            <a class="social-icon-btn" href="${escapeHtml(siteConfig.instagramUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Instagram Joyce Meyer Deutschland" title="Instagram">${renderIcon('instagram', 20)}</a>
+            <a class="social-icon-btn" href="${escapeHtml(siteConfig.youtubeChannelUrl)}" target="_blank" rel="noopener noreferrer" aria-label="YouTube Joyce Meyer Deutschland" title="YouTube">${renderIcon('video', 20)}</a>
+            <a class="social-icon-btn" href="${escapeHtml(siteConfig.pinterestUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Pinterest Joyce Meyer Deutschland" title="Pinterest">${renderIcon('pinterest', 20)}</a>
+          </div>
+
+          <div class="notice-box notice-box-warning" style="margin-top:1.5rem;">
+            <strong>Transparenz- &amp; Unabhängigkeitshinweis:</strong> Diese Website ist ein unabhängiges, nicht-kommerzielles Archivprojekt und steht in keiner offiziellen Verbindung zu <bdi dir="ltr">Joyce Meyer Ministries</bdi>.
+          </div>
+        `,
+      },
+      {
+        route: '/about/',
+        nav: '',
+        title: 'Über diese Website',
+        body: `
+          <h1>Über die Website <bdi dir="ltr" style="display:inline-block;white-space:nowrap;">joycemeyer-de.github.io</bdi></h1>
+          <p>Diese Website ist eine schnelle, vollständig automatisierte statische Web-Plattform auf <bdi dir="ltr">GitHub Pages</bdi>, die deutschsprachige tägliche Andachten, Lesepläne, YouTube-Videos und Bibelstellenverweise übersichtlich und durchsuchbar bündelt.</p>
+          <div class="info-pillars-grid">
+            <div class="pillar-card">
+              <h3>${renderIcon('sparkles', 18)} Automatische Synchronisation</h3>
+              <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);">Inhalte werden regelmäßig automatisch aus den offiziellen deutschen Quellen (<bdi dir="ltr">joyce-meyer.de</bdi> &amp; <bdi dir="ltr">@JoyceMeyerDeutsch</bdi>) synchronisiert, bereinigt und kategorisiert.</p>
+            </div>
+            <div class="pillar-card">
+              <h3>${renderIcon('bible', 18)} Bibelstellen &amp; deutsche Suche</h3>
+              <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);">Index aller 66 Bücher der Bibel mit direkter Verlinkung auf <bdi dir="ltr">Bible.com</bdi> sowie umlaut- und <bdi dir="ltr">ß</bdi>-toleranter Volltextsuche.</p>
+            </div>
+            <div class="pillar-card">
+              <h3>${renderIcon('shield', 18)} Datenschutz &amp; Transparenz</h3>
+              <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);">Keine Werbung, kein Tracking, kein Admin-Backend und Zwei-Klick-Datenschutz für eingebettete YouTube-Videos.</p>
+            </div>
+          </div>
+          <p>Aktuell umfasst das Archiv <strong data-live-stat="devotionals">${devotionals.length}</strong> tägliche Andachten, <strong data-live-stat="posts">${posts.length}</strong> Beiträge &amp; Lesepläne sowie <strong data-live-stat="videos">${videos.length}</strong> YouTube-Videos und Shorts (insgesamt <strong data-live-stat="total">${allContents.length}</strong> Einträge).</p>
+          <h2>Offizielle Kanäle &amp; Quellen</h2>
+          <div class="social-icon-row" role="group" aria-label="Offizielle Kanäle">
+            <a class="social-icon-btn" href="${escapeHtml(siteConfig.officialSiteUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Offizielle Website joyce-meyer.de" title="joyce-meyer.de">${renderIcon('globe', 20)}</a>
+            <a class="social-icon-btn" href="${escapeHtml(siteConfig.facebookUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">${renderIcon('facebook', 20)}</a>
+            <a class="social-icon-btn" href="${escapeHtml(siteConfig.instagramUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">${renderIcon('instagram', 20)}</a>
+            <a class="social-icon-btn" href="${escapeHtml(siteConfig.youtubeChannelUrl)}" target="_blank" rel="noopener noreferrer" aria-label="YouTube @JoyceMeyerDeutsch" title="YouTube">${renderIcon('video', 20)}</a>
+            <a class="social-icon-btn" href="${escapeHtml(siteConfig.pinterestUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Pinterest" title="Pinterest">${renderIcon('pinterest', 20)}</a>
+          </div>
+        `,
+      },
+      {
+        route: '/copyright/',
+        nav: '',
+        title: 'Urheberrecht & Lizenzen',
+        body: `
+          <h1>Urheberrecht, Quellen &amp; Lizenzen</h1>
+          <div class="notice-box notice-box-warning" style="margin-bottom:1.25rem;">
+            <strong>Unabhängigkeitshinweis:</strong> Diese Website ist ein unabhängiges, nicht-kommerzielles Projekt und steht in keiner offiziellen Verbindung zu <bdi dir="ltr">Joyce Meyer Ministries</bdi>.
+          </div>
+          <h2>1. Plattform &amp; Quellcode</h2>
+          <p>Quellcode, technische Architektur und Design dieser Plattform gehören zum Open-Source-Projekt <bdi dir="ltr">joycemeyer-de.github.io</bdi>.</p>
+          <h2>2. Inhalte von Joyce Meyer</h2>
+          <p>Alle Urheberrechte an den Originalandachten, Texten und Lehren liegen bei <strong>Joyce Meyer Ministries Deutschland</strong> (<bdi dir="ltr">joyce-meyer.de</bdi>). Jede Seite verweist direkt auf die Originalquelle.</p>
+          <h2>3. YouTube-Videos</h2>
+          <p>Es werden keine Videos heruntergeladen oder neu gehostet. Die Wiedergabe erfolgt ausschließlich über den offiziellen YouTube-Player (<bdi dir="ltr">youtube-nocookie.com</bdi>) nach Zustimmung der Nutzer.</p>
+          <h2>4. Deutsche Bibelübersetzungen</h2>
+          <div class="info-pillars-grid">
+            ${translations
+              .map(
+                (t) => `
+              <div class="pillar-card">
+                <h3 style="justify-content:space-between;">
+                  <span>${escapeHtml(t.name_local)}</span>
+                  <span class="badge">${escapeHtml(t.code)}</span>
+                </h3>
+                <p style="margin:0 0 0.45rem;font-size:0.84rem;color:var(--text-secondary);"><strong>Verlag:</strong> ${escapeHtml(t.publisher)}</p>
+                <p style="margin:0 0 0.45rem;font-size:0.82rem;color:var(--text-secondary);">${escapeHtml(t.copyright_text_local || '')}</p>
+                <p style="margin:0;font-size:0.76rem;color:var(--text-muted);">${escapeHtml(t.required_copyright_text || '')}</p>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+          <h2>5. Kontakt für rechtliche Hinweise</h2>
+          <p>Bei Fragen zum Urheberrecht oder Löschungswünschen nutzen Sie bitte die Seite <a href="${withBase(basePath, '/contact/')}">Kontakt</a>.</p>
+        `,
+      },
+      {
+        route: '/privacy/',
+        nav: '',
+        title: 'Datenschutz',
+        body: `
+          <h1>Datenschutzerklärung</h1>
+          <p>Diese Website wurde nach dem Prinzip „Privacy by Design“ ohne Benutzerkonten, Admin-Backend oder Werbe-Tracker entwickelt:</p>
+          <ul>
+            <li><strong>Statisches Hosting (GitHub Pages):</strong> Alle Seiten werden rein statisch ausgeliefert; es existiert keine serverseitige Benutzerdatenbank.</li>
+            <li>
+              <strong>YouTube Zwei-Klick-Lösung:</strong>
+              Um eine ungewollte Übertragung von IP-Adressen oder Cookies an YouTube/Google zu verhindern, wird beim Seitenaufruf kein Player automatisch geladen. Der Player (<bdi dir="ltr">youtube-nocookie.com</bdi>) startet erst nach aktivem Klick auf <strong>„Zustimmen &amp; Video laden“</strong> oder entsprechender Cookie-Freigabe.
+            </li>
+            <li><strong>Lokaler Font (<bdi dir="ltr">Inter-Variable.woff2</bdi>):</strong> Die Schriftart wird vollständig lokal auf dieser Domain gehostet — es erfolgen keine Anfragen an externe Google-Fonts-Server.</li>
+            <li><strong>Browserspeicher (<bdi dir="ltr">localStorage</bdi>):</strong> Dein Cookie-Status (notwendig) sowie optional Hell-/Dunkelmodus und bevorzugte Bibelübersetzung werden ausschließlich lokal in deinem Browser gespeichert.</li>
+            <li><strong>Bible.com-Links:</strong> Bibelstellen verlinken direkt auf <bdi dir="ltr">Bible.com</bdi>; vor dem Anklicken werden keine Daten übertragen.</li>
+          </ul>
+          <p style="margin-top:1.25rem;"><a class="btn btn-primary btn-sm" href="${withBase(basePath, '/cookies/')}">Cookie-Einstellungen verwalten</a></p>
+        `,
+      },
+      {
+        route: '/cookies/',
+        nav: '',
+        title: 'Cookie-Einstellungen',
+        body: `
+          <h1>Cookie-Verwaltung &amp; Datenschutzeinstellungen</h1>
+          <p>Hier kannst du deine Einstellungen für funktionale Präferenzen und externe Medien jederzeit anpassen.</p>
+          <div id="cookie-page-form" class="cookie-options-panel" style="border:0;margin-top:1rem;">
+            <label class="cookie-option-row is-disabled">
+              <span><strong>Notwendig (immer aktiv)</strong><br><small>Speichert deinen aktuellen Datenschutz-Status.</small></span>
+              <input type="checkbox" class="toggle-switch" role="switch" checked disabled>
+            </label>
+            <label class="cookie-option-row">
+              <span><strong>Funktional</strong><br><small>Speichert Hell-/Dunkelmodus und deine bevorzugte Bibelübersetzung.</small></span>
+              <input type="checkbox" class="toggle-switch" role="switch" data-consent-toggle="functional">
+            </label>
+            <label class="cookie-option-row is-disabled">
+              <span><strong>Statistik (deaktiviert)</strong><br><small>Derzeit ist kein Tracking-Dienst aktiv.</small></span>
+              <input type="checkbox" class="toggle-switch" role="switch" data-consent-toggle="analytics" disabled>
+            </label>
+            <label class="cookie-option-row">
+              <span><strong>Externe Medien (YouTube)</strong><br><small>Erlaubt das direkte Laden des offiziellen YouTube-Players.</small></span>
+              <input type="checkbox" class="toggle-switch" role="switch" data-consent-toggle="external_media">
+            </label>
+            <div class="cookie-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-cookie-action="accept-all">Alle akzeptieren</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-cookie-action="save-custom">Auswahl speichern</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-cookie-action="reject-optional">Optionale ablehnen</button>
+            </div>
+          </div>
+        `,
+      },
+      {
+        route: '/imprint/',
+        nav: '',
+        title: 'Impressum & Rechtliche Hinweise',
+        body: `
+          <h1>Impressum &amp; Rechtliche Hinweise</h1>
+          <p><bdi dir="ltr">joycemeyer-de.github.io</bdi> ist ein nicht-kommerzielles, unabhängiges Informations- und Archivprojekt auf Deutsch, das rein statisch über <bdi dir="ltr">GitHub Pages</bdi> bereitgestellt wird.</p>
+          <h2>Datenquellen &amp; Unabhängigkeit</h2>
+          <ul>
+            <li>Alle Beiträge, Andachten und Videos werden automatisch aus den offiziellen deutschen Quellen (<bdi dir="ltr">joyce-meyer.de</bdi> und <bdi dir="ltr">@JoyceMeyerDeutsch</bdi>) synchronisiert.</li>
+            <li>Es besteht keine offizielle Verbindung zu <bdi dir="ltr">Joyce Meyer Ministries</bdi>, YouTube oder den Bibelverlagen.</li>
+          </ul>
+          <h2>Haftung für externe Links</h2>
+          <p>Diese Website enthält direkte Links zu externen Angeboten (<bdi dir="ltr">joyce-meyer.de</bdi>, <bdi dir="ltr">youtube.com</bdi>, <bdi dir="ltr">bible.com</bdi>). Für die Inhalte der verlinkten Seiten sind ausschließlich deren Betreiber verantwortlich.</p>
+          <p>Für technische oder rechtliche Anfragen nutzen Sie bitte die Seite <a href="${withBase(basePath, '/contact/')}">Kontakt</a>.</p>
+        `,
+      },
+      {
+        route: '/contact/',
+        nav: '',
+        title: 'Kontakt & Über den Entwickler',
+        body: `
+          <h1>Kontakt &amp; Über den Entwickler</h1>
+
+          <div class="notice-box" style="margin-bottom:1.5rem;">
+            <h2 style="margin:0 0 0.5rem;font-size:1.1rem;color:var(--text-primary);">Über mich &amp; das Ziel dieses Projekts</h2>
+            <p style="margin:0 0 0.65rem;">
+              Ich bin <strong>Amir Argani</strong>, Software-Ingenieur und Spezialist für Data Science &amp; KI (<bdi dir="ltr">Data Science &amp; AI</bdi>) mit Wohnsitz in Deutschland. Meine Leidenschaft für automatisierte, saubere und zuverlässige Systeme hat mich dazu bewegt, diese Plattform völlig unabhängig und nicht-kommerziell zu entwickeln.
+            </p>
+            <p style="margin:0 0 0.85rem;">
+              <strong>Mein Ziel mit dieser Website</strong> ist es, deutschsprachige tägliche Andachten, Videos, Lesepläne, Podcasts und Bibelverweise in einer modernen, schnellen, werbefreien und datenschutzfreundlichen Umgebung dauerhaft zugänglich zu machen.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+              <a class="btn btn-primary btn-sm" href="https://linkedin.com/in/amir-argani" target="_blank" rel="noopener noreferrer">${renderIcon('linkedin', 15)} LinkedIn</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/amirargani" target="_blank" rel="noopener noreferrer">${renderIcon('github', 15)} GitHub</a>
+              <a class="btn btn-secondary btn-sm" href="https://amirargani.github.io/" target="_blank" rel="noopener noreferrer">${renderIcon('globe', 15)} Persönliche Website (<bdi dir="ltr">amirargani.github.io</bdi>)</a>
+            </div>
+          </div>
+
+          <p>Für Verbesserungsvorschläge, Fehlermeldungen oder urheberrechtliche Anfragen stehen dir folgende Kontaktwege zur Verfügung:</p>
+          <div class="info-pillars-grid">
+            <div class="pillar-card">
+              <h3>${renderIcon('code', 18)} GitHub-Repository</h3>
+              <p style="margin:0 0 0.75rem;font-size:0.88rem;color:var(--text-secondary);">Fehlermeldungen, Feedback oder rechtliche Hinweise direkt über das öffentliche Repository einreichen.</p>
+              <a class="btn btn-primary btn-sm" href="${escapeHtml(siteConfig.websiteRepo)}/issues" target="_blank" rel="noopener noreferrer">Issue auf GitHub öffnen ${renderIcon('external', 13)}</a>
+            </div>
+            <div class="pillar-card">
+              <h3>${renderIcon('shield', 18)} Offizielle Organisation</h3>
+              <p style="margin:0 0 0.75rem;font-size:0.88rem;color:var(--text-secondary);">Für direkte Anfragen an Joyce Meyer Ministries Deutschland besuche bitte die offizielle Website.</p>
+              <a class="btn btn-secondary btn-sm" href="${escapeHtml(siteConfig.officialSiteUrl)}" target="_blank" rel="noopener noreferrer">Offizielle deutsche Website ${renderIcon('external', 13)}</a>
+            </div>
+          </div>
+        `,
+      },
+    ];
+
+    for (const p of staticPages) {
+      writePage(
+        p.route,
+        renderLayout({
+          siteConfig,
+          title: p.title,
+          canonicalPath: p.route,
+          activeNav: p.nav,
+          bodyHtml: `<section class="section"><div class="container prose-container"><article class="prose-card prose-body">${p.body}</article></div></section>`,
+        })
+      );
+    }
+
+    // 9. 404, SITEMAP, ROBOTS, .nojekyll
+    writePage(
+      '/404.html',
+      renderLayout({
+        siteConfig,
+        title: 'Seite nicht gefunden (404)',
+        canonicalPath: '/404.html',
+        bodyHtml: `
+          <section class="section">
+            <div class="container prose-container">
+              <div class="empty-state">
+                <h1 style="margin:0 0 0.6rem;font-size:2rem;">404 — Seite nicht gefunden</h1>
+                <p style="margin:0 0 1.25rem;">Die angeforderte Adresse wurde möglicherweise verschoben oder existiert nicht mehr.</p>
+                <div style="display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;">
+                  <a class="btn btn-primary" href="${withBase(basePath, '/')}">Zur Startseite</a>
+                  <a class="btn btn-secondary" href="${withBase(basePath, '/search/')}">Website durchsuchen</a>
+                </div>
+              </div>
+            </div>
+          </section>
+        `,
+      })
+    );
+
+    const baseRoot = siteConfig.siteUrl.replace(/\/+$/, '');
+    const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Array.from(
+      new Set(sitemapRoutes)
+    )
+      .map((r) => `  <url><loc>${escapeHtml(baseRoot + r)}</loc></url>`)
+      .join('\n')}\n</urlset>\n`;
+    fs.writeFileSync(path.join(outDir, 'sitemap.xml'), sitemapXml, 'utf8');
+    fs.writeFileSync(
+      path.join(outDir, 'robots.txt'),
+      `User-agent: *\nAllow: /\nSitemap: ${baseRoot}/sitemap.xml\n`,
+      'utf8'
+    );
+    fs.writeFileSync(path.join(outDir, '.nojekyll'), '', 'utf8');
+
+    return { totalPages };
+  } finally {
+    db.close();
+  }
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const result = buildStaticSite();
+  console.log(`Static German site built successfully: ${result.totalPages} HTML pages generated in dist/.`);
+}

@@ -1,0 +1,83 @@
+[
+  {
+    "slug": "faith-trust",
+    "nameLocal": "Glaube & Vertrauen",
+    "nameEn": "Faith & Trust",
+    "descriptionLocal": "Ermutigungen und Andachten über wachsenden Glauben, tiefes Gottvertrauen und die Verheißungen Gottes in jeder Lebenslage.",
+    "icon": "sparkles",
+    "sortOrder": 1,
+    "keywords": ["glaube", "glauben", "vertrauen", "vertrau", "hoffnung", "verheißung", "zuversicht", "wunder", "treue"]
+  },
+  {
+    "slug": "prayer-bible-spirit",
+    "nameLocal": "Gebet, Bibel & Heiliger Geist",
+    "nameEn": "Prayer, Bible & Holy Spirit",
+    "descriptionLocal": "Praktische Impulse für ein lebendiges Gebetsleben, das Lesen der Bibel und die Führung durch den Heiligen Geist.",
+    "icon": "book-open",
+    "sortOrder": 2,
+    "keywords": ["gebet", "beten", "heiliger geist", "heiligen geist", "bibel", "wort gottes", "anbetung", "dankbarkeit", "danken", "gegenwart gottes"]
+  },
+  {
+    "slug": "forgiveness-healing",
+    "nameLocal": "Vergebung, Heilung & Emotionen",
+    "nameEn": "Forgiveness, Healing & Emotions",
+    "descriptionLocal": "Freiheit von Bitterkeit, Scham und alten Verletzungen sowie innere Heilung für Geist, Seele und Körper.",
+    "icon": "heart",
+    "sortOrder": 3,
+    "keywords": ["vergebung", "vergeben", "heilung", "heilen", "emotion", "gefühl", "scham", "zorn", "wut", "bitterkeit", "trauer", "depression", "verletzung", "freiheit", "gnade"]
+  },
+  {
+    "slug": "peace-anxiety",
+    "nameLocal": "Frieden, Angst & Stress",
+    "nameEn": "Peace, Anxiety & Stress",
+    "descriptionLocal": "Sorgen, Ängste und alltäglichen Druck überwinden durch den Frieden Gottes, der höher ist als alle Vernunft.",
+    "icon": "feather",
+    "sortOrder": 4,
+    "keywords": ["frieden", "friede", "angst", "ängste", "sorge", "sorgen", "stress", "druck", "müde", "ruhe", "geduld", "gelassenheit", "furcht"]
+  },
+  {
+    "slug": "identity-character",
+    "nameLocal": "Identität, Wert & Charakter",
+    "nameEn": "Identity, Self-Worth & Character",
+    "descriptionLocal": "Deine wahre Identität in Christus erkennen, gesundes Selbstwertgefühl entwickeln und christlichen Charakter stärken.",
+    "icon": "shield",
+    "sortOrder": 5,
+    "keywords": ["identität", "wert", "selbstwert", "demut", "ehrlichkeit", "charakter", "selbstbeherrschung", "sünde", "verurteilung", "neue schöpfung", "angenommen"]
+  },
+  {
+    "slug": "relationships-family",
+    "nameLocal": "Beziehungen, Ehe & Familie",
+    "nameEn": "Relationships, Marriage & Family",
+    "descriptionLocal": "Biblische Prinzipien für gesunde Beziehungen, bedingungslose Liebe, eine starke Ehe und harmonisches Familienleben.",
+    "icon": "users",
+    "sortOrder": 6,
+    "keywords": ["ehe", "familie", "beziehung", "beziehungen", "liebe", "freund", "partner", "kinder", "eltern", "menschen", "einander", "vergeben"]
+  },
+  {
+    "slug": "mind-words-attitude",
+    "nameLocal": "Gedanken, Worte & Einstellung",
+    "nameEn": "Mind, Words & Attitude",
+    "descriptionLocal": "Erneuerung des Denkens, die Kraft lebensbejahender Worte und eine positive Haltung im Alltag.",
+    "icon": "sun",
+    "sortOrder": 7,
+    "keywords": ["gedanken", "denken", "einstellung", "haltung", "wort", "worte", "zunge", "reden", "gewohnheit", "entscheidung", "entscheiden", "traum"]
+  },
+  {
+    "slug": "spiritual-warfare",
+    "nameLocal": "Geistlicher Kampf & Prüfungen",
+    "nameEn": "Spiritual Warfare & Trials",
+    "descriptionLocal": "Standhaft bleiben gegen Versuchungen und Lügen und in Herausforderungen und Prüfungen im Glauben siegen.",
+    "icon": "flame",
+    "sortOrder": 8,
+    "keywords": ["kampf", "schlachtfeld", "teufel", "feind", "versuchung", "prüfung", "schwierigkeit", "herausforderung", "sieg", "autorität", "standhaft"]
+  },
+  {
+    "slug": "daily-life-joy",
+    "nameLocal": "Alltag, Freude & Bestimmung",
+    "nameEn": "Daily Life, Joy & Purpose",
+    "descriptionLocal": "Das tägliche Leben genießen, Gottes Bestimmung entdecken und mit Freude seinen Plan verfolgen.",
+    "icon": "compass",
+    "sortOrder": 9,
+    "keywords": ["alltag", "leben", "freude", "fröhlich", "bestimmung", "ziel", "erfolg", "segen", "arbeit", "dienen", "zukunft", "neuanfang"]
+  }
+]
