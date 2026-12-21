@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-21
 
+- `e7ca37d` – fix(i18n): use Unicode letter boundaries for German ß auto-correction
 - `2428313` – feat(i18n): add automatic orthography normalization in sync pipeline
 - `c2591dc` – fix(i18n): fix German capitalization in homepage devotionals heading
 - `3c429f2` – feat(changelog): add English Auto-Sync entries to CHANGELOG.md
