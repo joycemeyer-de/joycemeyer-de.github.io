@@ -393,7 +393,7 @@ export function buildStaticSite(options = {}) {
           <div class="container">
             <div class="section-header">
               <div>
-                <h2 class="section-title">Aktuelle Tägliche Andachten</h2>
+                <h2 class="section-title">Aktuelle tägliche Andachten</h2>
                 <p class="section-subtitle">Automatisch synchronisierte deutsche Andachten von Joyce Meyer Ministries</p>
               </div>
               <a class="btn btn-ghost btn-sm" href="${withBase(basePath, '/devotionals/')}">Alle ansehen (${devotionals.length}) ${renderIcon('arrowRight', 15)}</a>
