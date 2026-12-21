@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { buildSearchableGerman } from './textNormalizer.mjs';
+import { autoCorrectGermanText, buildSearchableGerman } from './textNormalizer.mjs';
 import { extractBibleReferences } from './bibleParser.mjs';
 import { categorizeContent } from './categorizer.mjs';
 import { renderIcon } from '../build/icons.mjs';
@@ -117,10 +117,12 @@ function decodeBasicEntities(raw) {
 }
 
 export function cleanVideoTitle(rawTitle) {
-  return decodeBasicEntities(rawTitle)
-    .replace(/\s*#(?:shorts?|andacht|losungen|joycemeyerdeutschland|joycemeyer)\b/gi, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+  return autoCorrectGermanText(
+    decodeBasicEntities(rawTitle)
+      .replace(/\s*#(?:shorts?|andacht|losungen|joycemeyerdeutschland|joycemeyer)\b/gi, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+  );
 }
 
 export function cleanVideoDescription(rawDesc, fallbackTitle = '') {
@@ -562,8 +564,8 @@ export function syncFromDeArchive(db, sourceDir, options = {}) {
 
       const hasVerifiedDevotional = Boolean(entry.devotionalUrl && entry.devotionalStatus === 'ok');
       const contentType = entry.type === 'Andacht' || hasVerifiedDevotional ? 'devotional' : 'post';
-      const title = decodeBasicEntities(entry.title).replace(/\s+/g, ' ').trim();
-      const bodyText = decodeBasicEntities(entry.contentText || '').trim();
+      const title = autoCorrectGermanText(decodeBasicEntities(entry.title).replace(/\s+/g, ' ').trim());
+      const bodyText = autoCorrectGermanText(decodeBasicEntities(entry.contentText || '').trim());
       const description = buildExcerpt(bodyText, 190);
       const bodyHtml = sanitizeTextToHtml(bodyText);
       const publishedAt = String(entry.date || '2026-01-01').trim();
@@ -666,7 +668,7 @@ export function syncFromDeArchive(db, sourceDir, options = {}) {
       const isShort = video.kind === 'Short';
       const contentType = isShort ? 'short' : 'video';
       const title = cleanVideoTitle(video.title);
-      const bodyText = cleanVideoDescription(video.shortDescription || '', title);
+      const bodyText = autoCorrectGermanText(cleanVideoDescription(video.shortDescription || '', title));
       const description = buildExcerpt(bodyText || title, 190);
       const bodyHtml = sanitizeTextToHtml(bodyText);
       const publishedAt = String(video.publishDate || '2026-01-01').trim();

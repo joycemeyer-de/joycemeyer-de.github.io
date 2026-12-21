@@ -89,3 +89,39 @@ export function formatGermanDate(isoDate) {
     iso: raw,
   };
 }
+
+const GERMAN_SAFE_FIXES = [
+  [/\bdaß\b/g, 'dass'],
+  [/\bDaß\b/g, 'Dass'],
+  [/\bmuß\b/g, 'muss'],
+  [/\bMuß\b/g, 'Muss'],
+  [/\bläßt\b/g, 'lässt'],
+  [/\bLäßt\b/g, 'Lässt'],
+  [/\bwußte\b/g, 'wusste'],
+  [/\bWußte\b/g, 'Wusste'],
+  [/\bbewußt\b/g, 'bewusst'],
+  [/\bBewußt\b/g, 'Bewusst'],
+  [/\bSchluß\b/g, 'Schluss'],
+  [/\bschluß\b/g, 'schluss'],
+];
+
+/**
+ * Automatically normalizes German display text (Unicode NFC, invisible characters,
+ * stray spaces before punctuation, and unambiguous legacy "ß" spellings).
+ * Preserves proper names, technical identifiers, and line breaks.
+ * @param {string} input
+ * @returns {string}
+ */
+export function autoCorrectGermanText(input) {
+  if (!input) return '';
+  let out = String(input)
+    .normalize('NFC')
+    .replace(/[\u200B-\u200D\uFEFF]/g, '')
+    .replace(/\u00A0/g, ' ')
+    .replace(/[ \t]{2,}/g, ' ')
+    .replace(/ +([,.;:!?])/g, '$1');
+  for (const [pattern, replacement] of GERMAN_SAFE_FIXES) {
+    out = out.replace(pattern, replacement);
+  }
+  return out.trim();
+}

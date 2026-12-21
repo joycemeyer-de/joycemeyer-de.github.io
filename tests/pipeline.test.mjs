@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { openDatabase, runMigrations } from '../db/database.mjs';
 import {
+  autoCorrectGermanText,
   normalizeGerman,
   buildSearchableGerman,
   formatGermanDate,
@@ -183,4 +184,15 @@ test('SQLite sync, FTS5, license gate, daily engine, and static build work end-t
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+test('German auto-correction normalizes punctuation, spaces, and legacy daß/muß forms', () => {
+  assert.equal(
+    autoCorrectGermanText('Man  muß wissen , daß Gott  hilft .'),
+    'Man muss wissen, dass Gott hilft.'
+  );
+  assert.equal(
+    autoCorrectGermanText('Joyce Meyer:\u00A0Glaube\u200B & Vertrauen'),
+    'Joyce Meyer: Glaube & Vertrauen'
+  );
 });
