@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-21
 
+- `c2591dc` – fix(i18n): fix German capitalization in homepage devotionals heading
 - `3c429f2` – feat(changelog): add English Auto-Sync entries to CHANGELOG.md
 - `6dba59d` – docs(agent): document 6h cron, rebase autostash, daily filter, and progress bar fix
 - `fed1a7f` – ci: use git pull --rebase --autostash and stage farsi_resources.json
