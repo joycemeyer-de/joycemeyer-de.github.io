@@ -660,10 +660,10 @@ export function buildStaticSite(options = {}) {
                     <div style="margin-top:1.25rem;">
                       <h2 style="font-size:0.95rem;margin:0 0 0.6rem;color:var(--text-secondary);">Offizielle Kanäle von Joyce Meyer Deutschland:</h2>
                       <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-                        <a class="btn btn-secondary btn-sm" href="${escapeHtml(siteConfig.officialSiteUrl)}" target="_blank" rel="noopener noreferrer">${renderIcon('globe', 15)} <span>Offizielle Website (joyce-meyer.de)</span> ${renderIcon('external', 13)}</a>
-                        <a class="btn btn-secondary btn-sm" href="${escapeHtml(siteConfig.facebookUrl)}" target="_blank" rel="noopener noreferrer">${renderIcon('facebook', 15)} <span>Facebook</span> ${renderIcon('external', 13)}</a>
-                        <a class="btn btn-secondary btn-sm" href="${escapeHtml(siteConfig.instagramUrl)}" target="_blank" rel="noopener noreferrer">${renderIcon('instagram', 15)} <span>Instagram</span> ${renderIcon('external', 13)}</a>
-                        <a class="btn btn-secondary btn-sm" href="${escapeHtml(siteConfig.pinterestUrl)}" target="_blank" rel="noopener noreferrer">${renderIcon('pinterest', 15)} <span>Pinterest</span> ${renderIcon('external', 13)}</a>
+                        <a class="share-btn" href="${escapeHtml(siteConfig.officialSiteUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Offizielle Website (joyce-meyer.de)" title="Offizielle Website (joyce-meyer.de)">${renderIcon('globe', 18)}</a>
+                        <a class="share-btn" href="${escapeHtml(siteConfig.facebookUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">${renderIcon('facebook', 18)}</a>
+                        <a class="share-btn" href="${escapeHtml(siteConfig.instagramUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">${renderIcon('instagram', 18)}</a>
+                        <a class="share-btn" href="${escapeHtml(siteConfig.pinterestUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Pinterest" title="Pinterest">${renderIcon('pinterest', 18)}</a>
                       </div>
                     </div>
                   `
