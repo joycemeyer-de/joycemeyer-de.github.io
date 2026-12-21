@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-21
 
+- `288d60d` – fix(build): exclude future-dated devotionals from Featured Devotional
 - `4c7d4f3` – ci(sync): switch scheduled sync to every 6 hours and bypass daily JSON cache
 
 ## [Commits] - 2026-12-20
