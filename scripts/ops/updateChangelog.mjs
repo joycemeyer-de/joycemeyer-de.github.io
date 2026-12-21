@@ -116,6 +116,14 @@ function buildAutoSyncSection(postsLabel) {
   return [entry, ...filtered].join('\n\n');
 }
 
+/** Escapes HTML angle brackets outside inline backtick spans so tags like `<code>` render safely in Markdown. */
+function formatCommitSubject(subject) {
+  return String(subject || '')
+    .split(/(`[^`]*`)/g)
+    .map((part) => (part.startsWith('`') && part.endsWith('`') ? part : part.replace(/</g, '&lt;').replace(/>/g, '&gt;')))
+    .join('');
+}
+
 /** Generates updated CHANGELOG.md grouped by commit date above the historical baseline. */
 export function updateChangelogFile({ autoSync = false, postsLabel = 'articles & reading plans' } = {}) {
   const commits = readGitCommits();
@@ -129,7 +137,7 @@ export function updateChangelogFile({ autoSync = false, postsLabel = 'articles &
   for (const [date, items] of byDate.entries()) {
     autoSections.push(`## [Commits] - ${date}\n`);
     for (const item of items) {
-      autoSections.push(`- \`${item.hash}\` – ${item.subject}`);
+      autoSections.push(`- \`${item.hash}\` – ${formatCommitSubject(item.subject)}`);
     }
     autoSections.push('');
   }
