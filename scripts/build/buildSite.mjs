@@ -13,10 +13,16 @@ import {
   renderTranslationSelector,
   renderPagination,
   renderDateBadge,
+  renderShareBar,
   withBase,
   contentUrl,
   CONTENT_TYPE_LABELS,
 } from './templates.mjs';
+import {
+  syncShortLinks,
+  renderShortLinkRedirectHtml,
+  resolvePreviewImage,
+} from './shortLinks.mjs';
 import { renderIcon } from './icons.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -210,6 +216,11 @@ export function buildStaticSite(options = {}) {
       fs.writeFileSync(filePath, JSON.stringify(data), 'utf8');
     }
 
+    function writeFileEnsuringDir(filePath, content) {
+      fs.mkdirSync(path.dirname(filePath), { recursive: true });
+      fs.writeFileSync(filePath, content, 'utf8');
+    }
+
     // Client JSON data files
     const dailyHighlightsMap = {};
     for (const row of dailyHighlightsRows) {
@@ -271,6 +282,41 @@ export function buildStaticSite(options = {}) {
       rNorm: buildSearchableGerman(item.bibleRefs.map((r) => r.display_local).join(' ')),
     }));
     writeJson('/data/search-index.json', searchIndex);
+
+    const { map: shortLinkMap, allLinks: shortLinksAll } = syncShortLinks(db, {
+      siteConfig,
+      basePath,
+      contents: allContents,
+      categories,
+      resourcePages: [
+        { key: 'resources', route: '/resources/', title: 'Offizielle deutsche Ressourcen', description: 'Lesepläne, Podcasts, E-Books und TV-Sendezeiten auf Deutsch' },
+        { key: 'reading-plans', route: '/reading-plans/', title: 'Lesepläne', description: 'Deutsche Bibel-Lesepläne von Joyce Meyer' },
+        { key: 'podcasts', route: '/podcasts/', title: 'Podcasts & Audio', description: 'Deutsche Predigten und Podcasts zum Anhören' },
+        { key: 'ebooks', route: '/ebooks/', title: 'E-Books & Ratgeber', description: 'Deutsche E-Books und Ratgeber von Joyce Meyer' },
+        { key: 'tv-schedule', route: '/tv-schedule/', title: 'TV & Sendezeiten', description: 'Sendezeiten der deutschen Joyce-Meyer-Sendungen' },
+      ],
+      staticPages: [
+        { key: 'bible', route: '/bible/', title: 'Deutsche Bibelübersicht', description: 'Alle 66 Bücher der Bibel mit Direktlinks zu Bible.com' },
+        { key: 'about-jm', route: '/about-joyce-meyer/', title: 'Über Joyce Meyer', description: 'Biografie und offizielle deutsche Kanäle von Joyce Meyer' },
+      ],
+    });
+
+    const siteRootUrl = siteConfig.siteUrl.replace(/\/+$/, '');
+    function shortInfoForKey(entityKey) {
+      const link = shortLinkMap.get(entityKey);
+      if (!link) return { shortCode: null, shortUrl: null };
+      return {
+        shortCode: link.code,
+        shortUrl: `${siteRootUrl}${withBase(basePath, `/s/${link.code}/`)}`,
+      };
+    }
+
+    for (const link of shortLinksAll) {
+      writeFileEnsuringDir(
+        path.join(outDir, 's', link.code, 'index.html'),
+        renderShortLinkRedirectHtml({ siteConfig, basePath, link })
+      );
+    }
 
     // 1. HOME PAGE (/)
     const currentDevotionals = devotionals.filter(
@@ -555,6 +601,9 @@ export function buildStaticSite(options = {}) {
           ? 'Videos'
           : 'Beiträge';
 
+      const itemShort = shortInfoForKey(
+        item.source_id ? `content:${item.source_id}` : `content:slug:${item.slug}`
+      );
       writePage(
         route,
         renderLayout({
@@ -563,6 +612,8 @@ export function buildStaticSite(options = {}) {
           description: item.description,
           canonicalPath: route,
           activeNav,
+          ogImage: resolvePreviewImage(siteConfig, basePath, item),
+          ogType: isVideo ? 'video.other' : 'article',
           jsonLd: {
             '@context': 'https://schema.org',
             '@type': isVideo ? 'VideoObject' : 'Article',
@@ -619,6 +670,7 @@ export function buildStaticSite(options = {}) {
                       : ''
                   }
                   ${renderBibleRefsChips(item.bibleRefs)}
+                  ${renderShareBar({ title: item.title, shortUrl: itemShort.shortUrl })}
                   <div class="notice-box" style="margin-top:1.75rem;">
                     <strong>Quelle &amp; Urheberrecht:</strong>
                     <p style="margin:0.35rem 0 0.65rem;">
@@ -847,6 +899,7 @@ export function buildStaticSite(options = {}) {
       const catItems = allContents.filter((item) =>
         item.categories.some((ic) => ic.slug === cat.slug)
       );
+      const catShort = shortInfoForKey(`category:${cat.slug}`);
       writePage(
         `/categories/${cat.slug}/`,
         renderLayout({
@@ -865,6 +918,7 @@ export function buildStaticSite(options = {}) {
                   </div>
                   <a class="btn btn-secondary btn-sm" href="${withBase(basePath, `/search/?category=${cat.slug}`)}">Erweiterter Filter in der Suche</a>
                 </div>
+                ${renderShareBar({ title: cat.name_local, shortUrl: catShort.shortUrl })}
                 ${
                   catItems.length > 0
                     ? `<div class="cards-grid">${catItems.slice(0, 36).map((item) => renderContentCard(basePath, item)).join('')}</div>`
@@ -1178,11 +1232,23 @@ export function buildStaticSite(options = {}) {
     };
     writeJson('/api/v1/meta.json', apiMeta);
     writeJson('/api/v1/daily.json', { highlights: dailyHighlightsMap, verses: dailyVersesMap });
-    writeJson('/api/v1/devotionals.json', devotionals.map((d) => ({ id: d.id, slug: d.slug, title: d.title, date: d.published_at, description: d.description, url: contentUrl('', d), externalUrl: d.devotional_url })));
-    writeJson('/api/v1/posts.json', posts.map((p) => ({ id: p.id, slug: p.slug, title: p.title, date: p.published_at, description: p.description, url: contentUrl('', p), externalUrl: p.external_url })));
-    writeJson('/api/v1/videos.json', videos.map((v) => ({ id: v.id, slug: v.slug, title: v.title, date: v.published_at, youtubeVideoId: v.youtube_video_id, kind: v.video_kind, url: contentUrl('', v), externalUrl: v.external_url })));
-    writeJson('/api/v1/categories.json', categories);
+    writeJson('/api/v1/devotionals.json', devotionals.map((d) => ({ id: d.id, slug: d.slug, title: d.title, date: d.published_at, description: d.description, url: contentUrl('', d), ...shortInfoForKey(d.source_id ? `content:${d.source_id}` : `content:slug:${d.slug}`), externalUrl: d.devotional_url })));
+    writeJson('/api/v1/posts.json', posts.map((p) => ({ id: p.id, slug: p.slug, title: p.title, date: p.published_at, description: p.description, url: contentUrl('', p), ...shortInfoForKey(p.source_id ? `content:${p.source_id}` : `content:slug:${p.slug}`), externalUrl: p.external_url })));
+    writeJson('/api/v1/videos.json', videos.map((v) => ({ id: v.id, slug: v.slug, title: v.title, date: v.published_at, youtubeVideoId: v.youtube_video_id, kind: v.video_kind, url: contentUrl('', v), ...shortInfoForKey(v.source_id ? `content:${v.source_id}` : `content:slug:${v.slug}`), externalUrl: v.external_url })));
+    writeJson('/api/v1/categories.json', categories.map((c) => ({ ...c, ...shortInfoForKey(`category:${c.slug}`) })));
     writeJson('/api/v1/resources.json', resourcesData);
+    writeJson('/api/v1/shortlinks.json', {
+      version: '1.0.0',
+      count: shortLinksAll.length,
+      items: shortLinksAll.map((l) => ({
+        code: l.code,
+        shortUrl: `${siteRootUrl}${withBase(basePath, `/s/${l.code}/`)}`,
+        targetUrl: `${siteRootUrl}${withBase(basePath, l.target_path)}`,
+        entityType: l.entity_type,
+        title: l.title,
+        status: l.status,
+      })),
+    });
     writeJson('/api/v1/bible/translations.json', translations);
     writeJson('/api/v1/bible/books.json', bibleBooks);
     writeJson('/api/v1/search-index.json', searchIndex);
@@ -1212,6 +1278,7 @@ export function buildStaticSite(options = {}) {
       { path: '/api/v1/videos.json', label: 'YouTube-Videos & Shorts (@JoyceMeyerDeutsch)' },
       { path: '/api/v1/categories.json', label: '9 Themenbereiche' },
       { path: '/api/v1/resources.json', label: 'Offizielle deutsche Ressourcen' },
+      { path: '/api/v1/shortlinks.json', label: `ShortLink-Verzeichnis (/s/...) (${shortLinksAll.length})` },
       { path: '/api/v1/bible/translations.json', label: 'Deutsche Bibelübersetzungen & Lizenzstatus' },
       { path: '/api/v1/bible/books.json', label: '66 Bücher der Bibel' },
       { path: '/api/v1/search-index.json', label: 'Vollständiger Suchindex' },

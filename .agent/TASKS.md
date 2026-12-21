@@ -9,3 +9,4 @@
 - [x] **Phase 7 — Static Site Generator & API v1:** `scripts/build/templates.mjs`, `scripts/build/buildSite.mjs` generating HTML, `sitemap.xml`, `robots.txt`, and `/api/v1/*.json`.
 - [x] **Phase 8 — Automated Verification & CI/CD:** `tests/pipeline.test.mjs` (`node:test`), `.github/workflows/ci.yml`, `.github/workflows/sync-and-deploy.yml`, `.github/workflows/auto-changelog.yml`.
 - [x] **Phase 9 — 1:1 FA Design Parity & Automation Polish (v1.0.1):** Full FA UI parity, footer `DE`/`EN`/`FA` language switcher, Bible.com VOTD sync, separated `/podcasts/` & `/ebooks/`, YouTube boilerplate cleanup, English `README.md` + `scripts/ops/updateReadme.mjs`, and live GitHub Pages deployment (`https://joycemeyer-de.github.io/`).
+- [x] **Phase 10 — Social ShortLinks & Open Graph:** Deterministic Base62 `/s/<code>/` redirect pages (`scripts/build/shortLinks.mjs`), `/api/v1/shortlinks.json`, Open Graph / Twitter Card metadata, and Social Share Bar (`public/assets/js/app.js`).

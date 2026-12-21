@@ -918,6 +918,51 @@
     }
   }
 
+  function initShortLinkSharing() {
+    if (typeof navigator.share === 'function') {
+      document.querySelectorAll('[data-native-share]').forEach((btn) => {
+        btn.hidden = false;
+      });
+    }
+
+    document.addEventListener('click', async (event) => {
+      const copyBtn = event.target.closest('[data-copy-shortlink]');
+      if (copyBtn) {
+        const url = copyBtn.getAttribute('data-copy-shortlink') || '';
+        if (!url) return;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(url);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = url;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          showToast('ShortLink in die Zwischenablage kopiert.');
+        } catch {
+          showToast('Link konnte nicht kopiert werden.', 'error');
+        }
+        return;
+      }
+
+      const nativeBtn = event.target.closest('[data-native-share]');
+      if (nativeBtn && typeof navigator.share === 'function') {
+        const title = nativeBtn.getAttribute('data-share-title') || document.title;
+        const url = nativeBtn.getAttribute('data-share-url') || window.location.href;
+        try {
+          await navigator.share({ title, url });
+        } catch {
+          // User cancelled share sheet
+        }
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initCookieConsent();
     initThemeToggle();
@@ -928,6 +973,7 @@
     initScrollEnhancements();
     initLiveSearchDropdowns();
     initBibleBookFilter();
+    initShortLinkSharing();
     syncDailyCardsForTimezone();
     syncLiveStats();
   });
