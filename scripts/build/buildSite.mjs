@@ -273,9 +273,12 @@ export function buildStaticSite(options = {}) {
     writeJson('/data/search-index.json', searchIndex);
 
     // 1. HOME PAGE (/)
-    const featuredDevotionals = devotionals.slice(0, 6);
+    const currentDevotionals = devotionals.filter(
+      (d) => String(d.published_at || '').slice(0, 10) <= todayIso
+    );
+    const featuredDevotionals = (currentDevotionals.length > 0 ? currentDevotionals : devotionals).slice(0, 6);
     const latestVideos = videos.slice(0, 6);
-    const heroFeatured = devotionals[0] || allContents[0] || null;
+    const heroFeatured = currentDevotionals[0] || devotionals[0] || allContents[0] || null;
     const homeHtml = renderLayout({
       siteConfig,
       title: '',
