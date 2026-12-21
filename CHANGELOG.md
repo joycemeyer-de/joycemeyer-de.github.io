@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-21
 
+- `7b58f39` – style(ui): wrap official channels in share-bar card matching share bar design
 - `97d3624` – style(ui): render official channel and inline source links as icon-only circular buttons
 - `9829c24` – chore(share): remove Instagram button from share bar
 - `5f99503` – fix(og): move meta refresh inside noscript so WhatsApp/social crawlers render preview
