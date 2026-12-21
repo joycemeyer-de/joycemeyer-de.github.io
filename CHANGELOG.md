@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-21
 
+- `9ac6dbe` – fix(changelog): escape HTML angle brackets in commit subjects
 - `de93b21` – feat: add automatic ShortLinks (/s/&lt;code&gt;/), Open Graph/Twitter Cards, and social share bar
 - `e7ca37d` – fix(i18n): use Unicode letter boundaries for German ß auto-correction
 - `2428313` – feat(i18n): add automatic orthography normalization in sync pipeline
