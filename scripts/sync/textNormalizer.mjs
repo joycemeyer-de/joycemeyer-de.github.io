@@ -91,18 +91,18 @@ export function formatGermanDate(isoDate) {
 }
 
 const GERMAN_SAFE_FIXES = [
-  [/\bdaß\b/g, 'dass'],
-  [/\bDaß\b/g, 'Dass'],
-  [/\bmuß\b/g, 'muss'],
-  [/\bMuß\b/g, 'Muss'],
-  [/\bläßt\b/g, 'lässt'],
-  [/\bLäßt\b/g, 'Lässt'],
-  [/\bwußte\b/g, 'wusste'],
-  [/\bWußte\b/g, 'Wusste'],
-  [/\bbewußt\b/g, 'bewusst'],
-  [/\bBewußt\b/g, 'Bewusst'],
-  [/\bSchluß\b/g, 'Schluss'],
-  [/\bschluß\b/g, 'schluss'],
+  [/(?<![\p{L}\p{N}])daß(?![\p{L}\p{N}])/gu, 'dass'],
+  [/(?<![\p{L}\p{N}])Daß(?![\p{L}\p{N}])/gu, 'Dass'],
+  [/(?<![\p{L}\p{N}])muß(?![\p{L}\p{N}])/gu, 'muss'],
+  [/(?<![\p{L}\p{N}])Muß(?![\p{L}\p{N}])/gu, 'Muss'],
+  [/(?<![\p{L}\p{N}])läßt(?![\p{L}\p{N}])/gu, 'lässt'],
+  [/(?<![\p{L}\p{N}])Läßt(?![\p{L}\p{N}])/gu, 'Lässt'],
+  [/(?<![\p{L}\p{N}])wußte(?![\p{L}\p{N}])/gu, 'wusste'],
+  [/(?<![\p{L}\p{N}])Wußte(?![\p{L}\p{N}])/gu, 'Wusste'],
+  [/(?<![\p{L}\p{N}])bewußt(?![\p{L}\p{N}])/gu, 'bewusst'],
+  [/(?<![\p{L}\p{N}])Bewußt(?![\p{L}\p{N}])/gu, 'Bewusst'],
+  [/(?<![\p{L}\p{N}])Schluß(?![\p{L}\p{N}])/gu, 'Schluss'],
+  [/(?<![\p{L}\p{N}])schluß(?![\p{L}\p{N}])/gu, 'schluss'],
 ];
 
 /**
