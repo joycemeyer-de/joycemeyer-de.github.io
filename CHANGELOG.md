@@ -5,6 +5,31 @@ All notable changes to `joycemeyer-de.github.io` are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 <!-- AUTO-CHANGELOG-ABOVE -->
+## [Commits] - 2026-12-22
+
+- `4abd19a` – fix(sync): bypass Bible.com CDN cache on VOTD fetch and shift cron to 01:10/07:10/13:10/19:10 UTC
+
+## [Commits] - 2026-12-21
+
+- `7b58f39` – style(ui): wrap official channels in share-bar card matching share bar design
+- `97d3624` – style(ui): render official channel and inline source links as icon-only circular buttons
+- `9829c24` – chore(share): remove Instagram button from share bar
+- `5f99503` – fix(og): move meta refresh inside noscript so WhatsApp/social crawlers render preview
+- `8604dbd` – fix(og): optimize preview image under 300KB and add image dimensions/refresh delay for WhatsApp
+- `72b1656` – feat(share): add Instagram icon button to social share bar
+- `0d4f549` – style(share): switch social share buttons to icon-only circles
+- `9ac6dbe` – fix(changelog): escape HTML angle brackets in commit subjects
+- `de93b21` – feat: add automatic ShortLinks (/s/&lt;code&gt;/), Open Graph/Twitter Cards, and social share bar
+- `e7ca37d` – fix(i18n): use Unicode letter boundaries for German ß auto-correction
+- `2428313` – feat(i18n): add automatic orthography normalization in sync pipeline
+- `c2591dc` – fix(i18n): fix German capitalization in homepage devotionals heading
+- `3c429f2` – feat(changelog): add English Auto-Sync entries to CHANGELOG.md
+- `6dba59d` – docs(agent): document 6h cron, rebase autostash, daily filter, and progress bar fix
+- `fed1a7f` – ci: use git pull --rebase --autostash and stage farsi_resources.json
+- `ae8e87b` – fix(ui): snap reading progress bar to 100% at bottom across all viewports
+- `288d60d` – fix(build): exclude future-dated devotionals from Featured Devotional
+- `4c7d4f3` – ci(sync): switch scheduled sync to every 6 hours and bypass daily JSON cache
+
 <!-- AUTO-SYNC-START -->
 ## [Auto-Sync 2026-12-22] - 2026-12-22
 
