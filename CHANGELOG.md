@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-23
 
+- `7d01f4d` – feat(resources): separate Books, Study Guides/Alltagsratgeber, Podcasts, and Zeugnisse
 - `7de4450` – fix(resources): separate German podcasts from Gedanken tanken and include official shop books
 - `9cba4c2` – fix(resources): fix FA PDF URLs, DE podcast/ratgeber links, and EN 404 resource links
 - `6919061` – docs(agent): document short_links table, Google verification, and 48x48 favicon in DATABASE.md & SEO_AND_PERFORMANCE.md
