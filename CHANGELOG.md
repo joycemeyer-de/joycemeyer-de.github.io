@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-23
 
+- `6919061` – docs(agent): document short_links table, Google verification, and 48x48 favicon in DATABASE.md & SEO_AND_PERFORMANCE.md
 - `5368c99` – docs(architecture): document playlist-aware categorizer, series chips, and chapter-only Bible parsing
 - `9fa3435` – docs(agent): record SEO favicon, chapter-only Bible parser, and playlist tagging updates
 - `95dba8b` – feat(tags): improve multi-tag consistency via playlistTitle, deduplicated scoring, and series chips
