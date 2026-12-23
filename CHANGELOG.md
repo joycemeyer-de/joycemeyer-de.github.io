@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-23
 
+- `f378f14` – docs(agent): update PLAN, PUBLIC_API, and TASKS for separated resources and icon fix
 - `9f29a8f` – fix(ui): use valid fileText icon for /ratgeber/ instead of missing file-text
 - `eb3c134` – fix(footer): update DE footer links for Bücher, Alltagsratgeber, and Zeugnisse
 - `7d01f4d` – feat(resources): separate Books, Study Guides/Alltagsratgeber, Podcasts, and Zeugnisse
