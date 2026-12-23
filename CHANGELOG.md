@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-23
 
+- `839a865` – feat(seo): add root /favicon.ico and 48x48 PNG icon for Google Search Console
 - `7cb6319` – chore(seo): add Google Search Console verification file
 - `a886d94` – docs: update scheduled sync cron to 30 1,7,13,19 * * *
 - `b8d8713` – fix(sync,ui): shift cron to :30 UTC after Bible.com rollover and prevent horizontal overflow
