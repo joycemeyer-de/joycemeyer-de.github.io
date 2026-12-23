@@ -11,4 +11,5 @@ Uses Node.js native `node:sqlite` (`DatabaseSync`) with `PRAGMA foreign_keys = O
 - `bible_translations`, `bible_permissions`, `bible_references`, `content_bible_references` — Tracks `LUT2017`, `NLB`, `NGU2011`, `HFA` and extracted scripture references (`licensed_text_local` remains `NULL` unless explicitly licensed).
 - `daily_highlights` & `daily_bible_verses` — Deterministic 7-day rolling selection windows (`Europe/Berlin`).
 - `content_fts` — FTS5 virtual table indexing normalized German tokens (`ä->ae/a`, `ö->oe/o`, `ü->ue/u`, `ß->ss`).
+- `short_links` — Deterministic 5-character Base62 short links (`/s/<code>/`) with `active`/`archived` fallback paths and Open Graph metadata.
 - `sync_history` — Audit log of sync runs, counts, and errors.
