@@ -1069,7 +1069,7 @@ export function buildStaticSite(options = {}) {
       route: '/podcasts/',
       title: 'Podcasts & Audio',
       subtitle: 'Offizielle deutsche Podcasts und Audio-Impulse von joyce-meyer.de',
-      sourceUrl: 'https://www.joyce-meyer.de/fuer-dich/podcast/',
+      sourceUrl: 'https://www.joyce-meyer.de/fuer-dich/audio-podcasts/',
       icon: 'headphones',
       items: resourcesData.podcasts || [],
     });
@@ -1156,7 +1156,7 @@ export function buildStaticSite(options = {}) {
       route: '/audiobooks/',
       title: 'Hörbücher & Audio',
       subtitle: 'Offizielle deutsche Hörbücher und Podcasts von Joyce Meyer Deutschland',
-      sourceUrl: 'https://www.joyce-meyer.de/fuer-dich/podcast/',
+      sourceUrl: 'https://www.joyce-meyer.de/fuer-dich/audio-podcasts/',
       icon: 'headphones',
       items: resourcesData.podcasts || [],
     });
@@ -1165,7 +1165,7 @@ export function buildStaticSite(options = {}) {
       route: '/audio/',
       title: 'Audio-Archiv',
       subtitle: 'Offizielle deutsche Audio-Impulse und Podcasts auf joyce-meyer.de',
-      sourceUrl: 'https://www.joyce-meyer.de/fuer-dich/podcast/',
+      sourceUrl: 'https://www.joyce-meyer.de/fuer-dich/audio-podcasts/',
       icon: 'headphones',
       items: resourcesData.podcasts || [],
     });

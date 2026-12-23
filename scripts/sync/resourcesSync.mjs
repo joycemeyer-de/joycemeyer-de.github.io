@@ -10,7 +10,7 @@ export const RESOURCE_SOURCES = {
   readingPlans: 'https://www.joyce-meyer.de/wp-json/wp/v2/joyce_leseplan?per_page=20',
   officialSite: 'https://www.joyce-meyer.de/',
   devotionals: 'https://www.joyce-meyer.de/fuer-dich/taegliche-andacht-von-joyce-meyer/',
-  podcasts: 'https://www.joyce-meyer.de/fuer-dich/podcast/',
+  podcasts: 'https://www.joyce-meyer.de/fuer-dich/audio-podcasts/',
   ebooks: 'https://www.joyce-meyer.de/ratgeber/',
   youtube: 'https://www.youtube.com/@JoyceMeyerDeutsch',
 };
@@ -60,7 +60,7 @@ export function loadCachedResources(cachePath = CACHE_PATH) {
     podcasts: [
       {
         title: 'Joyce Meyer Podcast – Das Leben genießen',
-        url: 'https://www.joyce-meyer.de/fuer-dich/podcast/',
+        url: 'https://www.joyce-meyer.de/fuer-dich/audio-podcasts/',
         subtitle: 'Offizielle deutsche Audio-Impulse und Predigten auf joyce-meyer.de',
       },
     ],
