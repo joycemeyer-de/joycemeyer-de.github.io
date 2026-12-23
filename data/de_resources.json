@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-23T18:31:13.749Z",
+  "syncedAt": "2026-12-23T18:46:24.473Z",
   "readingPlans": [
     {
       "title": "🎄🎁✨ 4 Geschenke von Gott für dich",
@@ -79,12 +79,52 @@
       "subtitle": "Offizieller deutscher Podcast auf joyce-meyer.de"
     },
     {
-      "title": "Gedanken tanken",
-      "url": "https://www.joyce-meyer.de/gedanken-tanken/",
+      "title": "Podcast zum Kaffee – Echte Geschichten",
+      "url": "https://www.joyce-meyer.de/zeugnisse/podcast-zum-kaffee/",
       "subtitle": "Offizieller deutscher Podcast auf joyce-meyer.de"
     }
   ],
   "ebooks": [
+    {
+      "title": "Mein Schlachtfeld Die Autobiografie",
+      "url": "https://shop.joyce-meyer.de/products/mein-schlachtfeld-die-autobiografie",
+      "subtitle": "Offizielles Buch / E-Book im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Grösser Als Dein Problem",
+      "url": "https://shop.joyce-meyer.de/products/groesser-als-dein-problem",
+      "subtitle": "Offizielles Buch / E-Book im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Tägliche Andachten Aus Den Psalmen",
+      "url": "https://shop.joyce-meyer.de/products/taegliche-andachten-aus-den-psalmen",
+      "subtitle": "Offizielles Buch / E-Book im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Und Was Ist Mit Mir",
+      "url": "https://shop.joyce-meyer.de/products/und-was-ist-mit-mir",
+      "subtitle": "Offizielles Buch / E-Book im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Das Leben genießen Aber Wie Notizbuch",
+      "url": "https://shop.joyce-meyer.de/products/das-leben-geniessen-aber-wie-notizbuch",
+      "subtitle": "Offizielles Buch / E-Book im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Heilung Für Die Seele Einer Frau",
+      "url": "https://shop.joyce-meyer.de/products/heilung-fuer-die-seele-einer-frau",
+      "subtitle": "Offizielles Buch / E-Book im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Trotz Allem Gott Vertraün",
+      "url": "https://shop.joyce-meyer.de/products/trotz-allem-gott-vertrauen",
+      "subtitle": "Offizielles Buch / E-Book im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Das Schlachtfeld Der Gedanken Für Teens",
+      "url": "https://shop.joyce-meyer.de/products/das-schlachtfeld-der-gedanken-fuer-teens",
+      "subtitle": "Offizielles Buch / E-Book im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
     {
       "title": "Du bist geliebt!",
       "url": "https://www.joyce-meyer.de/alltagsratgeber/du-bist-geliebt-valentinstag/",

@@ -118,7 +118,7 @@ export async function syncDeResources(cachePath = CACHE_PATH) {
     [
       'podcasts',
       RESOURCE_SOURCES.podcasts,
-      /\/(?:audio-podcasts?|podcast|gedanken-tanken)\b/i,
+      /\/(?:audio-podcasts?|podcast-zum-kaffee)\b/i,
       'Offizieller deutscher Podcast auf joyce-meyer.de',
     ],
     [
@@ -149,6 +149,22 @@ export async function syncDeResources(cachePath = CACHE_PATH) {
         extracted.push({ title, url, subtitle: fallbackSub });
         if (extracted.length >= 16) break;
       }
+      if (key === 'podcasts') {
+        if (!seen.has('https://www.joyce-meyer.de/fuer-dich/audio-podcasts/')) {
+          extracted.unshift({
+            title: 'Audio-Podcasts – Das Leben genießen',
+            url: 'https://www.joyce-meyer.de/fuer-dich/audio-podcasts/',
+            subtitle: fallbackSub,
+          });
+        }
+        if (!seen.has('https://www.joyce-meyer.de/zeugnisse/podcast-zum-kaffee/')) {
+          extracted.push({
+            title: 'Podcast zum Kaffee – Echte Geschichten',
+            url: 'https://www.joyce-meyer.de/zeugnisse/podcast-zum-kaffee/',
+            subtitle: fallbackSub,
+          });
+        }
+      }
       if (extracted.length > 0) {
         next[key] = extracted;
         status[key] = `live (${extracted.length})`;
@@ -156,6 +172,46 @@ export async function syncDeResources(cachePath = CACHE_PATH) {
     } catch {
       // Keep cached
     }
+  }
+
+  // Also fetch official German books from joyce-meyer.de -> shop.joyce-meyer.de/products/...
+  try {
+    const homeHtml = await fetchText(RESOURCE_SOURCES.officialSite);
+    const seenBooks = new Set((next.ebooks || []).map((e) => e.url));
+    const shopBooks = [];
+    for (const m of homeHtml.matchAll(/href="(https:\/\/shop\.joyce-meyer\.de\/products\/[^"?#]+)[^"]*"/gi)) {
+      const cleanUrl = m[1];
+      if (seenBooks.has(cleanUrl)) continue;
+      seenBooks.add(cleanUrl);
+      const slug = cleanUrl.split('/').filter(Boolean).pop() || '';
+      const title = slug
+        .replace(/[-_]+/g, ' ')
+        .replace(/\b\w/g, (c) => c.toUpperCase())
+        .replace(/Ue/g, 'Ü')
+        .replace(/Ae/g, 'Ä')
+        .replace(/Oe/g, 'Ö')
+        .replace(/ue/g, 'ü')
+        .replace(/ae/g, 'ä')
+        .replace(/oe/g, 'ö')
+        .replace(/geniessen/gi, 'genießen')
+        .replace(/groesser/gi, 'größer')
+        .replace(/Größer/g, 'Größer')
+        .trim();
+      if (title) {
+        shopBooks.push({
+          title,
+          url: cleanUrl,
+          subtitle: 'Offizielles Buch / E-Book im Joyce Meyer Shop (shop.joyce-meyer.de)',
+        });
+      }
+      if (shopBooks.length >= 10) break;
+    }
+    if (shopBooks.length > 0) {
+      next.ebooks = [...shopBooks, ...(next.ebooks || [])].slice(0, 18);
+      status.ebooks = `live (${next.ebooks.length})`;
+    }
+  } catch {
+    // Keep existing ebooks
   }
 
   fs.mkdirSync(path.dirname(cachePath), { recursive: true });
