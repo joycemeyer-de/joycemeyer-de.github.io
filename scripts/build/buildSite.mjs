@@ -292,7 +292,9 @@ export function buildStaticSite(options = {}) {
         { key: 'resources', route: '/resources/', title: 'Offizielle deutsche Ressourcen', description: 'Lesepläne, Podcasts, E-Books und TV-Sendezeiten auf Deutsch' },
         { key: 'reading-plans', route: '/reading-plans/', title: 'Lesepläne', description: 'Deutsche Bibel-Lesepläne von Joyce Meyer' },
         { key: 'podcasts', route: '/podcasts/', title: 'Podcasts & Audio', description: 'Deutsche Predigten und Podcasts zum Anhören' },
-        { key: 'ebooks', route: '/ebooks/', title: 'E-Books & Ratgeber', description: 'Deutsche E-Books und Ratgeber von Joyce Meyer' },
+        { key: 'ebooks', route: '/ebooks/', title: 'Bücher', description: 'Offizielle deutsche Bücher von Joyce Meyer' },
+        { key: 'ratgeber', route: '/ratgeber/', title: 'Alltagsratgeber', description: 'Kostenlose geistliche Alltagsratgeber auf joyce-meyer.de' },
+        { key: 'zeugnisse', route: '/zeugnisse/', title: 'Zeugnisse', description: 'Ermutigende Lebensgeschichten und Zeugnisse auf joyce-meyer.de' },
         { key: 'tv-schedule', route: '/tv-schedule/', title: 'TV & Sendezeiten', description: 'Sendezeiten der deutschen Joyce-Meyer-Sendungen' },
       ],
       staticPages: [
@@ -1032,10 +1034,26 @@ export function buildStaticSite(options = {}) {
                 <a class="card" href="${withBase(basePath, '/ebooks/')}" style="text-decoration:none;">
                   <div class="card-meta" style="justify-content:space-between;">
                     <span class="cat-icon-box">${renderIcon('book-open', 19)}</span>
-                    <span class="badge">${resourcesData.ebooks.length} Einträge</span>
+                    <span class="badge">${(resourcesData.ebooks || []).length} Bücher</span>
                   </div>
-                  <h2 class="card-title">E-Books &amp; Ratgeber</h2>
-                  <p class="card-excerpt" style="font-size:0.86rem;">Kostenlose Studienhilfen und geistliche Ratgeber.</p>
+                  <h2 class="card-title">Bücher</h2>
+                  <p class="card-excerpt" style="font-size:0.86rem;">Alle offiziellen Bücher von Joyce Meyer auf shop.joyce-meyer.de.</p>
+                </a>
+                <a class="card" href="${withBase(basePath, '/ratgeber/')}" style="text-decoration:none;">
+                  <div class="card-meta" style="justify-content:space-between;">
+                    <span class="cat-icon-box">${renderIcon('file-text', 19)}</span>
+                    <span class="badge">${(resourcesData.guides || []).length} Ratgeber</span>
+                  </div>
+                  <h2 class="card-title">Alltagsratgeber</h2>
+                  <p class="card-excerpt" style="font-size:0.86rem;">Kostenlose geistliche Studienhilfen und Ratgeber auf joyce-meyer.de.</p>
+                </a>
+                <a class="card" href="${withBase(basePath, '/zeugnisse/')}" style="text-decoration:none;">
+                  <div class="card-meta" style="justify-content:space-between;">
+                    <span class="cat-icon-box">${renderIcon('heart', 19)}</span>
+                    <span class="badge">${(resourcesData.testimonies || []).length} Einträge</span>
+                  </div>
+                  <h2 class="card-title">Zeugnisse</h2>
+                  <p class="card-excerpt" style="font-size:0.86rem;">Echte Lebensgeschichten und ermutigende Zeugnisse auf joyce-meyer.de.</p>
                 </a>
                 <a class="card" href="${withBase(basePath, '/tv-schedule/')}" style="text-decoration:none;">
                   <div class="card-meta" style="justify-content:space-between;">
@@ -1076,11 +1094,29 @@ export function buildStaticSite(options = {}) {
 
     renderResourceSubpage({
       route: '/ebooks/',
-      title: 'E-Books & Ratgeber',
-      subtitle: 'Kostenlose Studienhilfen und geistliche Ratgeber auf joyce-meyer.de',
-      sourceUrl: 'https://www.joyce-meyer.de/ratgeber/',
+      title: 'Bücher',
+      subtitle: 'Alle offiziellen deutschen Bücher von Joyce Meyer auf shop.joyce-meyer.de',
+      sourceUrl: 'https://shop.joyce-meyer.de/collections/books',
       icon: 'book-open',
       items: resourcesData.ebooks || [],
+    });
+
+    renderResourceSubpage({
+      route: '/ratgeber/',
+      title: 'Alltagsratgeber',
+      subtitle: 'Kostenlose geistliche Alltagsratgeber und Studienhilfen auf joyce-meyer.de',
+      sourceUrl: 'https://www.joyce-meyer.de/ratgeber/',
+      icon: 'file-text',
+      items: resourcesData.guides || [],
+    });
+
+    renderResourceSubpage({
+      route: '/zeugnisse/',
+      title: 'Zeugnisse',
+      subtitle: 'Echte Lebensgeschichten und Zeugnisse auf joyce-meyer.de',
+      sourceUrl: 'https://www.joyce-meyer.de/zeugnisse/',
+      icon: 'heart',
+      items: resourcesData.testimonies || [],
     });
 
     const tvScheduleChannels = resourcesData.tvSchedule?.channels || [];

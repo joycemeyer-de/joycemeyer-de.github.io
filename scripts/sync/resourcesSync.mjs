@@ -11,7 +11,10 @@ export const RESOURCE_SOURCES = {
   officialSite: 'https://www.joyce-meyer.de/',
   devotionals: 'https://www.joyce-meyer.de/fuer-dich/taegliche-andacht-von-joyce-meyer/',
   podcasts: 'https://www.joyce-meyer.de/fuer-dich/audio-podcasts/',
-  ebooks: 'https://www.joyce-meyer.de/ratgeber/',
+  guides: 'https://www.joyce-meyer.de/ratgeber/',
+  booksApi: 'https://shop.joyce-meyer.de/collections/books/products.json?limit=250',
+  booksShop: 'https://shop.joyce-meyer.de/collections/books',
+  testimonies: 'https://www.joyce-meyer.de/zeugnisse/',
   youtube: 'https://www.youtube.com/@JoyceMeyerDeutsch',
 };
 
@@ -66,9 +69,28 @@ export function loadCachedResources(cachePath = CACHE_PATH) {
     ],
     ebooks: [
       {
-        title: 'Kostenlose Ratgeber & E-Books (Joyce Meyer Deutschland)',
+        title: 'Bücher & E-Books (Joyce Meyer Deutschland Shop)',
+        url: 'https://shop.joyce-meyer.de/collections/books',
+        subtitle: 'Alle offiziellen deutschen Bücher von Joyce Meyer auf shop.joyce-meyer.de',
+      },
+    ],
+    guides: [
+      {
+        title: 'Kostenlose Alltagsratgeber (Joyce Meyer Deutschland)',
         url: 'https://www.joyce-meyer.de/ratgeber/',
-        subtitle: 'Offizielle geistliche Ratgeber und Studienhilfen auf joyce-meyer.de',
+        subtitle: 'Kostenlose Alltagsratgeber & Studienhilfen auf joyce-meyer.de',
+      },
+    ],
+    testimonies: [
+      {
+        title: 'Zeugnisse – Echte Lebensgeschichten',
+        url: 'https://www.joyce-meyer.de/zeugnisse/',
+        subtitle: 'Ermutigende Zeugnisse & Podcast zum Kaffee auf joyce-meyer.de',
+      },
+      {
+        title: 'Podcast zum Kaffee – Echte Geschichten',
+        url: 'https://www.joyce-meyer.de/zeugnisse/podcast-zum-kaffee/',
+        subtitle: 'Echte Lebensgeschichten & Zeugnisse auf joyce-meyer.de',
       },
     ],
     tvSchedule: {
@@ -114,104 +136,80 @@ export async function syncDeResources(cachePath = CACHE_PATH) {
     // Keep cached readingPlans
   }
 
-  for (const [key, pageUrl, urlFilter, fallbackSub] of [
-    [
-      'podcasts',
-      RESOURCE_SOURCES.podcasts,
-      /\/(?:audio-podcasts?|podcast-zum-kaffee)\b/i,
-      'Offizieller deutscher Podcast auf joyce-meyer.de',
-    ],
-    [
-      'ebooks',
-      RESOURCE_SOURCES.ebooks,
-      /\/(?:alltagsratgeber|ratgeber)\/[^/]+/i,
-      'Kostenloser Alltagsratgeber & Studienhilfe auf joyce-meyer.de',
-    ],
-  ]) {
-    try {
-      const html = await fetchText(pageUrl);
-      const seen = new Set();
-      const extracted = [];
-      for (const m of html.matchAll(/<a[^>]+href="(https:\/\/www\.joyce-meyer\.de\/[^"#?]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
-        const url = m[1];
-        const title = cleanText(m[2]);
-        if (
-          !urlFilter.test(url) ||
-          !title ||
-          title.length < 10 ||
-          title.length > 90 ||
-          /^(Startseite|Datenschutz|Impressum|Spenden|Kontakt|Mehr erfahren|Jetzt|Alltagsratgeber$)/i.test(title) ||
-          seen.has(url)
-        ) {
-          continue;
-        }
-        seen.add(url);
-        extracted.push({ title, url, subtitle: fallbackSub });
-        if (extracted.length >= 16) break;
+  // 1. Podcasts (only Audio-Podcasts, never Gedanken tanken or Zeugnisse)
+  next.podcasts = [
+    {
+      title: 'Audio-Podcasts – Das Leben genießen',
+      url: RESOURCE_SOURCES.podcasts,
+      subtitle: 'Offizielle deutsche Audio-Impulse und Predigten auf joyce-meyer.de',
+    },
+  ];
+  status.podcasts = 'live (1)';
+
+  // 2. Testimonies / Zeugnisse (separate from Podcasts)
+  next.testimonies = [
+    {
+      title: 'Zeugnisse – Echte Lebensgeschichten',
+      url: RESOURCE_SOURCES.testimonies,
+      subtitle: 'Ermutigende Lebensgeschichten und Erfahrungen auf joyce-meyer.de',
+    },
+    {
+      title: 'Podcast zum Kaffee – Echte Geschichten',
+      url: 'https://www.joyce-meyer.de/zeugnisse/podcast-zum-kaffee/',
+      subtitle: 'Gespräche und Zeugnisse auf joyce-meyer.de',
+    },
+  ];
+  status.testimonies = 'live (2)';
+
+  // 3. Free Alltagsratgeber (separate from Shop Books)
+  try {
+    const html = await fetchText(RESOURCE_SOURCES.guides);
+    const seen = new Set();
+    const extractedGuides = [];
+    for (const m of html.matchAll(/<a[^>]+href="(https:\/\/www\.joyce-meyer\.de\/[^"#?]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
+      const url = m[1];
+      const title = cleanText(m[2]);
+      if (
+        !/\/(?:alltagsratgeber|ratgeber)\/[^/]+/i.test(url) ||
+        !title ||
+        title.length < 10 ||
+        title.length > 90 ||
+        /^(Startseite|Datenschutz|Impressum|Spenden|Kontakt|Mehr erfahren|Jetzt|Alltagsratgeber$)/i.test(title) ||
+        seen.has(url)
+      ) {
+        continue;
       }
-      if (key === 'podcasts') {
-        if (!seen.has('https://www.joyce-meyer.de/fuer-dich/audio-podcasts/')) {
-          extracted.unshift({
-            title: 'Audio-Podcasts – Das Leben genießen',
-            url: 'https://www.joyce-meyer.de/fuer-dich/audio-podcasts/',
-            subtitle: fallbackSub,
-          });
-        }
-        if (!seen.has('https://www.joyce-meyer.de/zeugnisse/podcast-zum-kaffee/')) {
-          extracted.push({
-            title: 'Podcast zum Kaffee – Echte Geschichten',
-            url: 'https://www.joyce-meyer.de/zeugnisse/podcast-zum-kaffee/',
-            subtitle: fallbackSub,
-          });
-        }
-      }
-      if (extracted.length > 0) {
-        next[key] = extracted;
-        status[key] = `live (${extracted.length})`;
-      }
-    } catch {
-      // Keep cached
+      seen.add(url);
+      extractedGuides.push({
+        title,
+        url,
+        subtitle: 'Kostenloser Alltagsratgeber auf joyce-meyer.de',
+      });
+      if (extractedGuides.length >= 24) break;
     }
+    if (extractedGuides.length > 0) {
+      next.guides = extractedGuides;
+      status.guides = `live (${extractedGuides.length})`;
+    }
+  } catch {
+    // Keep cached guides
   }
 
-  // Also fetch official German books from joyce-meyer.de -> shop.joyce-meyer.de/products/...
+  // 4. All official German books from shop.joyce-meyer.de/collections/books/products.json
   try {
-    const homeHtml = await fetchText(RESOURCE_SOURCES.officialSite);
-    const seenBooks = new Set((next.ebooks || []).map((e) => e.url));
-    const shopBooks = [];
-    for (const m of homeHtml.matchAll(/href="(https:\/\/shop\.joyce-meyer\.de\/products\/[^"?#]+)[^"]*"/gi)) {
-      const cleanUrl = m[1];
-      if (seenBooks.has(cleanUrl)) continue;
-      seenBooks.add(cleanUrl);
-      const slug = cleanUrl.split('/').filter(Boolean).pop() || '';
-      const title = slug
-        .replace(/[-_]+/g, ' ')
-        .replace(/\b\w/g, (c) => c.toUpperCase())
-        .replace(/Ue/g, 'Ü')
-        .replace(/Ae/g, 'Ä')
-        .replace(/Oe/g, 'Ö')
-        .replace(/ue/g, 'ü')
-        .replace(/ae/g, 'ä')
-        .replace(/oe/g, 'ö')
-        .replace(/geniessen/gi, 'genießen')
-        .replace(/groesser/gi, 'größer')
-        .replace(/Größer/g, 'Größer')
-        .trim();
-      if (title) {
-        shopBooks.push({
-          title,
-          url: cleanUrl,
-          subtitle: 'Offizielles Buch / E-Book im Joyce Meyer Shop (shop.joyce-meyer.de)',
-        });
-      }
-      if (shopBooks.length >= 10) break;
-    }
-    if (shopBooks.length > 0) {
-      next.ebooks = [...shopBooks, ...(next.ebooks || [])].slice(0, 18);
+    const rawBooks = await fetchText(RESOURCE_SOURCES.booksApi);
+    const parsed = JSON.parse(rawBooks);
+    const products = Array.isArray(parsed?.products) ? parsed.products : [];
+    if (products.length > 0) {
+      next.ebooks = products.map((p) => ({
+        title: cleanText(p.title),
+        url: `https://shop.joyce-meyer.de/products/${p.handle}`,
+        subtitle: 'Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)',
+      }));
       status.ebooks = `live (${next.ebooks.length})`;
     }
   } catch {
-    // Keep existing ebooks
+    // Keep cached ebooks
   }
 
   fs.mkdirSync(path.dirname(cachePath), { recursive: true });

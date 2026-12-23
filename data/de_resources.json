@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-23T18:46:24.473Z",
+  "syncedAt": "2026-12-23T19:04:44.618Z",
   "readingPlans": [
     {
       "title": "🎄🎁✨ 4 Geschenke von Gott für dich",
@@ -74,106 +74,326 @@
   ],
   "podcasts": [
     {
-      "title": "Audio-Podcasts",
+      "title": "Audio-Podcasts – Das Leben genießen",
       "url": "https://www.joyce-meyer.de/fuer-dich/audio-podcasts/",
-      "subtitle": "Offizieller deutscher Podcast auf joyce-meyer.de"
-    },
-    {
-      "title": "Podcast zum Kaffee – Echte Geschichten",
-      "url": "https://www.joyce-meyer.de/zeugnisse/podcast-zum-kaffee/",
-      "subtitle": "Offizieller deutscher Podcast auf joyce-meyer.de"
+      "subtitle": "Offizielle deutsche Audio-Impulse und Predigten auf joyce-meyer.de"
     }
   ],
   "ebooks": [
     {
-      "title": "Mein Schlachtfeld Die Autobiografie",
+      "title": "Bibellesen leicht gemacht – Set",
+      "url": "https://shop.joyce-meyer.de/products/bibellesen-leicht-gemacht-set",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Mein Schlachtfeld – die Autobiografie",
       "url": "https://shop.joyce-meyer.de/products/mein-schlachtfeld-die-autobiografie",
-      "subtitle": "Offizielles Buch / E-Book im Joyce Meyer Shop (shop.joyce-meyer.de)"
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
     },
     {
-      "title": "Grösser Als Dein Problem",
+      "title": "Größer als dein Problem",
       "url": "https://shop.joyce-meyer.de/products/groesser-als-dein-problem",
-      "subtitle": "Offizielles Buch / E-Book im Joyce Meyer Shop (shop.joyce-meyer.de)"
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
     },
     {
-      "title": "Tägliche Andachten Aus Den Psalmen",
+      "title": "12 Powergedanken für ein starkes Leben",
+      "url": "https://shop.joyce-meyer.de/products/powergedanken-neuauflage",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Tägliche Andachten aus den Psalmen",
       "url": "https://shop.joyce-meyer.de/products/taegliche-andachten-aus-den-psalmen",
-      "subtitle": "Offizielles Buch / E-Book im Joyce Meyer Shop (shop.joyce-meyer.de)"
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
     },
     {
-      "title": "Und Was Ist Mit Mir",
+      "title": "Kraft für deinen Tag",
+      "url": "https://shop.joyce-meyer.de/products/kraft-fuer-deinen-tag",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Und was ist mit mir?",
       "url": "https://shop.joyce-meyer.de/products/und-was-ist-mit-mir",
-      "subtitle": "Offizielles Buch / E-Book im Joyce Meyer Shop (shop.joyce-meyer.de)"
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
     },
     {
-      "title": "Das Leben genießen Aber Wie Notizbuch",
-      "url": "https://shop.joyce-meyer.de/products/das-leben-geniessen-aber-wie-notizbuch",
-      "subtitle": "Offizielles Buch / E-Book im Joyce Meyer Shop (shop.joyce-meyer.de)"
+      "title": "Die geheimnisvolle Kraft Gottes Wort auszusprechen, Neuauflage",
+      "url": "https://shop.joyce-meyer.de/products/die-geheimnisvolle-kraft-gottes-wort-auszusprechen-neuauflage",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
     },
     {
-      "title": "Heilung Für Die Seele Einer Frau",
-      "url": "https://shop.joyce-meyer.de/products/heilung-fuer-die-seele-einer-frau",
-      "subtitle": "Offizielles Buch / E-Book im Joyce Meyer Shop (shop.joyce-meyer.de)"
+      "title": "Was dich hält, wenn alles zerfällt",
+      "url": "https://shop.joyce-meyer.de/products/was-dich-haelt-wenn-alles-zerfaellt",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
     },
     {
-      "title": "Trotz Allem Gott Vertraün",
+      "title": "Wege aus der Einsamkeit",
+      "url": "https://shop.joyce-meyer.de/products/wege-aus-der-einsamkeit",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Die Bibel mit Impulsen von Joyce Meyer, Kunstlederausgabe, Neuauflage",
+      "url": "https://shop.joyce-meyer.de/products/die-bibel-mit-impulsen-von-joyce-meyer-kunstlederausgabe-neuauflage",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Die Bibel mit Impulsen von Joyce Meyer – Flexcover",
+      "url": "https://shop.joyce-meyer.de/products/die-bibel-mit-impulsen-von-joyce-meyer-smartcover-neuauflage",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Die Joyce Meyer Bibelkommentare im Set",
+      "url": "https://shop.joyce-meyer.de/products/bibelkommentare-im-set",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Philipperbrief",
+      "url": "https://shop.joyce-meyer.de/products/philipperbrief",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Das Alter bewusst genießen",
+      "url": "https://shop.joyce-meyer.de/products/das-alter-bewusst-geniessen",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Kolosserbrief",
+      "url": "https://shop.joyce-meyer.de/products/kolosserbrief",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Tu es trotz deiner Angst",
+      "url": "https://shop.joyce-meyer.de/products/tu-es-trotz-deiner-angst",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Die Bibel mit Impulsen von Joyce Meyer, Lederausgabe",
+      "url": "https://shop.joyce-meyer.de/products/die-bibel-mit-impulsen-von-joyce-meyer-lederausgabe",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Du bist wunderbar gemacht – Flexcover",
+      "url": "https://shop.joyce-meyer.de/products/du-bist-wunderbar-gemacht",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Epheserbrief",
+      "url": "https://shop.joyce-meyer.de/products/epheserbrief",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Jakobusbrief",
+      "url": "https://shop.joyce-meyer.de/products/jakobusbrief",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Gute Gedanken – Gutes Leben",
+      "url": "https://shop.joyce-meyer.de/products/gute-gedanken-gutes-leben",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Süchtig nach Anerkennung – Neuauflage",
+      "url": "https://shop.joyce-meyer.de/products/suechtig-nach-anerkennung-neuauflage",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Gottes Weisheit erleben",
+      "url": "https://shop.joyce-meyer.de/products/gottes-weisheit-erleben",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Wie du dein Leben lieben kannst",
+      "url": "https://shop.joyce-meyer.de/products/wie-du-dein-leben-lieben-kannst",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Zuversicht, Mama!",
+      "url": "https://shop.joyce-meyer.de/products/zuversicht-mama",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Wie man Gottes Reden hört",
+      "url": "https://shop.joyce-meyer.de/products/wie-man-gottes-reden-hoert",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Wege aus Mobbing und Ablehnung",
+      "url": "https://shop.joyce-meyer.de/products/wege-aus-mobbing-und-ablehnung",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Voller Hoffnung",
+      "url": "https://shop.joyce-meyer.de/products/voller-hoffnung",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Überlastet",
+      "url": "https://shop.joyce-meyer.de/products/ueberlastet",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Tu dir selbst einen Gefallen – vergib!",
+      "url": "https://shop.joyce-meyer.de/products/tu-dir-selbst-einen-gefallen-vergib",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Trotz allem Gott vertrauen",
       "url": "https://shop.joyce-meyer.de/products/trotz-allem-gott-vertrauen",
-      "subtitle": "Offizielles Buch / E-Book im Joyce Meyer Shop (shop.joyce-meyer.de)"
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
     },
     {
-      "title": "Das Schlachtfeld Der Gedanken Für Teens",
+      "title": "Traum statt Trauma",
+      "url": "https://shop.joyce-meyer.de/products/traum-statt-trauma",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Sich selbst annehmen",
+      "url": "https://shop.joyce-meyer.de/products/sich-selbst-annehmen",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Sag ihnen, dass ich sie liebe",
+      "url": "https://shop.joyce-meyer.de/products/sag-ihnen-dass-ich-sie-liebe",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Nur Mut!",
+      "url": "https://shop.joyce-meyer.de/products/nur-mut",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Mach dir keine Sorgen",
+      "url": "https://shop.joyce-meyer.de/products/mach-dir-keine-sorgen",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Lerne Gott zu vertrauen",
+      "url": "https://shop.joyce-meyer.de/products/lerne-gott-zu-vertrauen",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Leben ohne Konflikte",
+      "url": "https://shop.joyce-meyer.de/products/leben-ohne-konflikte",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Lass dich nicht entmutigen",
+      "url": "https://shop.joyce-meyer.de/products/lass-dich-nicht-entmutigen",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Heilung für zerbrochene Herzen",
+      "url": "https://shop.joyce-meyer.de/products/heilung-fuer-zerbrochene-herzen",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Heilung für die Seele einer Frau",
+      "url": "https://shop.joyce-meyer.de/products/heilung-fuer-die-seele-einer-frau",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Gottes Plan für dich",
+      "url": "https://shop.joyce-meyer.de/products/gottes-plan-fuer-dich",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Gott vertrauen – Tag für Tag",
+      "url": "https://shop.joyce-meyer.de/products/gott-vertrauen-tag-fuer-tag",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Gott ist nicht böse auf dich",
+      "url": "https://shop.joyce-meyer.de/products/gott-ist-nicht-boese-auf-dich",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Gott hören – jeden Morgen",
+      "url": "https://shop.joyce-meyer.de/products/gott-hoeren-jeden-morgen",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Gnade – Gott ist für dich",
+      "url": "https://shop.joyce-meyer.de/products/gnade-gott-ist-fuer-dich",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Gib niemals auf",
+      "url": "https://shop.joyce-meyer.de/products/gib-niemals-auf",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Geordnete Finanzen",
+      "url": "https://shop.joyce-meyer.de/products/geordnete-finanzen",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Erlebte Heilung",
+      "url": "https://shop.joyce-meyer.de/products/erlebte-heilung",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Ein völlig neues Leben",
+      "url": "https://shop.joyce-meyer.de/products/ein-voellig-neues-leben",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Don´t dread | غلبه بر خوف",
+      "url": "https://shop.joyce-meyer.de/products/don-t-dread",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Do it afraid! | با ترس هم که شده انجام دهید",
+      "url": "https://shop.joyce-meyer.de/products/do-it-afraid",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Der Tag gehört dir",
+      "url": "https://shop.joyce-meyer.de/products/der-tag-gehoert-dir",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
+    },
+    {
+      "title": "Das Schlachtfeld der Gedanken für Teens",
       "url": "https://shop.joyce-meyer.de/products/das-schlachtfeld-der-gedanken-fuer-teens",
-      "subtitle": "Offizielles Buch / E-Book im Joyce Meyer Shop (shop.joyce-meyer.de)"
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
     },
     {
-      "title": "Du bist geliebt!",
-      "url": "https://www.joyce-meyer.de/alltagsratgeber/du-bist-geliebt-valentinstag/",
-      "subtitle": "Kostenloser Alltagsratgeber & Studienhilfe auf joyce-meyer.de"
+      "title": "Das Schlachtfeld der Gedanken – Set 1 aus Buch + Arbeitsbuch",
+      "url": "https://shop.joyce-meyer.de/products/das-schlachtfeld-der-gedanken-set-1",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
     },
     {
-      "title": "Endlich Ängste überwinden!",
-      "url": "https://www.joyce-meyer.de/alltagsratgeber/endlich-aengste-ueberwinden/",
-      "subtitle": "Kostenloser Alltagsratgeber & Studienhilfe auf joyce-meyer.de"
+      "title": "Das Schlachtfeld der Gedanken",
+      "url": "https://shop.joyce-meyer.de/products/das-schlachtfeld-der-gedanken",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
     },
     {
-      "title": "Entspannt und stressfrei leben",
-      "url": "https://www.joyce-meyer.de/alltagsratgeber/entspannt-und-stressfrei-leben/",
-      "subtitle": "Kostenloser Alltagsratgeber & Studienhilfe auf joyce-meyer.de"
+      "title": "Dankbar durch den Tag",
+      "url": "https://shop.joyce-meyer.de/products/dankbar-durch-den-tag",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
     },
     {
-      "title": "Das Geheimnis einer glücklichen Ehe",
-      "url": "https://www.joyce-meyer.de/alltagsratgeber/das-geheimnis-einer-gluecklichen-ehe/",
-      "subtitle": "Kostenloser Alltagsratgeber & Studienhilfe auf joyce-meyer.de"
+      "title": "Aufbruch in ein neues Leben",
+      "url": "https://shop.joyce-meyer.de/products/aufbruch-in-ein-neues-leben",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
     },
     {
-      "title": "Vergebung – dein Weg zur inneren Freiheit",
-      "url": "https://www.joyce-meyer.de/alltagsratgeber/vergebung-dein-weg-zur-inneren-freiheit/",
-      "subtitle": "Kostenloser Alltagsratgeber & Studienhilfe auf joyce-meyer.de"
+      "title": "Das Schlachtfeld der Gedanken – Arbeitsbuch",
+      "url": "https://shop.joyce-meyer.de/products/arbeitsbuch-das-schlachtfeld-der-gedanken",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
     },
     {
-      "title": "Wie du Einsamkeit überwindest",
-      "url": "https://www.joyce-meyer.de/alltagsratgeber/wie-du-einsamkeit-ueberwindest/",
-      "subtitle": "Kostenloser Alltagsratgeber & Studienhilfe auf joyce-meyer.de"
+      "title": "Alles nur Gewohnheit",
+      "url": "https://shop.joyce-meyer.de/products/alles-nur-gewohnheit",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
     },
     {
-      "title": "Biblischer Umgang mit Finanzen",
-      "url": "https://www.joyce-meyer.de/alltagsratgeber/biblischer-umgang-mit-finanzen/",
-      "subtitle": "Kostenloser Alltagsratgeber & Studienhilfe auf joyce-meyer.de"
+      "title": "20 Tipps für einen glücklichen Tag",
+      "url": "https://shop.joyce-meyer.de/products/20-tipps-fuer-einen-gluecklichen-tag",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
     },
     {
-      "title": "Wie werde ich Christ?",
-      "url": "https://www.joyce-meyer.de/alltagsratgeber/wie-werde-ich-christ/",
-      "subtitle": "Kostenloser Alltagsratgeber & Studienhilfe auf joyce-meyer.de"
-    },
-    {
-      "title": "Bibellesen leicht gemacht",
-      "url": "https://www.joyce-meyer.de/alltagsratgeber/bibellesen-leicht-gemacht/",
-      "subtitle": "Kostenloser Alltagsratgeber & Studienhilfe auf joyce-meyer.de"
-    },
-    {
-      "title": "Christliche Feiertage und ihre Bedeutung",
-      "url": "https://www.joyce-meyer.de/alltagsratgeber/christliche-feiertage-und-ihre-bedeutung/",
-      "subtitle": "Kostenloser Alltagsratgeber & Studienhilfe auf joyce-meyer.de"
+      "title": "Gott täglich nah sein",
+      "url": "https://shop.joyce-meyer.de/products/gott-taeglich-nah-sein",
+      "subtitle": "Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)"
     }
   ],
   "tvSchedule": {
@@ -191,5 +411,69 @@
         "details": "Kostenlos abrufbar auf @JoyceMeyerDeutsch"
       }
     ]
-  }
+  },
+  "testimonies": [
+    {
+      "title": "Zeugnisse – Echte Lebensgeschichten",
+      "url": "https://www.joyce-meyer.de/zeugnisse/",
+      "subtitle": "Ermutigende Lebensgeschichten und Erfahrungen auf joyce-meyer.de"
+    },
+    {
+      "title": "Podcast zum Kaffee – Echte Geschichten",
+      "url": "https://www.joyce-meyer.de/zeugnisse/podcast-zum-kaffee/",
+      "subtitle": "Gespräche und Zeugnisse auf joyce-meyer.de"
+    }
+  ],
+  "guides": [
+    {
+      "title": "Du bist geliebt!",
+      "url": "https://www.joyce-meyer.de/alltagsratgeber/du-bist-geliebt-valentinstag/",
+      "subtitle": "Kostenloser Alltagsratgeber auf joyce-meyer.de"
+    },
+    {
+      "title": "Endlich Ängste überwinden!",
+      "url": "https://www.joyce-meyer.de/alltagsratgeber/endlich-aengste-ueberwinden/",
+      "subtitle": "Kostenloser Alltagsratgeber auf joyce-meyer.de"
+    },
+    {
+      "title": "Entspannt und stressfrei leben",
+      "url": "https://www.joyce-meyer.de/alltagsratgeber/entspannt-und-stressfrei-leben/",
+      "subtitle": "Kostenloser Alltagsratgeber auf joyce-meyer.de"
+    },
+    {
+      "title": "Das Geheimnis einer glücklichen Ehe",
+      "url": "https://www.joyce-meyer.de/alltagsratgeber/das-geheimnis-einer-gluecklichen-ehe/",
+      "subtitle": "Kostenloser Alltagsratgeber auf joyce-meyer.de"
+    },
+    {
+      "title": "Vergebung – dein Weg zur inneren Freiheit",
+      "url": "https://www.joyce-meyer.de/alltagsratgeber/vergebung-dein-weg-zur-inneren-freiheit/",
+      "subtitle": "Kostenloser Alltagsratgeber auf joyce-meyer.de"
+    },
+    {
+      "title": "Wie du Einsamkeit überwindest",
+      "url": "https://www.joyce-meyer.de/alltagsratgeber/wie-du-einsamkeit-ueberwindest/",
+      "subtitle": "Kostenloser Alltagsratgeber auf joyce-meyer.de"
+    },
+    {
+      "title": "Biblischer Umgang mit Finanzen",
+      "url": "https://www.joyce-meyer.de/alltagsratgeber/biblischer-umgang-mit-finanzen/",
+      "subtitle": "Kostenloser Alltagsratgeber auf joyce-meyer.de"
+    },
+    {
+      "title": "Wie werde ich Christ?",
+      "url": "https://www.joyce-meyer.de/alltagsratgeber/wie-werde-ich-christ/",
+      "subtitle": "Kostenloser Alltagsratgeber auf joyce-meyer.de"
+    },
+    {
+      "title": "Bibellesen leicht gemacht",
+      "url": "https://www.joyce-meyer.de/alltagsratgeber/bibellesen-leicht-gemacht/",
+      "subtitle": "Kostenloser Alltagsratgeber auf joyce-meyer.de"
+    },
+    {
+      "title": "Christliche Feiertage und ihre Bedeutung",
+      "url": "https://www.joyce-meyer.de/alltagsratgeber/christliche-feiertage-und-ihre-bedeutung/",
+      "subtitle": "Kostenloser Alltagsratgeber auf joyce-meyer.de"
+    }
+  ]
 }
