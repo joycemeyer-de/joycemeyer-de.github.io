@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-23
 
+- `95dba8b` – feat(tags): improve multi-tag consistency via playlistTitle, deduplicated scoring, and series chips
 - `ad6b786` – fix(bible): extract chapter-only Bible references across videos, devotionals, and posts
 - `7e10026` – chore(assets): update editorial image (1152x864) and matching favicons
 - `839a865` – feat(seo): add root /favicon.ico and 48x48 PNG icon for Google Search Console
