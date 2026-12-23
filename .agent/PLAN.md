@@ -13,6 +13,6 @@
 - Home page with KPI strip, Daily Inspiration (*Impuls des Tages*), Verse of the Day (*Bibelvers des Tages*), latest devotionals, latest videos, and 9 thematic categories.
 - Paginated sections for `/devotionals/`, `/videos/`, `/posts/`, plus canonical SEO detail pages.
 - `/bible/` with Translation Selector (`LUT2017`, `NLB`, `NGU2011`, `HFA`) and all 66 German Bible books.
-- `/resources/` hub with `/reading-plans/`, `/podcasts/`, `/ebooks/`, and `/tv-schedule/`.
+- `/resources/` hub with `/reading-plans/`, `/podcasts/`, `/ebooks/`, `/ratgeber/`, `/zeugnisse/`, and `/tv-schedule/`.
 - `/search/` with German umlaut/eszett-tolerant matching and live header autocomplete dropdown.
 - `/api/` Live API Explorer + `/api/v1/*.json` + OpenAPI 3.1 specification.

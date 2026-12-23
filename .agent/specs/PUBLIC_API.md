@@ -9,7 +9,7 @@ All endpoints are static, read-only JSON files served under `/api/v1/` with an i
 - `/api/v1/posts.json` — German articles and reading plans list.
 - `/api/v1/videos.json` — `@JoyceMeyerDeutsch` YouTube videos and Shorts.
 - `/api/v1/categories.json` — 9 thematic German categories.
-- `/api/v1/resources.json` — Official German reading plans, podcasts, ebooks, and TV schedule.
+- `/api/v1/resources.json` — Official German reading plans, podcasts, books (`shop.joyce-meyer.de`), everyday guides (`Alltagsratgeber`), testimonies (`Zeugnisse`), and TV schedule.
 - `/api/v1/bible/translations.json` — German Bible translations and license status.
 - `/api/v1/bible/books.json` — 66 German Bible books with USFM codes.
 - `/api/v1/shortlinks.json` — Deterministic Base62 short links (`/s/<code>/`) mapping to content, category, resource, and static routes.
