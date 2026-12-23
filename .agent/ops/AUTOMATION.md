@@ -14,6 +14,6 @@
 - `SKIP_LIVE_FETCH=1 npm run sync` runs purely from local cached archives.
 
 ## GitHub Actions Schedule
-- `.github/workflows/sync-and-deploy.yml` runs every 6 hours (`10 */6 * * *` — `00:10`, `06:10`, `12:10`, `18:10 UTC`), on `workflow_dispatch`, and on every push to `main` (job-level concurrency: `build-and-verify` cancels stale builds; `deploy` never cancels mid-deploy).
+- `.github/workflows/sync-and-deploy.yml` runs every 6 hours (`30 1,7,13,19 * * *` — `01:30`, `07:30`, `13:30`, `19:30 UTC`), on `workflow_dispatch`, and on every push to `main` (job-level concurrency: `build-and-verify` cancels stale builds; `deploy` never cancels mid-deploy).
 - `syncBibleComVerseOfTheDay()` fetches today's official Bible.com Verse of the Day; `buildSite.mjs` excludes future-dated devotionals (`published_at > todayIso`) from Featured Devotional; `app.js` fetches daily JSON with `{ cache: 'no-store' }` and snaps `#reading-progress` to `100%` at the bottom; `cleanVideoTitle()`/`cleanVideoDescription()` strips YouTube promo boilerplate (`hl=de&gl=DE`); `npm run readme` (`scripts/ops/updateReadme.mjs`) updates `README.md` snapshot counts and persists archives + `README.md` via `git pull --rebase --autostash origin main` (`[skip ci]`).
 - `.github/workflows/auto-changelog.yml` updates `CHANGELOG.md` automatically on `main` pushes (`[skip ci]`).
