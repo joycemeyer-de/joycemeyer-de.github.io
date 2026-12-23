@@ -753,7 +753,7 @@ export function syncFromDeArchive(db, sourceDir, options = {}) {
         now
       );
 
-      const catResult = categorizeContent({ title, description, body: bodyText });
+      const catResult = categorizeContent({ title, description, body: bodyText, playlistTitle });
       if (catResult.usedFallback) warningsCount += 1;
       clearContentCats.run(contentId);
       for (const c of catResult.categories) {
