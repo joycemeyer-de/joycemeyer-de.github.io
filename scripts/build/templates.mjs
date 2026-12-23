@@ -191,7 +191,9 @@ export function renderLayout({
             <li><a href="${withBase(basePath, '/bible/')}">${renderIcon('bible', 15)} <span>Bibelstellen-Index</span></a></li>
             <li><a href="${withBase(basePath, '/resources/')}">${renderIcon('folder', 15)} <span>Ressourcen-Übersicht</span></a></li>
             <li><a href="${withBase(basePath, '/podcasts/')}">${renderIcon('headphones', 15)} <span>Podcasts &amp; Audio</span></a></li>
-            <li><a href="${withBase(basePath, '/ebooks/')}">${renderIcon('book-open', 15)} <span>E-Books &amp; Ratgeber</span></a></li>
+            <li><a href="${withBase(basePath, '/ebooks/')}">${renderIcon('book-open', 15)} <span>Bücher</span></a></li>
+            <li><a href="${withBase(basePath, '/ratgeber/')}">${renderIcon('file-text', 15)} <span>Alltagsratgeber</span></a></li>
+            <li><a href="${withBase(basePath, '/zeugnisse/')}">${renderIcon('heart', 15)} <span>Zeugnisse</span></a></li>
             <li><a href="${withBase(basePath, '/reading-plans/')}">${renderIcon('calendar', 15)} <span>Lesepläne</span></a></li>
             <li><a href="${withBase(basePath, '/tv-schedule/')}">${renderIcon('tv', 15)} <span>TV-Sendezeiten</span></a></li>
             <li><a href="${withBase(basePath, '/categories/')}">${renderIcon('categories', 15)} <span>Themen</span></a></li>
