@@ -1041,7 +1041,7 @@ export function buildStaticSite(options = {}) {
                 </a>
                 <a class="card" href="${withBase(basePath, '/ratgeber/')}" style="text-decoration:none;">
                   <div class="card-meta" style="justify-content:space-between;">
-                    <span class="cat-icon-box">${renderIcon('file-text', 19)}</span>
+                    <span class="cat-icon-box">${renderIcon('fileText', 19)}</span>
                     <span class="badge">${(resourcesData.guides || []).length} Ratgeber</span>
                   </div>
                   <h2 class="card-title">Alltagsratgeber</h2>
@@ -1106,7 +1106,7 @@ export function buildStaticSite(options = {}) {
       title: 'Alltagsratgeber',
       subtitle: 'Kostenlose geistliche Alltagsratgeber und Studienhilfen auf joyce-meyer.de',
       sourceUrl: 'https://www.joyce-meyer.de/ratgeber/',
-      icon: 'file-text',
+      icon: 'fileText',
       items: resourcesData.guides || [],
     });
 
