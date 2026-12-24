@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-24
 
+- `98a9e2e` – fix(qr): render PNG directly on canvas to avoid CSP blob block
 - `c638f26` – fix(share): move icon-only QR button next to email and cache-bust app.js
 - `016844e` – feat(share): add offline SVG QR code button, modal, and PNG download to share bar
 - `1b729a9` – fix(posts): strip Elementor CSS, inline JS, and signup form boilerplate from DE posts
