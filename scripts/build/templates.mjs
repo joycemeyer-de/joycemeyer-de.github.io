@@ -72,7 +72,7 @@ export function renderLayout({
     : '';
 
   const scriptsHtml = [
-    `<script src="${withBase(basePath, '/assets/js/app.js')}" defer></script>`,
+    `<script src="${withBase(basePath, '/assets/js/app.js?v=20261224-qr')}" defer></script>`,
     ...extraScripts.map((src) => `<script src="${withBase(basePath, src)}" defer></script>`),
   ].join('\n  ');
 
@@ -405,7 +405,6 @@ export function renderShareBar({ title, shortUrl }) {
         <div class="share-shortlink-box">
           <code class="share-short-url" dir="ltr">${escapeHtml(shortUrl)}</code>
           <button type="button" class="btn btn-secondary btn-sm" data-copy-shortlink="${escapeHtml(shortUrl)}">${renderIcon('copy', 14)} Link kopieren</button>
-          <button type="button" class="btn btn-secondary btn-sm" data-qr-shortlink="${escapeHtml(shortUrl)}" data-qr-title="${escapeHtml(title || '')}">${renderIcon('qrcode', 14)} QR-Code</button>
           <button type="button" class="btn btn-primary btn-sm" data-native-share data-share-title="${escapeHtml(title || '')}" data-share-url="${escapeHtml(shortUrl)}" hidden>${renderIcon('share', 14)} Teilen</button>
         </div>
       </div>
@@ -416,6 +415,7 @@ export function renderShareBar({ title, shortUrl }) {
         <a class="share-btn share-whatsapp" href="https://wa.me/?text=${encWa}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">${renderIcon('whatsapp', 18)}</a>
         <a class="share-btn share-telegram" href="https://t.me/share/url?url=${encUrl}&amp;text=${encTitle}" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram">${renderIcon('telegram', 18)}</a>
         <a class="share-btn share-email" href="mailto:?subject=${encTitle}&amp;body=${encMailBody}" aria-label="E-Mail" title="E-Mail">${renderIcon('mail', 18)}</a>
+        <button type="button" class="share-btn share-qr" style="cursor:pointer;" data-qr-shortlink="${escapeHtml(shortUrl)}" data-qr-title="${escapeHtml(title || '')}" aria-label="QR-Code" title="QR-Code">${renderIcon('qrcode', 18)}</button>
       </div>
     </section>
   `;
