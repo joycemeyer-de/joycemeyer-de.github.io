@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-24
 
+- `04fc2bc` – docs(automation): document full r.jina.ai Bible.com VOTD fallback URL
 - `e081dc2` – docs: update cron schedule (15 0,6,12,18 * * *) and Bible.com VOTD fallback
 - `d8a0e4b` – fix(votd): add Jina reader fallback for Bible.com 403 and shift cron to 00:15/06:15 UTC
 
