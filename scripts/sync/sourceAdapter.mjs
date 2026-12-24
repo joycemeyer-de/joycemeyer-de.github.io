@@ -32,9 +32,26 @@ function decodeHtmlEntities(raw) {
     .trim();
 }
 
+export function cleanPostBoilerplate(text) {
+  return String(text || '')
+    .replace(/\r\n/g, '\n')
+    // Strip Elementor/WordPress inline signup form & leaked CSS/JS boilerplate
+    .replace(/\n*Bitte fülle die folgenden Felder vollständig aus:[\s\S]*$/i, '')
+    .replace(/\n*\.jmm-cform[\s\S]*$/i, '')
+    .replace(/\n*\.elementor-[\s\S]*$/i, '')
+    .replace(/\n*Vorname\s*\*[\s\S]*?(?:Gratis anmelden|Datenschutzhinweisen\.)\s*/gi, '')
+    .replace(/\n*\(function\s*\(\)\s*\{[\s\S]*$/i, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
 function htmlToPlainParagraphs(html) {
   if (!html) return '';
   const raw = String(html)
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '')
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+    .replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi, '')
+    .replace(/<form\b[^>]*>[\s\S]*?<\/form>/gi, '')
     .replace(/<\/p>/gi, '\n\n')
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<\/li>/gi, '\n')
@@ -47,13 +64,15 @@ function htmlToPlainParagraphs(html) {
     .replace(/&amp;/g, '&')
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'");
-  return raw
-    .split('\n')
-    .map((line) => line.replace(/[\t ]+/g, ' ').trim())
-    .filter((line) => line && !/^(E-Mail[- ]Leseplan|Startseite)$/i.test(line))
-    .join('\n\n')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
+  return cleanPostBoilerplate(
+    raw
+      .split('\n')
+      .map((line) => line.replace(/[\t ]+/g, ' ').trim())
+      .filter((line) => line && !/^(E-Mail[- ]Leseplan|Startseite)$/i.test(line))
+      .join('\n\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim()
+  );
 }
 
 function buildShortLinkMeta(rawUrl) {
@@ -597,7 +616,9 @@ export function syncFromDeArchive(db, sourceDir, options = {}) {
       const hasVerifiedDevotional = Boolean(entry.devotionalUrl && entry.devotionalStatus === 'ok');
       const contentType = entry.type === 'Andacht' || hasVerifiedDevotional ? 'devotional' : 'post';
       const title = autoCorrectGermanText(decodeBasicEntities(entry.title).replace(/\s+/g, ' ').trim());
-      const bodyText = autoCorrectGermanText(decodeBasicEntities(entry.contentText || '').trim());
+      const bodyText = autoCorrectGermanText(
+        cleanPostBoilerplate(decodeBasicEntities(entry.contentText || '').trim())
+      );
       const description = buildExcerpt(bodyText, 190);
       const bodyHtml = sanitizeTextToHtml(bodyText);
       const publishedAt = String(entry.date || '2026-01-01').trim();
