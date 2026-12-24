@@ -405,6 +405,7 @@ export function renderShareBar({ title, shortUrl }) {
         <div class="share-shortlink-box">
           <code class="share-short-url" dir="ltr">${escapeHtml(shortUrl)}</code>
           <button type="button" class="btn btn-secondary btn-sm" data-copy-shortlink="${escapeHtml(shortUrl)}">${renderIcon('copy', 14)} Link kopieren</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-qr-shortlink="${escapeHtml(shortUrl)}" data-qr-title="${escapeHtml(title || '')}">${renderIcon('qrcode', 14)} QR-Code</button>
           <button type="button" class="btn btn-primary btn-sm" data-native-share data-share-title="${escapeHtml(title || '')}" data-share-url="${escapeHtml(shortUrl)}" hidden>${renderIcon('share', 14)} Teilen</button>
         </div>
       </div>
