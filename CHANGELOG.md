@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-24
 
+- `4cad6f2` – fix(videos): replace repeated-title YouTube descriptions with contextual DE summaries
 - `ea8456c` – docs(agent): update test counts, page counts, and resource routes
 - `04fc2bc` – docs(automation): document full r.jina.ai Bible.com VOTD fallback URL
 - `e081dc2` – docs: update cron schedule (15 0,6,12,18 * * *) and Bible.com VOTD fallback
