@@ -1430,6 +1430,15 @@ export function buildStaticSite(options = {}) {
                 </ul>
               </div>
 
+              ${renderMultiLangExplorer({
+                title: 'Code-Beispiele in 14 Top-Sprachen (Web, Mobile iOS/Android & Desktop)',
+                subtitle: 'Wähle eine Sprache aus und kopiere den fertigen Code mit Syntax-Highlighting',
+                copyLabel: 'Code kopieren',
+                copyMsg: 'Code-Beispiel in die Zwischenablage kopiert.',
+                copyErr: 'Code konnte nicht kopiert werden.',
+                examples: buildMultiLangExamples('https://joycemeyer-de.github.io'),
+              })}
+
               <div class="notice-box notice-box-warning">
                 <strong>Nutzungsbedingungen &amp; Urheberrecht der API:</strong>
                 Die Nutzung dieser schreibgeschützten API ist für nicht-kommerzielle Projekte unter Angabe der Originalquellen (<bdi dir="ltr">Joyce Meyer Ministries Deutschland</bdi> und Bibelverlage) frei. Es werden keine unlizenzierten Bibelvolltexte ausgeliefert, und Videos enthalten ausschließlich offizielle YouTube-Metadaten.

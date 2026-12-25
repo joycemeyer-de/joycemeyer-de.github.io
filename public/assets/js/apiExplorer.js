@@ -64,10 +64,28 @@
           const kb = (bytes / 1024).toFixed(1);
           metaEl.textContent = `Antwortzeit: ${elapsed} ms · Größe: ${kb} KB`;
         }
-        outputEl.textContent =
+        const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const highlightJson = (src) => {
+          const re = /("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?/g;
+          let out = '';
+          let last = 0;
+          for (const m of src.matchAll(re)) {
+            out += esc(src.slice(last, m.index));
+            if (m[1]) {
+              const cls = m[2] ? 'tok-key' : 'tok-str';
+              out += `<span class="${cls}">${esc(m[1])}</span>${m[2] ? esc(m[2]) : ''}`;
+            } else {
+              out += `<span class="tok-num">${esc(m[0])}</span>`;
+            }
+            last = m.index + m[0].length;
+          }
+          return out + esc(src.slice(last));
+        };
+        const preview =
           formatted.length > 28000
             ? `${formatted.slice(0, 28000)}\n\n... [Vorschau gekürzt — für das vollständige JSON „JSON kopieren“ oder die direkte URL verwenden]`
             : formatted;
+        outputEl.innerHTML = highlightJson(preview);
       } catch (err) {
         if (statusBadge) {
           statusBadge.textContent = 'Verbindungsfehler';
