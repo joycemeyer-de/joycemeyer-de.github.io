@@ -208,7 +208,7 @@ export function renderLayout({
             <li><a href="${withBase(basePath, '/privacy/')}">${renderIcon('shield', 15)} <span>Datenschutz</span></a></li>
             <li><a href="${withBase(basePath, '/cookies/')}">${renderIcon('cookie', 15)} <span>Cookie-Einstellungen</span></a></li>
             <li><a href="${withBase(basePath, '/api/')}">${renderIcon('code', 15)} <span>Entwickler &amp; API</span></a></li>
-            <li><a href="${withBase(basePath, '/mcp/')}">${renderIcon('sparkles', 15)} <span>MCP-Integration</span></a></li>
+            <li><a href="${withBase(basePath, '/mcp/')}">${renderIcon('mcp', 15)} <span>MCP-Integration</span></a></li>
             <li><a href="${withBase(basePath, '/docs/')}">${renderIcon('book-open', 15)} <span>API &amp; MCP Doku</span></a></li>
             <li><a href="${withBase(basePath, '/imprint/')}">${renderIcon('fileText', 15)} <span>Impressum</span></a></li>
             <li><a href="${withBase(basePath, '/contact/')}">${renderIcon('mail', 15)} <span>Kontakt</span></a></li>
