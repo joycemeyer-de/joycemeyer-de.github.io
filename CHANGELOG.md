@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-25
 
+- `089b927` – docs/api: add 4 selectable API scenarios across all 14 languages
 - `a8b2659` – api/docs: align meta.json with FA and fix DE jq/Python examples
 - `70f6659` – api/docs: add multi-endpoint cURL examples and copy cURL without comments
 - `3b88f95` – api/docs: fix C++ tab bdi and add VS Code JSON highlighting + 14-lang explorer to /api/
