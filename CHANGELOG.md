@@ -5,6 +5,66 @@ All notable changes to `joycemeyer-de.github.io` are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 <!-- AUTO-CHANGELOG-ABOVE -->
+## [Commits] - 2026-12-25
+
+- `7507155` – fix(ui,votd): wrap RTL URLs in bdi, stagger VOTD cron with retry, and use live EN books count
+
+## [Commits] - 2026-12-24
+
+- `98a9e2e` – fix(qr): render PNG directly on canvas to avoid CSP blob block
+- `c638f26` – fix(share): move icon-only QR button next to email and cache-bust app.js
+- `016844e` – feat(share): add offline SVG QR code button, modal, and PNG download to share bar
+- `1b729a9` – fix(posts): strip Elementor CSS, inline JS, and signup form boilerplate from DE posts
+- `4cad6f2` – fix(videos): replace repeated-title YouTube descriptions with contextual DE summaries
+- `ea8456c` – docs(agent): update test counts, page counts, and resource routes
+- `04fc2bc` – docs(automation): document full r.jina.ai Bible.com VOTD fallback URL
+- `e081dc2` – docs: update cron schedule (15 0,6,12,18 * * *) and Bible.com VOTD fallback
+- `d8a0e4b` – fix(votd): add Jina reader fallback for Bible.com 403 and shift cron to 00:15/06:15 UTC
+
+## [Commits] - 2026-12-23
+
+- `f378f14` – docs(agent): update PLAN, PUBLIC_API, and TASKS for separated resources and icon fix
+- `9f29a8f` – fix(ui): use valid fileText icon for /ratgeber/ instead of missing file-text
+- `eb3c134` – fix(footer): update DE footer links for Bücher, Alltagsratgeber, and Zeugnisse
+- `7d01f4d` – feat(resources): separate Books, Study Guides/Alltagsratgeber, Podcasts, and Zeugnisse
+- `7de4450` – fix(resources): separate German podcasts from Gedanken tanken and include official shop books
+- `9cba4c2` – fix(resources): fix FA PDF URLs, DE podcast/ratgeber links, and EN 404 resource links
+- `6919061` – docs(agent): document short_links table, Google verification, and 48x48 favicon in DATABASE.md & SEO_AND_PERFORMANCE.md
+- `5368c99` – docs(architecture): document playlist-aware categorizer, series chips, and chapter-only Bible parsing
+- `9fa3435` – docs(agent): record SEO favicon, chapter-only Bible parser, and playlist tagging updates
+- `95dba8b` – feat(tags): improve multi-tag consistency via playlistTitle, deduplicated scoring, and series chips
+- `ad6b786` – fix(bible): extract chapter-only Bible references across videos, devotionals, and posts
+- `7e10026` – chore(assets): update editorial image (1152x864) and matching favicons
+- `839a865` – feat(seo): add root /favicon.ico and 48x48 PNG icon for Google Search Console
+- `7cb6319` – chore(seo): add Google Search Console verification file
+- `a886d94` – docs: update scheduled sync cron to 30 1,7,13,19 * * *
+- `b8d8713` – fix(sync,ui): shift cron to :30 UTC after Bible.com rollover and prevent horizontal overflow
+
+## [Commits] - 2026-12-22
+
+- `4abd19a` – fix(sync): bypass Bible.com CDN cache on VOTD fetch and shift cron to 01:10/07:10/13:10/19:10 UTC
+
+## [Commits] - 2026-12-21
+
+- `7b58f39` – style(ui): wrap official channels in share-bar card matching share bar design
+- `97d3624` – style(ui): render official channel and inline source links as icon-only circular buttons
+- `9829c24` – chore(share): remove Instagram button from share bar
+- `5f99503` – fix(og): move meta refresh inside noscript so WhatsApp/social crawlers render preview
+- `8604dbd` – fix(og): optimize preview image under 300KB and add image dimensions/refresh delay for WhatsApp
+- `72b1656` – feat(share): add Instagram icon button to social share bar
+- `0d4f549` – style(share): switch social share buttons to icon-only circles
+- `9ac6dbe` – fix(changelog): escape HTML angle brackets in commit subjects
+- `de93b21` – feat: add automatic ShortLinks (/s/&lt;code&gt;/), Open Graph/Twitter Cards, and social share bar
+- `e7ca37d` – fix(i18n): use Unicode letter boundaries for German ß auto-correction
+- `2428313` – feat(i18n): add automatic orthography normalization in sync pipeline
+- `c2591dc` – fix(i18n): fix German capitalization in homepage devotionals heading
+- `3c429f2` – feat(changelog): add English Auto-Sync entries to CHANGELOG.md
+- `6dba59d` – docs(agent): document 6h cron, rebase autostash, daily filter, and progress bar fix
+- `fed1a7f` – ci: use git pull --rebase --autostash and stage farsi_resources.json
+- `ae8e87b` – fix(ui): snap reading progress bar to 100% at bottom across all viewports
+- `288d60d` – fix(build): exclude future-dated devotionals from Featured Devotional
+- `4c7d4f3` – ci(sync): switch scheduled sync to every 6 hours and bypass daily JSON cache
+
 <!-- AUTO-SYNC-START -->
 ## [Auto-Sync 2026-12-25] - 2026-12-25
 
