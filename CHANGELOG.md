@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-25
 
+- `81be916` – feat(ui,docs): use layers icon for API & MCP & DOC pill and sync *.md docs
 - `d4a68bf` – feat(ui): use official T3 Code SVG icon from pingdotgg/t3code
 - `bb8379f` – feat(ui): use official OpenCode SVG icon
 - `7739a49` – feat(ui): use Windows icon for Windows PowerShell block on /mcp/
