@@ -1978,7 +1978,7 @@ export function buildStaticSite(options = {}) {
                   </div>
                 </div>
               </div>
-              ${renderMcpBlock('Windows PowerShell · Streamable HTTP', 'mcp/src/transports/http.mjs', 'vscode', '# Start MCP Streamable HTTP server in Windows PowerShell\n$env:PORT="8787"; $env:MCP_BEARER_TOKEN="your-secret-token"; npm --prefix mcp run start:http', 'bash')}
+              ${renderMcpBlock('Windows PowerShell · Streamable HTTP', 'mcp/src/transports/http.mjs', 'windows', '# Start MCP Streamable HTTP server in Windows PowerShell\n$env:PORT="8787"; $env:MCP_BEARER_TOKEN="your-secret-token"; npm --prefix mcp run start:http', 'bash')}
 
               <div class="notice-box notice-box-warning">
                 <strong>Hinweis zu GitHub Pages:</strong>
