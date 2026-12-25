@@ -119,7 +119,11 @@ export function autoCorrectGermanText(input) {
     .replace(/[\u200B-\u200D\uFEFF]/g, '')
     .replace(/\u00A0/g, ' ')
     .replace(/[ \t]{2,}/g, ' ')
-    .replace(/ +([,.;:!?])/g, '$1');
+    .replace(/ +([,.;:!?])/g, '$1')
+    .replace(/\([ \t]+/g, '(')
+    .replace(/[ \t]+\)/g, ')')
+    .replace(/«[ \t]+/g, '«')
+    .replace(/[ \t]+»/g, '»');
   for (const [pattern, replacement] of GERMAN_SAFE_FIXES) {
     out = out.replace(pattern, replacement);
   }
