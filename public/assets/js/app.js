@@ -696,7 +696,7 @@
       if (devBtn) {
         e.preventDefault();
         openModal({
-          title: 'Entwickler & KI-Integration (API & MCP)',
+          title: 'Entwickler & KI-Integration (API & MCP & DOC)',
           bodyHtml: `
             <p style="margin:0 0 1rem;color:var(--text-secondary);">Wähle die passende Schnittstelle für deinen Anwendungsfall:</p>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.85rem;">
@@ -711,9 +711,9 @@
                 <p class="card-excerpt" style="font-size:0.85rem;">Fertige Konfigurationen für Antigravity, Claude Code, VS Code, Cursor, Gemini CLI &amp; Codex.</p>
               </a>
               <a href="${escapeHtml(BASE_PATH)}/docs/" class="card" style="text-decoration:none;color:inherit;">
-                <div class="card-meta"><span class="badge">cURL · JS · Python</span></div>
+                <div class="card-meta"><span class="badge">14 Sprachen · Guide · SDKs</span></div>
                 <h3 class="card-title" style="font-size:1.05rem;margin-bottom:0.35rem;">API &amp; MCP Docs</h3>
-                <p class="card-excerpt" style="font-size:0.85rem;">Nutzungsanleitung und Code-Beispiele für API v1 &amp; MCP.</p>
+                <p class="card-excerpt" style="font-size:0.85rem;">Schritt-für-Schritt-Anleitung und Code-Beispiele in 14 Programmiersprachen (Web, Mobile &amp; Desktop) für API v1 &amp; MCP.</p>
               </a>
             </div>
           `,

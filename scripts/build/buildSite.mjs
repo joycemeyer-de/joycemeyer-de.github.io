@@ -1894,7 +1894,7 @@ export function buildStaticSite(options = {}) {
                 <div>
                   <span class="badge">Docs · API v1 &amp; MCP</span>
                   <h1 class="section-title" style="margin-top:0.5rem;">Dokumentation für API &amp; MCP</h1>
-                  <p class="section-subtitle">Nutzungsanleitung, cURL- / JavaScript- / Python-Beispiele und KI-Workflows mit joycemeyer-de-mcp</p>
+                  <p class="section-subtitle">Schritt-für-Schritt-Anleitung, Code-Beispiele in 14 Sprachen (Web, Mobile iOS/Android &amp; Desktop) und KI-Workflows mit joycemeyer-de-mcp</p>
                 </div>
                 <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
                   <a class="btn btn-secondary btn-sm" href="${withBase(basePath, '/api/')}">${renderIcon('code', 14)} API v1</a>
