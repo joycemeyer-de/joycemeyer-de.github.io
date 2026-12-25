@@ -1445,6 +1445,14 @@ export function buildStaticSite(options = {}) {
 
               ${renderMcpBlock('cURL — Beispiele für alle API-Endpunkte', 'meta · daily · devotionals · posts · videos · search · resources · shortlinks · bible', 'code', buildMultiEndpointCurlExamples('https://joycemeyer-de.github.io'), 'bash')}
 
+              <div class="prose-card" style="margin-bottom:1.5rem;">
+                <h2 style="margin:0 0 0.65rem;font-size:1.1rem;">Mehrere Items oder mehrere Endpunkte parallel abrufen</h2>
+                <ul style="margin:0;padding-inline-start:1.25rem;display:grid;gap:0.45rem;color:var(--text-secondary);">
+                  <li><strong>Mehrere Items aus einem Endpunkt:</strong> Statt <code>.items[0]</code> einfach ein Slice wie <code>.items[:5]</code>, <code>.[:10]</code> (oder <code>.items[]</code> für alle) in <code>jq</code> bzw. <code>slice(0, 5)</code> in JavaScript/Python verwenden.</li>
+                  <li><strong>Mehrere Endpunkte gleichzeitig:</strong> In <code>cURL</code> mehrere URLs direkt an <code>jq -s</code> übergeben; in JavaScript/TypeScript mit <code>Promise.all(...)</code> und in Python mit <code>ThreadPoolExecutor</code> parallel laden (siehe Beispiel 9 oben).</li>
+                </ul>
+              </div>
+
               <div class="notice-box notice-box-warning">
                 <strong>Nutzungsbedingungen &amp; Urheberrecht der API:</strong>
                 Die Nutzung dieser schreibgeschützten API ist für nicht-kommerzielle Projekte unter Angabe der Originalquellen (<bdi dir="ltr">Joyce Meyer Ministries Deutschland</bdi> und Bibelverlage) frei. Es werden keine unlizenzierten Bibelvolltexte ausgeliefert, und Videos enthalten ausschließlich offizielle YouTube-Metadaten.
@@ -1917,6 +1925,14 @@ export function buildStaticSite(options = {}) {
               })}
 
               ${renderMcpBlock('cURL — Beispiele für alle API-Endpunkte', 'meta · daily · devotionals · posts · videos · search · resources · shortlinks · bible', 'code', buildMultiEndpointCurlExamples('https://joycemeyer-de.github.io'), 'bash')}
+
+              <div class="prose-card" style="margin-bottom:1.5rem;">
+                <h2 style="margin:0 0 0.65rem;font-size:1.1rem;">Mehrere Items oder mehrere Endpunkte parallel abrufen</h2>
+                <ul style="margin:0;padding-inline-start:1.25rem;display:grid;gap:0.45rem;color:var(--text-secondary);">
+                  <li><strong>Mehrere Items aus einem Endpunkt:</strong> Statt <code>.items[0]</code> einfach ein Slice wie <code>.items[:5]</code>, <code>.[:10]</code> (oder <code>.items[]</code> für alle) in <code>jq</code> bzw. <code>slice(0, 5)</code> in JavaScript/Python verwenden.</li>
+                  <li><strong>Mehrere Endpunkte gleichzeitig:</strong> In <code>cURL</code> mehrere URLs direkt an <code>jq -s</code> übergeben; in JavaScript/TypeScript mit <code>Promise.all(...)</code> und in Python mit <code>ThreadPoolExecutor</code> parallel laden (siehe Beispiel 9 oben).</li>
+                </ul>
+              </div>
 
               <div class="prose-card" style="margin-bottom:1.75rem;">
                 <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">2. Nutzung des MCP-Servers (<code>joycemeyer-de-mcp</code>)</h2>

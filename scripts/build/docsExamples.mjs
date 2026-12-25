@@ -92,6 +92,25 @@ function makeLangExamples({ dailyUrl, searchUrl, devUrl, booksUrl }) {
         `std::string u = "https://joycemeyer-de.github.io/";\n    std::cout << "Telegram: https://t.me/share/url?url=" << u << "\\nWhatsApp: https://wa.me/?text=" << u << "\\nFacebook: https://www.facebook.com/sharer/sharer.php?u=" << u << "\\nLinkedIn: https://www.linkedin.com/sharing/share-offsite/?url=" << u << "\\nX: https://twitter.com/intent/tweet?url=" << u << std::endl;`
       ),
     },
+    {
+      caseId: 'batch',
+      caseLabel: '9. Mehrere Items & Endpunkte parallel',
+      examples: buildSet(
+        shortUrl,
+        ``,
+        `const base = 'https://joycemeyer-de.github.io/api/v1';\nconst [meta, daily, links] = await Promise.all([\n  fetch(\`\${base}/meta.json\`).then((r) => r.json()),\n  fetch(\`\${base}/daily.json\`).then((r) => r.json()),\n  fetch(\`\${base}/shortlinks.json\`).then((r) => r.json()),\n]);\nconsole.log({ counts: meta.counts, today: daily.verses._fallback.displayLocal, items: links.items.slice(0, 5) });`,
+        `from concurrent.futures import ThreadPoolExecutor\nbase = 'https://joycemeyer-de.github.io/api/v1'\nurls = [f'{base}/meta.json', f'{base}/daily.json', f'{base}/shortlinks.json']\ndef load(u):\n    with urllib.request.urlopen(u) as resp:\n        return json.loads(resp.read().decode('utf-8'))\nwith ThreadPoolExecutor(max_workers=3) as pool:\n    meta, daily, links = list(pool.map(load, urls))\nprint(meta['counts'], daily['verses']['_fallback']['displayLocal'], len(links['items'][:5]))`,
+        `print(String(data: data, encoding: .utf8)?.prefix(300) ?? "")`,
+        `println(JSONObject(raw).getJSONArray("items").length())`,
+        `print((data['items'] as List).take(5).toList());`,
+        `println!("{:?}", &data["items"].as_array().unwrap().iter().take(5).collect::<Vec<_>>());`,
+        `foreach (var item in doc.RootElement.GetProperty("items").EnumerateArray().Take(5)) Console.WriteLine(item.GetProperty("shortUrl"));`,
+        `print_r(array_slice($data['items'], 0, 5));`,
+        `puts data['items'].first(5).map { |i| i['shortUrl'] }`,
+        `for (int i = 0; i < std::min<size_t>(5, data["items"].size()); ++i) std::cout << data["items"][i]["shortUrl"] << std::endl;`,
+        `curl -s "https://joycemeyer-de.github.io/api/v1/meta.json" "https://joycemeyer-de.github.io/api/v1/daily.json" "https://joycemeyer-de.github.io/api/v1/shortlinks.json" | jq -s '{counts: .[0].counts, today: .[1].verses._fallback.displayLocal, items: (.[2].items[:5] | map({code, shortUrl}))}'`
+      ),
+    },
   ];
 }
 
