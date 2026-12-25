@@ -56,7 +56,7 @@
         lastRawJson = formatted;
 
         if (statusBadge) {
-          statusBadge.textContent = `HTTP ${res.status} ${res.ok ? 'OK' : 'FEHLER'}`;
+          statusBadge.textContent = `HTTP ${res.status} ${res.ok ? 'OK' : 'ERROR'}`;
           statusBadge.className = res.ok ? 'badge' : 'badge badge-accent';
         }
         if (metaEl) {
@@ -88,10 +88,10 @@
         outputEl.scrollTop = 0;
       } catch (err) {
         if (statusBadge) {
-          statusBadge.textContent = 'Verbindungsfehler';
+          statusBadge.textContent = 'Connection error';
           statusBadge.className = 'badge badge-accent';
         }
-        outputEl.textContent = `Fehler: ${err?.message || err}`;
+        outputEl.textContent = `Error: ${err?.message || err}`;
       } finally {
         runBtn.disabled = false;
       }
