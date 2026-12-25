@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-25
 
+- `a68e420` – docs: remove sibling repo badges from README and fix CSS icon
 - `c3b7999` – docs: expand tech/language badges and remove status badge
 - `2ef48d7` – docs: add for-the-badge Shields.io badges to README and mcp/README
 - `d0ec4a5` – ci/mcp: add mcp/CHANGELOG.md auto-update workflow and MCP CI tests
