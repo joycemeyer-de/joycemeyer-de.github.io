@@ -4,6 +4,7 @@
 
 ## 2026-12-25
 
+- feat(docs,mcp): match QR PNG parameters to site style (512x512, qzone=2, #0b1324) (`4c12966`)
 - feat(ui,docs): use layers icon for API & MCP & DOC pill and sync *.md docs (`81be916`)
 - feat(mcp,docs): add get_archive_stats, list_categories_and_filter, and get_share_and_qr_links tools (`9524dc3`)
 - docs: expand tech/language badges and remove status badge (`c3b7999`)
