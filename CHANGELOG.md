@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-25
 
+- `0f698ec` – fix(ui): unify .btn/.btn-sm heights and align DE hero buttons side-by-side
 - `0ab0667` – fix(ui): restore original .cards-grid sizing on content/home/listing pages
 - `c308771` – docs: format REST JSON API quickstart with URL bar and endpoint cards
 - `9606c70` – feat(ui): add dedicated MCP plug icon across footer, /api/, and /docs/
