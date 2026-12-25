@@ -1943,6 +1943,26 @@ export function buildStaticSite(options = {}) {
               ${renderMcpBlock('MCP Tool-Aufruf — Beispiel-Payload', 'search_content', ['antigravity', 'claude', 'cursor', 'gemini'], docMcpToolExample, 'json')}
               ${renderMcpBlock('Streamable HTTP — Remote-Betrieb mit Bearer-Token', 'mcp/src/transports/http.mjs', 'openai', docMcpHttpExample, 'bash')}
 
+              <div class="prose-card" style="margin-bottom:1.5rem;">
+                <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">3. Datenmodelle (Schemas), Caching &amp; Fehlerbehandlung</h2>
+                <ul style="margin:0;padding-inline-start:1.25rem;display:grid;gap:0.45rem;color:var(--text-secondary);">
+                  <li><strong><code>daily.json</code>:</strong> Enthält <code>verses[YYYY-MM-DD]</code> (sowie <code>verses._fallback</code>) mit <code>refKey</code>, <code>displayLocal</code> und offiziellem <code>bibleUrl</code>-Link.</li>
+                  <li><strong><code>devotionals.json</code> / <code>posts.json</code> / <code>videos.json</code>:</strong> Arrays mit Objekten (<code>id</code>, <code>title</code>, <code>date</code>, <code>category</code>, <code>url</code>, <code>shortUrl</code>).</li>
+                  <li><strong><code>shortlinks.json</code>:</strong> Enthält <code>items[]</code> mit <code>code</code>, <code>shortUrl</code> und <code>targetUrl</code>.</li>
+                  <li><strong>Aktualisierung &amp; Caching:</strong> Alle JSON-Dateien werden täglich automatisch per GitHub Actions neu gebaut und über das GitHub Pages CDN ausgeliefert (empfohlene Client-Cache-TTL: 5–15 Minuten oder <code>ETag</code>).</li>
+                  <li><strong>Statuscodes:</strong> <code>200 OK</code> für gültige Endpunkte, <code>404 Not Found</code> bei unbekannten Pfaden und <code>401 Unauthorized</code> bei fehlendem/ungültigem <code>MCP_BEARER_TOKEN</code> im HTTP-Betrieb.</li>
+                </ul>
+              </div>
+
+              <div class="prose-card" style="margin-bottom:1.5rem;">
+                <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">4. MCP-Tools &amp; Automatisierte Tests</h2>
+                <ul style="margin:0;padding-inline-start:1.25rem;display:grid;gap:0.45rem;color:var(--text-secondary);">
+                  <li><strong>Verfügbare MCP-Tools:</strong> <code>get_daily_verse_and_inspiration</code>, <code>search_content</code>, <code>get_item_details</code>, <code>list_resources</code> und <code>resolve_shortlink</code>.</li>
+                  <li><strong>Unit-Tests für alle 14 Sprachen:</strong> Im Projektstamm prüft <code>npm test</code> (bzw. <code>node --test tests/docsExamples.test.mjs</code>) alle 126 Code-Beispiele über 9 Szenarien.</li>
+                  <li><strong>MCP-Server-Tests:</strong> Im Ordner <code>mcp/</code> mit <code>npm test</code> ausführbar.</li>
+                </ul>
+              </div>
+
               <div class="prose-card" style="margin-bottom:1.25rem;">
                 <h2 style="margin:0 0 0.75rem;font-size:1.1rem;">Wichtige Hinweise für Entwickler</h2>
                 <ul style="margin:0;padding-inline-start:1.25rem;display:grid;gap:0.45rem;color:var(--text-secondary);">
