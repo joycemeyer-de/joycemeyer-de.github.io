@@ -1478,12 +1478,12 @@ export function buildStaticSite(options = {}) {
                       <tr><td>cURL + jq</td><td><code>.items[:5]</code> / <code>.items[]</code></td><td><code>curl url1 url2 | jq -s '.'</code></td></tr>
                       <tr><td>JavaScript / TS</td><td><code>items.slice(0, 5)</code></td><td><code>await Promise.all([fetch(u1), fetch(u2)])</code></td></tr>
                       <tr><td>Python 3</td><td><code>data['items'][:5]</code></td><td><code>ThreadPoolExecutor().map(load, urls)</code></td></tr>
-                      <tr><td>Swift (iOS)</td><td><code>items.prefix(5)</code></td><td><code>async let a = ...; async let b = ...</code></td></tr>
+                      <tr><td>Swift</td><td><code>items.prefix(5)</code></td><td><code>async let a = ...; async let b = ...</code></td></tr>
                       <tr><td>Kotlin / Java</td><td><code>items.take(5)</code> / <code>subList(0, 5)</code></td><td><code>async { ... }.await()</code> / <code>CompletableFuture.allOf(...)</code></td></tr>
-                      <tr><td>Dart (Flutter)</td><td><code>items.take(5).toList()</code></td><td><code>await Future.wait([get(u1), get(u2)])</code></td></tr>
+                      <tr><td>Dart</td><td><code>items.take(5).toList()</code></td><td><code>await Future.wait([get(u1), get(u2)])</code></td></tr>
                       <tr><td>Rust</td><td><code>items.iter().take(5)</code></td><td><code>tokio::join!(get(u1), get(u2))</code></td></tr>
                       <tr><td>Go</td><td><code>items[:5]</code></td><td><code>sync.WaitGroup</code> + Goroutines</td></tr>
-                      <tr><td>C# (.NET)</td><td><code>items.EnumerateArray().Take(5)</code></td><td><code>await Task.WhenAll(t1, t2)</code></td></tr>
+                      <tr><td>C#</td><td><code>items.EnumerateArray().Take(5)</code></td><td><code>await Task.WhenAll(t1, t2)</code></td></tr>
                       <tr><td>PHP / Ruby / C++</td><td><code>array_slice($a,0,5)</code> / <code>first(5)</code> / <code>std::min</code></td><td><code>curl_multi_exec</code> / <code>Threads</code> / <code>std::async</code></td></tr>
                     </tbody>
                   </table>
@@ -2114,12 +2114,12 @@ export function buildStaticSite(options = {}) {
                       <tr><td>cURL + jq</td><td><code>.items[:5]</code> / <code>.items[]</code></td><td><code>curl url1 url2 | jq -s '.'</code></td></tr>
                       <tr><td>JavaScript / TS</td><td><code>items.slice(0, 5)</code></td><td><code>await Promise.all([fetch(u1), fetch(u2)])</code></td></tr>
                       <tr><td>Python 3</td><td><code>data['items'][:5]</code></td><td><code>ThreadPoolExecutor().map(load, urls)</code></td></tr>
-                      <tr><td>Swift (iOS)</td><td><code>items.prefix(5)</code></td><td><code>async let a = ...; async let b = ...</code></td></tr>
+                      <tr><td>Swift</td><td><code>items.prefix(5)</code></td><td><code>async let a = ...; async let b = ...</code></td></tr>
                       <tr><td>Kotlin / Java</td><td><code>items.take(5)</code> / <code>subList(0, 5)</code></td><td><code>async { ... }.await()</code> / <code>CompletableFuture.allOf(...)</code></td></tr>
-                      <tr><td>Dart (Flutter)</td><td><code>items.take(5).toList()</code></td><td><code>await Future.wait([get(u1), get(u2)])</code></td></tr>
+                      <tr><td>Dart</td><td><code>items.take(5).toList()</code></td><td><code>await Future.wait([get(u1), get(u2)])</code></td></tr>
                       <tr><td>Rust</td><td><code>items.iter().take(5)</code></td><td><code>tokio::join!(get(u1), get(u2))</code></td></tr>
                       <tr><td>Go</td><td><code>items[:5]</code></td><td><code>sync.WaitGroup</code> + Goroutines</td></tr>
-                      <tr><td>C# (.NET)</td><td><code>items.EnumerateArray().Take(5)</code></td><td><code>await Task.WhenAll(t1, t2)</code></td></tr>
+                      <tr><td>C#</td><td><code>items.EnumerateArray().Take(5)</code></td><td><code>await Task.WhenAll(t1, t2)</code></td></tr>
                       <tr><td>PHP / Ruby / C++</td><td><code>array_slice($a,0,5)</code> / <code>first(5)</code> / <code>std::min</code></td><td><code>curl_multi_exec</code> / <code>Threads</code> / <code>std::async</code></td></tr>
                     </tbody>
                   </table>
