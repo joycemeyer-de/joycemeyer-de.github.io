@@ -1812,6 +1812,9 @@ export function buildStaticSite(options = {}) {
         { name: 'get_resources', description: 'Listet Bücher, Podcasts, Lesepläne, Ratgeber & Sendezeiten auf' },
         { name: 'lookup_shortlink', description: 'Löst /s/<code>/ ShortLinks auf' },
         { name: 'list_bible_books', description: 'Alle 66 Bibelbücher mit Bible.com-Links' },
+        { name: 'get_archive_stats', description: 'Aktuelle Archiv-Statistiken (Andachten, Beiträge, Videos, Kategorien)' },
+        { name: 'list_categories_and_filter', description: 'Themen/Kategorien auflisten und Inhalte nach Kategorie filtern' },
+        { name: 'get_share_and_qr_links', description: 'Social-Share-Links (Telegram/WhatsApp/X/...) & QR-PNG-URL erzeugen' },
       ],
     };
     writeJson('/mcp/manifest.json', mcpManifest);
@@ -2141,6 +2144,9 @@ export function buildStaticSite(options = {}) {
                     <tr><td><code>get_resources</code></td><td>Listet Bücher, Podcasts, Lesepläne &amp; Sendezeiten auf</td></tr>
                     <tr><td><code>lookup_shortlink</code></td><td>Löst einen <code>/s/&lt;code&gt;/</code> ShortLink auf</td></tr>
                     <tr><td><code>list_bible_books</code></td><td>Listet alle 66 Bibelbücher mit Bible.com-Links auf</td></tr>
+                    <tr><td><code>get_archive_stats</code></td><td>Liefert Gesamtzahlen für Andachten, Beiträge, Videos &amp; Kategorien</td></tr>
+                    <tr><td><code>list_categories_and_filter</code></td><td>Listet alle Themen auf und filtert Inhalte nach Kategorie</td></tr>
+                    <tr><td><code>get_share_and_qr_links</code></td><td>Erzeugt alle Social-Share-Links &amp; die QR-PNG-URL</td></tr>
                   </tbody>
                 </table>
               </div>

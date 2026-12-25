@@ -158,4 +158,85 @@ export function registerJoyceMeyerTools(server) {
       }
     }
   );
+
+  server.tool(
+    'get_archive_stats',
+    'Liefert aktuelle Archiv-Statistiken (Andachten, Beiträge, Videos, Kategorien, Bibelbücher) für joycemeyer-de.github.io.',
+    {},
+    async () => {
+      try {
+        const meta = await fetchSiteJson('meta.json');
+        return okJson({ lang: 'de', version: meta?.version, generatedAt: meta?.generatedAt, counts: meta?.counts });
+      } catch (err) {
+        return errText(`get_archive_stats failed: ${err.message}`);
+      }
+    }
+  );
+
+  server.tool(
+    'list_categories_and_filter',
+    'Listet alle Themen/Kategorien mit Anzahl auf und filtert Inhalte optional nach Kategorie.',
+    {
+      category: z.string().optional().describe('Optionaler Kategoriename zum Filtern'),
+      limit: z.number().int().min(1).max(50).optional().describe('Maximale Trefferanzahl (Standard 10)'),
+    },
+    async ({ category, limit = 10 }) => {
+      try {
+        const data = await fetchSiteJson('search-index.json');
+        const items = Array.isArray(data?.items) ? data.items : Array.isArray(data) ? data : [];
+        const catMap = new Map();
+        for (const item of items) {
+          const cat = (item.category || '').trim();
+          if (cat) catMap.set(cat, (catMap.get(cat) || 0) + 1);
+        }
+        const categories = Array.from(catMap.entries()).map(([name, count]) => ({ name, count }));
+        if (!category) return okJson({ lang: 'de', totalCategories: categories.length, categories });
+        const needle = category.trim().toLowerCase();
+        const matches = items.filter((item) => (item.category || '').toLowerCase().includes(needle)).slice(0, limit);
+        return okJson({ lang: 'de', category, count: matches.length, items: matches, categories });
+      } catch (err) {
+        return errText(`list_categories_and_filter failed: ${err.message}`);
+      }
+    }
+  );
+
+  server.tool(
+    'get_share_and_qr_links',
+    'Erzeugt Social-Share-Links (Telegram, WhatsApp, Facebook, LinkedIn, X, E-Mail) und eine QR-PNG-URL für einen ShortLink oder eine URL.',
+    {
+      input: z.string().min(1).describe('ShortLink-Code, /s/<code>/ oder vollständige URL'),
+    },
+    async ({ input }) => {
+      try {
+        let resolvedUrl = input.trim();
+        let targetUrl = resolvedUrl;
+        if (!/^https?:\/\//i.test(resolvedUrl)) {
+          const cleanCode = resolvedUrl.replace(/^\/?s\//i, '').replace(/\/+$/, '');
+          const data = await fetchSiteJson('shortlinks.json');
+          const list = Array.isArray(data?.items) ? data.items : Array.isArray(data) ? data : [];
+          const found = list.find((s) => s.code === cleanCode);
+          if (!found) return errText(`ShortLink code "${cleanCode}" not found for de.`);
+          resolvedUrl = `${SITE_URL}/s/${found.code}/`;
+          targetUrl = found.targetUrl || resolvedUrl;
+        }
+        const enc = encodeURIComponent(resolvedUrl);
+        return okJson({
+          lang: 'de',
+          shortUrl: resolvedUrl,
+          targetUrl,
+          shareLinks: {
+            telegram: `https://t.me/share/url?url=${enc}`,
+            whatsapp: `https://wa.me/?text=${enc}`,
+            facebook: `https://www.facebook.com/sharer/sharer.php?u=${enc}`,
+            linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${enc}`,
+            x: `https://twitter.com/intent/tweet?url=${enc}`,
+            email: `mailto:?body=${enc}`,
+          },
+          qrPngUrl: `https://api.qrserver.com/v1/create-qr-code/?size=256x256&data=${enc}`,
+        });
+      } catch (err) {
+        return errText(`get_share_and_qr_links failed: ${err.message}`);
+      }
+    }
+  );
 }
