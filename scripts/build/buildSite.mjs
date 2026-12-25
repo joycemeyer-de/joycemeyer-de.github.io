@@ -1727,6 +1727,31 @@ export function buildStaticSite(options = {}) {
     );
     const mcpCodexConfig = `[mcp_servers.joycemeyer]\ncommand = "node"\nargs = ["/path/to/joycemeyer-mcp/src/transports/stdio.mjs"]`;
 
+    const mcpClients = [
+      { name: 'Google Antigravity', file: '~/.gemini/config/mcp_config.json', icon: 'sparkles', transport: 'stdio / HTTP' },
+      { name: 'Claude Code', file: '.mcp.json / ~/.claude.json', icon: 'code', transport: 'stdio / HTTP' },
+      { name: 'VS Code & Copilot', file: '.vscode/mcp.json', icon: 'sliders', transport: 'stdio / HTTP' },
+      { name: 'Cursor', file: '.cursor/mcp.json', icon: 'compass', transport: 'stdio / HTTP' },
+      { name: 'Gemini CLI', file: '.gemini/settings.json', icon: 'search', transport: 'stdio / HTTP' },
+      { name: 'OpenAI Codex CLI', file: '.codex/config.toml', icon: 'send', transport: 'stdio / HTTP' },
+      { name: 'ChatGPT & Claude Web', file: 'Remote Connectors', icon: 'globe', transport: 'Streamable HTTP' },
+    ];
+    const renderMcpBlock = (title, fileLabel, icon, codeText) => `
+      <div class="api-console" style="margin-bottom:1.25rem;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+          <div style="display:flex;align-items:center;gap:0.6rem;">
+            <span class="cat-icon-box">${renderIcon(icon, 18)}</span>
+            <div>
+              <strong style="display:block;font-size:0.98rem;">${escapeHtml(title)}</strong>
+              <code style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(fileLabel)}</code>
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" data-copy-shortlink="${escapeHtml(codeText)}">${renderIcon('copy', 14)} Konfiguration kopieren</button>
+        </div>
+        <pre class="api-output-pre"><code>${escapeHtml(codeText)}</code></pre>
+      </div>
+    `;
+
     writePage(
       '/mcp/',
       renderLayout({
@@ -1743,10 +1768,26 @@ export function buildStaticSite(options = {}) {
                   <h1 class="section-title" style="margin-top:0.5rem;">KI-Agenten per MCP verbinden</h1>
                   <p class="section-subtitle">Fertige Konfigurationen für Antigravity, Claude Code, VS Code / Copilot, Cursor, Gemini CLI und Codex CLI</p>
                 </div>
-                <a class="btn btn-secondary btn-sm" href="${withBase(basePath, '/mcp/manifest.json')}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} manifest.json</a>
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                  <a class="btn btn-secondary btn-sm" href="${withBase(basePath, '/mcp/manifest.json')}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} manifest.json</a>
+                  <a class="btn btn-secondary btn-sm" href="${withBase(basePath, '/api/')}">${renderIcon('code', 14)} API v1</a>
+                </div>
               </div>
 
-              <div class="prose-card" style="margin-bottom:1.5rem;overflow-x:auto;">
+              <div class="categories-grid" style="margin-bottom:1.75rem;">
+                ${mcpClients.map((c) => `
+                  <div class="card">
+                    <div class="card-meta" style="justify-content:space-between;">
+                      <span class="cat-icon-box">${renderIcon(c.icon, 19)}</span>
+                      <span class="badge">${escapeHtml(c.transport)}</span>
+                    </div>
+                    <h2 class="card-title" style="font-size:1rem;">${escapeHtml(c.name)}</h2>
+                    <p class="card-excerpt" style="font-size:0.82rem;"><code>${escapeHtml(c.file)}</code></p>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="prose-card" style="margin-bottom:1.75rem;overflow-x:auto;">
                 <h2 style="margin:0 0 1rem;font-size:1.15rem;">Verfügbare MCP-Tools</h2>
                 <table class="api-endpoint-table">
                   <thead><tr><th>Tool</th><th>Beschreibung</th></tr></thead>
@@ -1756,14 +1797,9 @@ export function buildStaticSite(options = {}) {
                 </table>
               </div>
 
-              <div class="prose-card" style="margin-bottom:1.5rem;">
-                <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">Antigravity / Claude Code / Cursor / Gemini CLI</h2>
-                <pre style="overflow-x:auto;"><code>${escapeHtml(mcpStdioConfig)}</code></pre>
-                <h2 style="margin:1.25rem 0 0.75rem;font-size:1.15rem;">VS Code &amp; GitHub Copilot (<code>.vscode/mcp.json</code>)</h2>
-                <pre style="overflow-x:auto;"><code>${escapeHtml(mcpVsCodeConfig)}</code></pre>
-                <h2 style="margin:1.25rem 0 0.75rem;font-size:1.15rem;">OpenAI Codex CLI (<code>.codex/config.toml</code>)</h2>
-                <pre style="overflow-x:auto;"><code>${escapeHtml(mcpCodexConfig)}</code></pre>
-              </div>
+              ${renderMcpBlock('Antigravity · Claude Code · Cursor · Gemini CLI', 'mcp_config.json / .mcp.json / .cursor/mcp.json / .gemini/settings.json', 'sparkles', mcpStdioConfig)}
+              ${renderMcpBlock('VS Code & GitHub Copilot', '.vscode/mcp.json', 'sliders', mcpVsCodeConfig)}
+              ${renderMcpBlock('OpenAI Codex CLI', '.codex/config.toml', 'send', mcpCodexConfig)}
 
               <div class="notice-box notice-box-warning">
                 <strong>Hinweis zu GitHub Pages:</strong>
