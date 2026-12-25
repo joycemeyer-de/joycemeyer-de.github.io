@@ -111,7 +111,7 @@ export function renderLayout({
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="${withBase(basePath, '/assets/css/styles.css?v=20261225-api1')}">
+  <link rel="stylesheet" href="${withBase(basePath, '/assets/css/styles.css?v=20261225-cookie1')}">
   ${jsonLdScript}
 </head>
 <body>
@@ -255,6 +255,7 @@ export function renderLayout({
   <button id="back-to-top-btn" type="button" class="back-to-top" aria-label="Nach oben scrollen">${renderIcon('arrowUp', 20)}</button>
 
   <section id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie- und Datenschutzeinstellungen" hidden>
+    <div class="cookie-banner-inner">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:0.4rem;">
       <h2 style="margin:0;font-size:1.05rem;display:flex;align-items:center;gap:0.45rem;">${renderIcon('cookie', 19)} <span>Datenschutz &amp; Cookie-Verwaltung</span></h2>
     </div>
@@ -283,6 +284,7 @@ export function renderLayout({
       <button type="button" class="btn btn-primary btn-sm" data-cookie-action="accept-all">${renderIcon('check', 15)} Alle akzeptieren</button>
       <button type="button" class="btn btn-secondary btn-sm" data-cookie-action="save-custom">${renderIcon('save', 15)} Auswahl speichern</button>
       <button type="button" class="btn btn-secondary btn-sm" data-cookie-action="reject-optional">${renderIcon('close', 15)} Optionale ablehnen</button>
+    </div>
     </div>
   </section>
 
