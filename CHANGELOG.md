@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-25
 
+- `8f4e94d` – fix(ui): contain modal and cookie-banner scroll within viewport across desktop/tablet/mobile
 - `a4b6134` – feat(i18n): include weekday name in German shortDate everywhere
 - `3e76e3c` – fix(ui): enforce 2-col grid and equal button widths across cards, verse, and share bar
 - `8f5fd5b` – fix(ui,mobile): polish .badge-accent and .card-meta .badge wrapping
