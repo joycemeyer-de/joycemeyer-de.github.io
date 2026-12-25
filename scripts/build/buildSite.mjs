@@ -1455,7 +1455,7 @@ export function buildStaticSite(options = {}) {
             <div class="pillar-card">
               <h3>${renderIcon('devotional', 18)} Bücher &amp; Tägliche Andachten</h3>
               <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);">
-                Über 130 Bücher — darunter der Bestseller <em>„Das Schlachtfeld der Gedanken“</em> (<bdi dir="ltr">Battlefield of the Mind</bdi>) — übersetzt in zahlreiche Sprachen.
+                <span data-live-stat="en-books">${resourcesData.englishBooksCount || 184}</span> Bücher im offiziellen englischen Katalog (<bdi dir="ltr">joycemeyer.org/Shop</bdi>) — darunter der Bestseller <em>„Das Schlachtfeld der Gedanken“</em> (<bdi dir="ltr">Battlefield of the Mind</bdi>) — übersetzt in zahlreiche Sprachen.
               </p>
             </div>
           </div>

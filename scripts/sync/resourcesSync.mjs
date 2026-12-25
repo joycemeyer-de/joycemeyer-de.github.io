@@ -212,6 +212,15 @@ export async function syncDeResources(cachePath = CACHE_PATH) {
     // Keep cached ebooks
   }
 
+  try {
+    const enRes = JSON.parse(await fetchText('https://joycemeyer-en.github.io/api/v1/resources.json'));
+    if (Array.isArray(enRes?.ebooks) && enRes.ebooks.length > 0) {
+      next.englishBooksCount = enRes.ebooks.length;
+    }
+  } catch {
+    next.englishBooksCount = next.englishBooksCount || 184;
+  }
+
   fs.mkdirSync(path.dirname(cachePath), { recursive: true });
   fs.writeFileSync(cachePath, JSON.stringify(next, null, 2), 'utf8');
   return { data: next, status };
