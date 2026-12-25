@@ -1697,6 +1697,84 @@ export function buildStaticSite(options = {}) {
     );
 
     const baseRoot = siteConfig.siteUrl.replace(/\/+$/, '');
+    const mcpManifest = {
+      name: 'joycemeyer-mcp',
+      version: '1.0.0',
+      language: 'de',
+      siteUrl: baseRoot,
+      apiBaseUrl: `${baseRoot}/api/v1`,
+      transports: ['stdio', 'streamable-http'],
+      tools: [
+        { name: 'search_content', description: 'Durchsucht Andachten, Beiträge und Videos in FA/DE/EN' },
+        { name: 'get_daily_verse_and_inspiration', description: 'Liefert Bibelvers des Tages & Impuls des Tages' },
+        { name: 'get_latest_items', description: 'Listet aktuelle Andachten, Beiträge oder Videos auf' },
+        { name: 'get_resources', description: 'Listet Bücher, Podcasts, Lesepläne, Ratgeber & Sendezeiten auf' },
+        { name: 'lookup_shortlink', description: 'Löst /s/<code>/ ShortLinks auf' },
+        { name: 'list_bible_books', description: 'Alle 66 Bibelbücher mit Bible.com-Links' },
+      ],
+    };
+    writeJson('/mcp/manifest.json', mcpManifest);
+
+    const mcpStdioConfig = JSON.stringify(
+      { mcpServers: { joycemeyer: { command: 'node', args: ['/path/to/joycemeyer-mcp/src/transports/stdio.mjs'] } } },
+      null,
+      2
+    );
+    const mcpVsCodeConfig = JSON.stringify(
+      { servers: { joycemeyer: { command: 'node', args: ['/path/to/joycemeyer-mcp/src/transports/stdio.mjs'] } } },
+      null,
+      2
+    );
+    const mcpCodexConfig = `[mcp_servers.joycemeyer]\ncommand = "node"\nargs = ["/path/to/joycemeyer-mcp/src/transports/stdio.mjs"]`;
+
+    writePage(
+      '/mcp/',
+      renderLayout({
+        siteConfig,
+        title: 'MCP-Integration (Model Context Protocol)',
+        description: 'Setup-Anleitung und statisches Manifest für KI-Agenten über das Model Context Protocol.',
+        canonicalPath: '/mcp/',
+        bodyHtml: `
+          <section class="section">
+            <div class="container">
+              <div class="section-header">
+                <div>
+                  <span class="badge">MCP · Model Context Protocol</span>
+                  <h1 class="section-title" style="margin-top:0.5rem;">KI-Agenten per MCP verbinden</h1>
+                  <p class="section-subtitle">Fertige Konfigurationen für Antigravity, Claude Code, VS Code / Copilot, Cursor, Gemini CLI und Codex CLI</p>
+                </div>
+                <a class="btn btn-secondary btn-sm" href="${withBase(basePath, '/mcp/manifest.json')}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} manifest.json</a>
+              </div>
+
+              <div class="prose-card" style="margin-bottom:1.5rem;overflow-x:auto;">
+                <h2 style="margin:0 0 1rem;font-size:1.15rem;">Verfügbare MCP-Tools</h2>
+                <table class="api-endpoint-table">
+                  <thead><tr><th>Tool</th><th>Beschreibung</th></tr></thead>
+                  <tbody>
+                    ${mcpManifest.tools.map((t) => `<tr><td><code>${escapeHtml(t.name)}</code></td><td>${escapeHtml(t.description)}</td></tr>`).join('')}
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="prose-card" style="margin-bottom:1.5rem;">
+                <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">Antigravity / Claude Code / Cursor / Gemini CLI</h2>
+                <pre style="overflow-x:auto;"><code>${escapeHtml(mcpStdioConfig)}</code></pre>
+                <h2 style="margin:1.25rem 0 0.75rem;font-size:1.15rem;">VS Code &amp; GitHub Copilot (<code>.vscode/mcp.json</code>)</h2>
+                <pre style="overflow-x:auto;"><code>${escapeHtml(mcpVsCodeConfig)}</code></pre>
+                <h2 style="margin:1.25rem 0 0.75rem;font-size:1.15rem;">OpenAI Codex CLI (<code>.codex/config.toml</code>)</h2>
+                <pre style="overflow-x:auto;"><code>${escapeHtml(mcpCodexConfig)}</code></pre>
+              </div>
+
+              <div class="notice-box notice-box-warning">
+                <strong>Hinweis zu GitHub Pages:</strong>
+                <code>*.github.io</code> stellt statisch die JSON-Daten unter <code>/api/v1/*.json</code> und <code>/mcp/manifest.json</code> bereit; der ausführbare MCP-Server (<code>joycemeyer-mcp</code>) läuft lokal per <code>stdio</code> oder auf einem Cloud-Host per <code>Streamable HTTP</code> (für ChatGPT / Claude Web).
+              </div>
+            </div>
+          </section>
+        `,
+      })
+    );
+
     const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Array.from(
       new Set(sitemapRoutes)
     )
