@@ -11,21 +11,21 @@ export function buildMultiLangExamples(siteUrl) {
       label: 'cURL',
       lang: 'bash',
       target: 'Terminal / Shell',
-      code: `# Tagesvers & Impuls des Tages abrufen\ncurl -s "${dailyUrl}" | jq '{date: .dailyBibleVerses[0].date, ref: .dailyBibleVerses[0].reference}'`,
+      code: `# Tagesvers & Impuls des Tages abrufen\ncurl -s "${dailyUrl}" | jq '{refKey: .verses._fallback.refKey, ref: .verses._fallback.displayLocal}'`,
     },
     {
       id: 'js',
       label: 'JavaScript',
       lang: 'js',
       target: 'Web / Node.js (ESM)',
-      code: `// Tagesvers und Suchindex laden\nconst res = await fetch('${dailyUrl}');\nconst data = await res.json();\nconsole.log(data.dailyBibleVerses[0]);`,
+      code: `// Tagesvers laden\nconst res = await fetch('${dailyUrl}');\nconst data = await res.json();\nconsole.log(data.verses._fallback.displayLocal);`,
     },
     {
       id: 'ts',
       label: 'TypeScript',
       lang: 'ts',
       target: 'Web / Deno / Bun',
-      code: `interface DailyResponse { dailyBibleVerses: { date: string; reference: string }[]; }\n\nconst res = await fetch('${dailyUrl}');\nconst data: DailyResponse = await res.json();\nconsole.log(data.dailyBibleVerses[0].reference);`,
+      code: `interface DailyVerse { refKey: string; displayLocal: string; bibleComUrl: string; }\ninterface DailyResponse { verses: Record<string, DailyVerse>; }\n\nconst res = await fetch('${dailyUrl}');\nconst data: DailyResponse = await res.json();\nconsole.log(data.verses._fallback.displayLocal);`,
     },
     {
       id: 'py',
@@ -39,42 +39,42 @@ export function buildMultiLangExamples(siteUrl) {
       label: 'Swift (iOS)',
       lang: 'swift',
       target: 'iOS / macOS / visionOS',
-      code: `import Foundation\n\nstruct DailyVerse: Decodable { let date: String; let reference: String }\nstruct DailyPayload: Decodable { let dailyBibleVerses: [DailyVerse] }\n\nlet url = URL(string: "${dailyUrl}")!\nlet (data, _) = try await URLSession.shared.data(from: url)\nlet decoded = try JSONDecoder().decode(DailyPayload.self, from: data)\nprint(decoded.dailyBibleVerses.first?.reference ?? "")`,
+      code: `import Foundation\n\nstruct DailyVerse: Decodable { let refKey: String; let displayLocal: String }\nstruct DailyPayload: Decodable { let verses: [String: DailyVerse] }\n\nlet url = URL(string: "${dailyUrl}")!\nlet (data, _) = try await URLSession.shared.data(from: url)\nlet decoded = try JSONDecoder().decode(DailyPayload.self, from: data)\nprint(decoded.verses["_fallback"]?.displayLocal ?? "")`,
     },
     {
       id: 'kotlin',
       label: 'Kotlin (Android)',
       lang: 'kotlin',
       target: 'Android / JVM / KMP',
-      code: `import java.net.URL\nimport org.json.JSONObject\n\nfun main() {\n    val raw = URL("${dailyUrl}").readText()\n    val verse = JSONObject(raw).getJSONArray("dailyBibleVerses").getJSONObject(0)\n    println(verse.getString("reference"))\n}`,
+      code: `import java.net.URL\nimport org.json.JSONObject\n\nfun main() {\n    val raw = URL("${dailyUrl}").readText()\n    val verse = JSONObject(raw).getJSONObject("verses").getJSONObject("_fallback")\n    println(verse.getString("displayLocal"))\n}`,
     },
     {
       id: 'dart',
       label: 'Dart (Flutter)',
       lang: 'dart',
       target: 'iOS / Android / Desktop',
-      code: `import 'dart:convert';\nimport 'dart:io';\n\nFuture<void> main() async {\n  final client = HttpClient();\n  final req = await client.getUrl(Uri.parse('${dailyUrl}'));\n  final res = await req.close();\n  final body = await res.transform(utf8.decoder).join();\n  final data = jsonDecode(body) as Map<String, dynamic>;\n  print(data['dailyBibleVerses'][0]['reference']);\n}`,
+      code: `import 'dart:convert';\nimport 'dart:io';\n\nFuture<void> main() async {\n  final client = HttpClient();\n  final req = await client.getUrl(Uri.parse('${dailyUrl}'));\n  final res = await req.close();\n  final body = await res.transform(utf8.decoder).join();\n  final data = jsonDecode(body) as Map<String, dynamic>;\n  print(data['verses']['_fallback']['displayLocal']);\n}`,
     },
     {
       id: 'rust',
       label: 'Rust',
       lang: 'rust',
       target: 'Desktop / CLI / Backend',
-      code: `// Cargo.toml: reqwest = { version = "0.12", features = ["json"] }, serde_json = "1"\nuse serde_json::Value;\n\n#[tokio::main]\nasync fn main() -> Result<(), Box<dyn std::error::Error>> {\n    let data: Value = reqwest::get("${dailyUrl}").await?.json().await?;\n    println!("{}", data["dailyBibleVerses"][0]["reference"]);\n    Ok(())\n}`,
+      code: `// Cargo.toml: reqwest = { version = "0.12", features = ["json"] }, serde_json = "1"\nuse serde_json::Value;\n\n#[tokio::main]\nasync fn main() -> Result<(), Box<dyn std::error::Error>> {\n    let data: Value = reqwest::get("${dailyUrl}").await?.json().await?;\n    println!("{}", data["verses"]["_fallback"]["displayLocal"]);\n    Ok(())\n}`,
     },
     {
       id: 'go',
       label: 'Go',
       lang: 'go',
       target: 'CLI / Backend / Desktop',
-      code: `package main\n\nimport ("encoding/json"; "fmt"; "net/http")\n\nfunc main() {\n    resp, _ := http.Get("${dailyUrl}")\n    defer resp.Body.Close()\n    var data map[string]any\n    json.NewDecoder(resp.Body).Decode(&data)\n    fmt.Println(data["dailyBibleVerses"])\n}`,
+      code: `package main\n\nimport ("encoding/json"; "fmt"; "net/http")\n\nfunc main() {\n    resp, _ := http.Get("${dailyUrl}")\n    defer resp.Body.Close()\n    var data map[string]any\n    json.NewDecoder(resp.Body).Decode(&data)\n    fmt.Println(data["verses"])\n}`,
     },
     {
       id: 'csharp',
       label: 'C# (.NET)',
       lang: 'csharp',
       target: 'Windows / MAUI / Desktop',
-      code: `using System.Net.Http;\nusing System.Text.Json;\n\nusing var http = new HttpClient();\nvar json = await http.GetStringAsync("${dailyUrl}");\nusing var doc = JsonDocument.Parse(json);\nConsole.WriteLine(doc.RootElement.GetProperty("dailyBibleVerses")[0].GetProperty("reference"));`,
+      code: `using System.Net.Http;\nusing System.Text.Json;\n\nusing var http = new HttpClient();\nvar json = await http.GetStringAsync("${dailyUrl}");\nusing var doc = JsonDocument.Parse(json);\nConsole.WriteLine(doc.RootElement.GetProperty("verses").GetProperty("_fallback").GetProperty("displayLocal"));`,
     },
     {
       id: 'java',
@@ -88,21 +88,21 @@ export function buildMultiLangExamples(siteUrl) {
       label: 'PHP',
       lang: 'php',
       target: 'Web / Laravel / WordPress',
-      code: `<?php\n$json = file_get_contents("${dailyUrl}");\n$data = json_decode($json, true);\necho $data['dailyBibleVerses'][0]['reference'] . PHP_EOL;`,
+      code: `<?php\n$json = file_get_contents("${dailyUrl}");\n$data = json_decode($json, true);\necho $data['verses']['_fallback']['displayLocal'] . PHP_EOL;`,
     },
     {
       id: 'ruby',
       label: 'Ruby',
       lang: 'ruby',
       target: 'Scripts / Rails',
-      code: `require 'net/http'\nrequire 'json'\n\ndata = JSON.parse(Net::HTTP.get(URI('${dailyUrl}')))\nputs data.dig('dailyBibleVerses', 0, 'reference')`,
+      code: `require 'net/http'\nrequire 'json'\n\ndata = JSON.parse(Net::HTTP.get(URI('${dailyUrl}')))\nputs data.dig('verses', '_fallback', 'displayLocal')`,
     },
     {
       id: 'cpp',
       label: 'C++',
       lang: 'cpp',
       target: 'Desktop / Qt / Native',
-      code: `// Mit cpr (C++ Requests) & nlohmann/json\n#include <cpr/cpr.h>\n#include <nlohmann/json.hpp>\n#include <iostream>\n\nint main() {\n    auto r = cpr::Get(cpr::Url{"${dailyUrl}"});\n    auto data = nlohmann::json::parse(r.text);\n    std::cout << data["dailyBibleVerses"][0]["reference"] << std::endl;\n}`,
+      code: `// Mit cpr (C++ Requests) & nlohmann/json\n#include <cpr/cpr.h>\n#include <nlohmann/json.hpp>\n#include <iostream>\n\nint main() {\n    auto r = cpr::Get(cpr::Url{"${dailyUrl}"});\n    auto data = nlohmann::json::parse(r.text);\n    std::cout << data["verses"]["_fallback"]["displayLocal"] << std::endl;\n}`,
     },
   ];
 }
@@ -118,7 +118,7 @@ export function renderMultiLangExplorer({ title, subtitle, copyLabel, copyMsg, c
         </div>
         <button type="button" class="btn btn-secondary btn-sm" data-code-copy-target data-copy-shortlink="${escapeHtml(first.code)}" data-copy-message="${escapeHtml(copyMsg)}" data-copy-error="${escapeHtml(copyErr)}">${renderIcon('copy', 14)} ${escapeHtml(copyLabel)}</button>
       </div>
-      <div class="code-tabs" role="tablist" aria-label="Programmiersprachen">
+      <div class="code-tabs" dir="ltr" role="tablist" aria-label="Programmiersprachen">
         ${examples
           .map(
             (ex, idx) =>
