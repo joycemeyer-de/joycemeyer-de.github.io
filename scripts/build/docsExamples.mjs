@@ -38,7 +38,7 @@ function makeLangExamples({ dailyUrl, searchUrl, devUrl, booksUrl }) {
   const resUrl = `https://joycemeyer-de.github.io/api/v1/resources.json`;
   const qrLibUrl = `https://api.qrserver.com/v1/create-qr-code/?size=256x256&data=${encodeURIComponent('https://joycemeyer-de.github.io/')}`;
 
-  return [
+  const cases = [
     {
       caseId: 'daily',
       caseLabel: '1. Tagesvers (daily.json)',
