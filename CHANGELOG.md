@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-25
 
+- `9b51c73` – fix(ui,mobile): pin YouTube iframe to full 16:9 .yt-embed-box on mobile/tablet
 - `ebcd9ad` – fix(mobile): bust CSS/JS cache, prevent li/code overflow, polish badge wrapping
 - `35eb510` – fix(ui,mobile): remove duplicate JSON copy btn, move code copy btn, fix mobile/RTL polish
 - `4c12966` – feat(docs,mcp): match QR PNG parameters to site style (512x512, qzone=2, #0b1324)
