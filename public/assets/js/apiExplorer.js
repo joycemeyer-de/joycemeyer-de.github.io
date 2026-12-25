@@ -36,7 +36,7 @@
 
       runBtn.disabled = true;
       if (statusBadge) {
-        statusBadge.textContent = 'Lädt...';
+        statusBadge.textContent = 'Loading...';
         statusBadge.className = 'badge badge-neutral';
       }
 

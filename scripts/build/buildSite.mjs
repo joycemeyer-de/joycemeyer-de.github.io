@@ -1361,7 +1361,7 @@ export function buildStaticSite(options = {}) {
         title: 'Entwickler & Öffentliche API (v1)',
         description: 'Statische, schreibgeschützte JSON-API v1 mit OpenAPI 3.1 und interaktivem Live-Tester.',
         canonicalPath: '/api/',
-        extraScripts: ['/assets/js/apiExplorer.js'],
+        extraScripts: ['/assets/js/apiExplorer.js?v=20261225-api1'],
         bodyHtml: `
           <section class="section">
             <div class="container">
@@ -1425,7 +1425,7 @@ export function buildStaticSite(options = {}) {
                         <td><span class="api-method-pill">GET</span></td>
                         <td><code>${escapeHtml(e.path)}</code></td>
                         <td>${escapeHtml(e.label)}</td>
-                        <td><button type="button" class="btn btn-secondary btn-sm" data-api-quick-endpoint="${escapeHtml(e.path)}">${renderIcon('play', 13)} Live testen</button></td>
+                        <td><button type="button" class="btn btn-secondary btn-sm" data-api-quick-endpoint="${escapeHtml(e.path)}" aria-label="Live testen">${renderIcon('play', 13)} <span class="api-quick-label">Live testen</span></button></td>
                       </tr>
                     `
                       )
