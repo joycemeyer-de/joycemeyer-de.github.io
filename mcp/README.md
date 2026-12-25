@@ -20,9 +20,21 @@ npm test
 ## Transporte
 
 - **Lokal (`stdio`):** `node src/transports/stdio.mjs`
-  Funktioniert direkt mit Google Antigravity, Claude Code, VS Code & GitHub Copilot, Cursor, Gemini CLI und OpenAI Codex CLI.
+  Funktioniert direkt mit Google Antigravity, Claude Code, VS Code & GitHub Copilot, Cursor, Gemini CLI, OpenAI Codex CLI, OpenCode und T3 Code.
 - **Remote (`Streamable HTTP`):** `npm run start:http`
   Läuft auf `http://127.0.0.1:8787/mcp` (für Remote-Hosting hinter HTTPS `PORT` und `MCP_BEARER_TOKEN` setzen, z. B. für ChatGPT / Claude Web).
+
+## Tools (9)
+
+- `search_content` — Volltextsuche über Andachten, Beiträge und Videos
+- `get_daily_verse_and_inspiration` — Heutiger (oder datumsbezogener) Bibelvers & Tagesandacht
+- `get_latest_items` — Neueste Andachten, Beiträge oder Videos
+- `get_resources` — Bücher, Hörbücher, Podcasts, Studienführer und Sendeplan
+- `lookup_shortlink` — `/s/<code>/`-Kurzlinks auflösen
+- `list_bible_books` — 66 Bibelbücher mit offiziellen Bible.com-Links
+- `get_archive_stats` — Archiv-Zähler, API-Version und letzter Sync-Zeitstempel
+- `list_categories_and_filter` — Kategorien auflisten oder Inhalte nach Kategorie-Slug filtern
+- `get_share_and_qr_links` — Kanonische/Kurz-URLs, Telegram-/WhatsApp-/X-Teilen-Links und QR-PNG-URL
 
 ## Hinweise für Entwickler
 
