@@ -82,7 +82,7 @@ export function formatGermanDate(isoDate) {
   const dt = new Date(Date.UTC(year, month - 1, day, 12, 0, 0));
   const weekday = GERMAN_WEEKDAYS[dt.getUTCDay()];
   const monthName = GERMAN_MONTHS[month - 1] || String(month);
-  const shortDate = `${String(day).padStart(2, '0')}.${String(month).padStart(2, '0')}.${year}`;
+  const shortDate = `${weekday}, ${String(day).padStart(2, '0')}.${String(month).padStart(2, '0')}.${year}`;
   return {
     formatted: `${weekday}, ${day}. ${monthName} ${year}`,
     shortDate,

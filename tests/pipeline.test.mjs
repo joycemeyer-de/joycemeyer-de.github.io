@@ -29,7 +29,7 @@ test('textNormalizer normalizes German umlauts, eszett, and formats German dates
   assert.ok(searchable.includes('fuer groesse'));
   assert.ok(searchable.includes('fur grosse'));
   const dt = formatGermanDate('2026-12-20');
-  assert.equal(dt.shortDate, '20.12.2026');
+  assert.equal(dt.shortDate, 'Sonntag, 20.12.2026');
   assert.ok(dt.formatted.includes('Dezember 2026'));
 });
 
