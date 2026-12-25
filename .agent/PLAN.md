@@ -16,4 +16,4 @@
 - `/resources/` hub with `/reading-plans/`, `/podcasts/`, `/ebooks/`, `/ratgeber/`, `/zeugnisse/`, and `/tv-schedule/`.
 - `/search/` with German umlaut/eszett-tolerant matching and live header autocomplete dropdown.
 - `/api/` Live API Explorer + `/api/v1/*.json` + OpenAPI 3.1 specification.
-- `/mcp/` static MCP Setup Hub + `/mcp/manifest.json` (see [MCP_INTEGRATION.md](./specs/MCP_INTEGRATION.md)) paired with shared `joycemeyer-mcp` (`stdio` + `Streamable HTTP`).
+- `/mcp/` static MCP Setup Hub + `/mcp/manifest.json` (see [MCP_INTEGRATION.md](./specs/MCP_INTEGRATION.md)) paired with standalone `mcp/` (`joycemeyer-de-mcp`, `stdio` + `Streamable HTTP`).
