@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-25
 
+- `021f713` – docs: fix daily.json fields, code-tabs dir=ltr, and cache-bust CSS/JS
 - `e7c1b95` – docs: add VS Code syntax highlighting and 14-language code explorer (Web/Mobile/Desktop)
 - `07b54db` – docs: add /docs/ page for API v1 & MCP usage and examples
 - `30aeb39` – docs: update .agent/ docs for standalone mcp/ folder
