@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-25
 
+- `ccfdafc` – docs(tasks): document parenthesis and punctuation normalization
 - `55f826c` – fix(text): normalize parentheses, guillemets, and punctuation spacing
 - `83abfaa` – docs: document QR code, VOTD history, staggered cron, and content cleanup
 - `ff2d0d0` – feat(votd): persist daily Bible.com verses in data/archive/votd_history.json
