@@ -233,7 +233,7 @@ export function renderLayout({
       <div class="footer-bottom">
         <span>Unabhängiges deutsches Archivprojekt — joycemeyer-de.github.io</span>
         <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-          <a class="badge" href="${withBase(basePath, '/api/')}" style="text-decoration:none;">${renderIcon('code', 14)} API v1.0 · Live-Tester</a>
+          <button type="button" class="badge" data-open-dev-modal style="cursor:pointer;border:1px solid var(--border-subtle);">${renderIcon('code', 14)} API &amp; MCP</button>
           <button type="button" class="btn btn-ghost btn-sm" data-cookie-action="open-settings">${renderIcon('sliders', 15)} Cookie-Einstellungen</button>
         </div>
       </div>
