@@ -443,6 +443,7 @@
       titleEl.textContent = title;
       bodyEl.innerHTML = bodyHtml;
       footerEl.innerHTML = footerHtml || '';
+      footerEl.hidden = !footerHtml;
       backdrop.hidden = false;
       document.body.classList.add('modal-open');
       if (!window.history.state?.jmdeModal) {
@@ -711,7 +712,7 @@
               </a>
             </div>
           `,
-          footerHtml: `<a class="btn btn-secondary btn-sm" href="${escapeHtml(BASE_PATH)}/api/">Zur API v1</a><a class="btn btn-primary btn-sm" href="${escapeHtml(BASE_PATH)}/mcp/">Zur MCP-Seite</a>`,
+          footerHtml: '',
         });
         return;
       }
