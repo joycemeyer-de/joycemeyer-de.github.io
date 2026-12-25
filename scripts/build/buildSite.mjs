@@ -1450,13 +1450,19 @@ export function buildStaticSite(options = {}) {
                 <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:1rem;">
                   <div class="card" style="padding:1rem;">
                     <div class="card-meta"><span class="badge">Slice &amp; Filter</span></div>
-                    <h3 class="card-title" style="font-size:1rem;margin-bottom:0.35rem;">Mehrere Items aus einem Endpunkt</h3>
-                    <p class="card-excerpt" style="font-size:0.86rem;margin:0;">Statt <code>[0]</code> je nach Sprache <code>[:5]</code> (jq/Python/Go), <code>slice(0, 5)</code> (JS/TS/PHP), <code>take(5)</code> (Kotlin/Dart/Rust/C#) oder <code>first(5)</code> (Ruby) nutzen.</p>
+                    <h3 class="card-title" style="font-size:1rem;margin-bottom:0.45rem;">Mehrere Items aus einem Endpunkt</h3>
+                    <ul style="margin:0;padding-inline-start:1.15rem;display:grid;gap:0.3rem;font-size:0.85rem;color:var(--text-secondary);">
+                      <li><strong>jq / Python / Go:</strong> Statt <code>[0]</code> einfach <code>[:5]</code> oder <code>[]</code> nutzen.</li>
+                      <li><strong>JS / Mobile / Rust / C#:</strong> <code>slice(0, 5)</code>, <code>take(5)</code> oder <code>first(5)</code>.</li>
+                    </ul>
                   </div>
                   <div class="card" style="padding:1rem;">
                     <div class="card-meta"><span class="badge">Parallel Requests</span></div>
-                    <h3 class="card-title" style="font-size:1rem;margin-bottom:0.35rem;">Mehrere Endpunkte in allen 14 Sprachen</h3>
-                    <p class="card-excerpt" style="font-size:0.86rem;margin:0;">Parallel abrufen mit <code>jq -s</code>, <code>Promise.all</code>, <code>ThreadPoolExecutor</code>, <code>async let</code>, <code>Future.wait</code>, <code>tokio::join!</code> oder <code>Task.WhenAll</code> (Szenario 9 oben).</p>
+                    <h3 class="card-title" style="font-size:1rem;margin-bottom:0.45rem;">Mehrere Endpunkte in allen 14 Sprachen</h3>
+                    <ul style="margin:0;padding-inline-start:1.15rem;display:grid;gap:0.3rem;font-size:0.85rem;color:var(--text-secondary);">
+                      <li><strong>Web &amp; Skripte:</strong> <code>curl ... | jq -s</code>, <code>Promise.all</code> oder <code>ThreadPoolExecutor</code>.</li>
+                      <li><strong>Mobile &amp; Backend:</strong> <code>async let</code>, <code>Future.wait</code>, <code>tokio::join!</code> oder <code>Task.WhenAll</code>.</li>
+                    </ul>
                   </div>
                 </div>
                 <div style="overflow-x:auto;">
@@ -1491,13 +1497,19 @@ export function buildStaticSite(options = {}) {
                 <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
                   <div class="card" style="padding:1rem;">
                     <div class="card-meta"><span class="badge">search-index.json</span></div>
-                    <h3 class="card-title" style="font-size:1rem;margin-bottom:0.35rem;">Client-Suche &amp; Filterung</h3>
-                    <p class="card-excerpt" style="font-size:0.86rem;margin:0;"><code>search-index.json</code> einmal laden und lokal per <code>items.filter(x =&gt; x.title.includes(q))</code> oder nach <code>category</code> / <code>type</code> filtern.</p>
+                    <h3 class="card-title" style="font-size:1rem;margin-bottom:0.45rem;">Client-Suche &amp; Filterung</h3>
+                    <ul style="margin:0;padding-inline-start:1.15rem;display:grid;gap:0.3rem;font-size:0.85rem;color:var(--text-secondary);">
+                      <li><strong>Einmal laden:</strong> <code>search-index.json</code> lokal im Client cachen.</li>
+                      <li><strong>Schnell filtern:</strong> Per <code>items.filter(x =&gt; x.title.includes(q))</code> oder nach <code>category</code> / <code>type</code>.</li>
+                    </ul>
                   </div>
                   <div class="card" style="padding:1rem;">
                     <div class="card-meta"><span class="badge">daily.json · ETag</span></div>
-                    <h3 class="card-title" style="font-size:1rem;margin-bottom:0.35rem;">Tagesdatum (_fallback) &amp; Caching</h3>
-                    <p class="card-excerpt" style="font-size:0.86rem;margin:0;">Immer <code>verses[today] ?? verses._fallback</code> lesen (vermeidet <code>null</code>) und große JSONs per <code>localStorage</code> oder <code>ETag</code> zwischenspeichern.</p>
+                    <h3 class="card-title" style="font-size:1rem;margin-bottom:0.45rem;">Tagesdatum (_fallback) &amp; Caching</h3>
+                    <ul style="margin:0;padding-inline-start:1.15rem;display:grid;gap:0.3rem;font-size:0.85rem;color:var(--text-secondary);">
+                      <li><strong>Kein <code>null</code>:</strong> Immer <code>verses[today] ?? verses._fallback</code> lesen.</li>
+                      <li><strong>Client-Cache:</strong> Große JSONs in <code>localStorage</code> oder per <code>ETag</code> puffern.</li>
+                    </ul>
                   </div>
                 </div>
               </div>
@@ -2035,13 +2047,19 @@ export function buildStaticSite(options = {}) {
                 <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:1rem;">
                   <div class="card" style="padding:1rem;">
                     <div class="card-meta"><span class="badge">Slice &amp; Filter</span></div>
-                    <h3 class="card-title" style="font-size:1rem;margin-bottom:0.35rem;">Mehrere Items aus einem Endpunkt</h3>
-                    <p class="card-excerpt" style="font-size:0.86rem;margin:0;">Statt <code>[0]</code> je nach Sprache <code>[:5]</code> (jq/Python/Go), <code>slice(0, 5)</code> (JS/TS/PHP), <code>take(5)</code> (Kotlin/Dart/Rust/C#) oder <code>first(5)</code> (Ruby) nutzen.</p>
+                    <h3 class="card-title" style="font-size:1rem;margin-bottom:0.45rem;">Mehrere Items aus einem Endpunkt</h3>
+                    <ul style="margin:0;padding-inline-start:1.15rem;display:grid;gap:0.3rem;font-size:0.85rem;color:var(--text-secondary);">
+                      <li><strong>jq / Python / Go:</strong> Statt <code>[0]</code> einfach <code>[:5]</code> oder <code>[]</code> nutzen.</li>
+                      <li><strong>JS / Mobile / Rust / C#:</strong> <code>slice(0, 5)</code>, <code>take(5)</code> oder <code>first(5)</code>.</li>
+                    </ul>
                   </div>
                   <div class="card" style="padding:1rem;">
                     <div class="card-meta"><span class="badge">Parallel Requests</span></div>
-                    <h3 class="card-title" style="font-size:1rem;margin-bottom:0.35rem;">Mehrere Endpunkte in allen 14 Sprachen</h3>
-                    <p class="card-excerpt" style="font-size:0.86rem;margin:0;">Parallel abrufen mit <code>jq -s</code>, <code>Promise.all</code>, <code>ThreadPoolExecutor</code>, <code>async let</code>, <code>Future.wait</code>, <code>tokio::join!</code> oder <code>Task.WhenAll</code> (Szenario 9 oben).</p>
+                    <h3 class="card-title" style="font-size:1rem;margin-bottom:0.45rem;">Mehrere Endpunkte in allen 14 Sprachen</h3>
+                    <ul style="margin:0;padding-inline-start:1.15rem;display:grid;gap:0.3rem;font-size:0.85rem;color:var(--text-secondary);">
+                      <li><strong>Web &amp; Skripte:</strong> <code>curl ... | jq -s</code>, <code>Promise.all</code> oder <code>ThreadPoolExecutor</code>.</li>
+                      <li><strong>Mobile &amp; Backend:</strong> <code>async let</code>, <code>Future.wait</code>, <code>tokio::join!</code> oder <code>Task.WhenAll</code>.</li>
+                    </ul>
                   </div>
                 </div>
                 <div style="overflow-x:auto;">
@@ -2076,13 +2094,19 @@ export function buildStaticSite(options = {}) {
                 <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
                   <div class="card" style="padding:1rem;">
                     <div class="card-meta"><span class="badge">search-index.json</span></div>
-                    <h3 class="card-title" style="font-size:1rem;margin-bottom:0.35rem;">Client-Suche &amp; Filterung</h3>
-                    <p class="card-excerpt" style="font-size:0.86rem;margin:0;"><code>search-index.json</code> einmal laden und lokal per <code>items.filter(x =&gt; x.title.includes(q))</code> oder nach <code>category</code> / <code>type</code> filtern.</p>
+                    <h3 class="card-title" style="font-size:1rem;margin-bottom:0.45rem;">Client-Suche &amp; Filterung</h3>
+                    <ul style="margin:0;padding-inline-start:1.15rem;display:grid;gap:0.3rem;font-size:0.85rem;color:var(--text-secondary);">
+                      <li><strong>Einmal laden:</strong> <code>search-index.json</code> lokal im Client cachen.</li>
+                      <li><strong>Schnell filtern:</strong> Per <code>items.filter(x =&gt; x.title.includes(q))</code> oder nach <code>category</code> / <code>type</code>.</li>
+                    </ul>
                   </div>
                   <div class="card" style="padding:1rem;">
                     <div class="card-meta"><span class="badge">daily.json · ETag</span></div>
-                    <h3 class="card-title" style="font-size:1rem;margin-bottom:0.35rem;">Tagesdatum (_fallback) &amp; Caching</h3>
-                    <p class="card-excerpt" style="font-size:0.86rem;margin:0;">Immer <code>verses[today] ?? verses._fallback</code> lesen (vermeidet <code>null</code>) und große JSONs per <code>localStorage</code> oder <code>ETag</code> zwischenspeichern.</p>
+                    <h3 class="card-title" style="font-size:1rem;margin-bottom:0.45rem;">Tagesdatum (_fallback) &amp; Caching</h3>
+                    <ul style="margin:0;padding-inline-start:1.15rem;display:grid;gap:0.3rem;font-size:0.85rem;color:var(--text-secondary);">
+                      <li><strong>Kein <code>null</code>:</strong> Immer <code>verses[today] ?? verses._fallback</code> lesen.</li>
+                      <li><strong>Client-Cache:</strong> Große JSONs in <code>localStorage</code> oder per <code>ETag</code> puffern.</li>
+                    </ul>
                   </div>
                 </div>
               </div>
@@ -2092,13 +2116,19 @@ export function buildStaticSite(options = {}) {
                 <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:1rem;">
                   <div class="card" style="padding:1rem;">
                     <div class="card-meta"><span class="badge">Lokal · stdio</span></div>
-                    <h3 class="card-title" style="font-size:1rem;margin-bottom:0.35rem;">Lokaler Betrieb in IDE &amp; CLI</h3>
-                    <p class="card-excerpt" style="font-size:0.86rem;margin:0;">Ideal für Antigravity, Claude Code, Cursor &amp; VS Code über <code>node mcp/src/transports/stdio.mjs</code>.</p>
+                    <h3 class="card-title" style="font-size:1rem;margin-bottom:0.45rem;">Lokaler Betrieb in IDE &amp; CLI</h3>
+                    <ul style="margin:0;padding-inline-start:1.15rem;display:grid;gap:0.3rem;font-size:0.85rem;color:var(--text-secondary);">
+                      <li><strong>Clients:</strong> Antigravity, Claude Code, Cursor &amp; VS Code.</li>
+                      <li><strong>Einstieg:</strong> <code>node mcp/src/transports/stdio.mjs</code></li>
+                    </ul>
                   </div>
                   <div class="card" style="padding:1rem;">
                     <div class="card-meta"><span class="badge">Remote · Streamable HTTP</span></div>
-                    <h3 class="card-title" style="font-size:1rem;margin-bottom:0.35rem;">Remote-Server mit Bearer-Token</h3>
-                    <p class="card-excerpt" style="font-size:0.86rem;margin:0;">Für Server/Container mit <code>MCP_BEARER_TOKEN</code> und Endpunkt <code>/mcp</code> hinter HTTPS.</p>
+                    <h3 class="card-title" style="font-size:1rem;margin-bottom:0.45rem;">Remote-Server mit Bearer-Token</h3>
+                    <ul style="margin:0;padding-inline-start:1.15rem;display:grid;gap:0.3rem;font-size:0.85rem;color:var(--text-secondary);">
+                      <li><strong>Sicherheit:</strong> <code>MCP_BEARER_TOKEN</code> hinter HTTPS setzen.</li>
+                      <li><strong>Endpunkt:</strong> <code>/mcp</code> für Server &amp; Container.</li>
+                    </ul>
                   </div>
                 </div>
                 <div class="notice-box" style="margin:0;"><strong>Beispiel-Prompt für KI-Agenten:</strong> „Hole mit <code>get_daily_verse_and_inspiration</code> den heutigen deutschen Bibelvers und suche mit <code>search_content</code> drei passende Andachten zum Thema Frieden.“</div>
