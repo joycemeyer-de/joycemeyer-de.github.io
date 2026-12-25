@@ -420,7 +420,7 @@ export function buildStaticSite(options = {}) {
                   <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);">
                     Aus Respekt vor den Urheberrechten der Bibelübersetzungen wird der Volltext direkt über offizielle Bible.com-Links geöffnet.
                   </p>
-                  <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:auto;">
+                  <div class="verse-actions" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:auto;">
                     <button type="button" class="btn btn-primary btn-sm"
                       data-open-bible-modal
                       data-ref-display="${escapeHtml(todayVerseRow.display_local)}"
