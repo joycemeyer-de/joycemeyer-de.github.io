@@ -1749,7 +1749,7 @@ export function buildStaticSite(options = {}) {
               <code style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(fileLabel)}</code>
             </div>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm" data-copy-shortlink="${escapeHtml(codeText)}">${renderIcon('copy', 14)} Konfiguration kopieren</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-copy-shortlink="${escapeHtml(codeText)}" data-copy-message="Konfiguration in die Zwischenablage kopiert." data-copy-error="Konfiguration konnte nicht kopiert werden.">${renderIcon('copy', 14)} Konfiguration kopieren</button>
         </div>
         <pre class="api-output-pre"><code>${escapeHtml(codeText)}</code></pre>
       </div>
