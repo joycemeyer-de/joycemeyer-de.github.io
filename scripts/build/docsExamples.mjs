@@ -34,6 +34,10 @@ function makeLangExamples({ dailyUrl, searchUrl, devUrl, booksUrl }) {
     { id: 'cpp', label: 'C++', lang: 'cpp', target: 'Desktop / Qt / Native', code: `#include <cpr/cpr.h>\n#include <nlohmann/json.hpp>\n#include <iostream>\n\nint main() {\n    auto data = nlohmann::json::parse(cpr::Get(cpr::Url{"${epUrl}"}).text);\n    ${cppBody}\n}` },
   ];
 
+  const shortUrl = `https://joycemeyer-de.github.io/api/v1/shortlinks.json`;
+  const resUrl = `https://joycemeyer-de.github.io/api/v1/resources.json`;
+  const qrLibUrl = `https://api.qrserver.com/v1/create-qr-code/?size=256x256&data=${encodeURIComponent('https://joycemeyer-de.github.io/')}`;
+
   return [
     {
       caseId: 'daily',
@@ -54,6 +58,21 @@ function makeLangExamples({ dailyUrl, searchUrl, devUrl, booksUrl }) {
       caseId: 'books',
       caseLabel: '4. Bibelbücher (bible/books.json)',
       examples: buildSet(booksUrl, `.[:5] | map({usfm, nameLocal})`, searchJs, `print(f"Bücher: {len(data)}")`, `print(String(data: data, encoding: .utf8)?.prefix(200) ?? "")`, `println(raw.take(200))`, `print(data.length);`, `println!("{}", data);`, `Console.WriteLine(doc.RootElement);`, `echo count($data) . PHP_EOL;`, `puts data.size`, `std::cout << data.dump(2).substr(0, 200) << std::endl;`),
+    },
+    {
+      caseId: 'shortlinks',
+      caseLabel: '5. ShortLinks (shortlinks.json)',
+      examples: buildSet(shortUrl, `.items[:3] | map({code, shortUrl, targetUrl})`, `const { items } = await res.json();\nconsole.log(items.slice(0, 3));`, `print(data["items"][0]["shortUrl"], "->", data["items"][0]["targetUrl"])`, `print(String(data: data, encoding: .utf8)?.prefix(200) ?? "")`, `println(raw.take(200))`, `print(data['items'][0]['shortUrl']);`, `println!("{}", data["items"][0]["shortUrl"]);`, `Console.WriteLine(doc.RootElement.GetProperty("items")[0].GetProperty("shortUrl"));`, `echo $data['items'][0]['shortUrl'] . PHP_EOL;`, `puts data['items'][0]['shortUrl']`, `std::cout << data["items"][0]["shortUrl"] << std::endl;`),
+    },
+    {
+      caseId: 'resources',
+      caseLabel: '6. Ressourcen (resources.json)',
+      examples: buildSet(resUrl, `keys`, `const data = await res.json();\nconsole.log(Object.keys(data));`, `print(list(data.keys()))`, `print(String(data: data, encoding: .utf8)?.prefix(200) ?? "")`, `println(raw.take(200))`, `print((data as Map).keys.toList());`, `println!("{}", data);`, `Console.WriteLine(doc.RootElement);`, `print_r(array_keys($data));`, `puts data.keys.inspect`, `std::cout << data.dump(2).substr(0, 200) << std::endl;`),
+    },
+    {
+      caseId: 'qr',
+      caseLabel: '7. QR-Code für ShortLink',
+      examples: buildSet(qrLibUrl, `empty`, `const blob = await res.blob();\nconsole.log('QR PNG bytes:', blob.size);`, `import urllib.request\nurllib.request.urlretrieve("${qrLibUrl}", "qr.png")`, `print("QR bytes:", data.count)`, `println("QR URL: ${qrLibUrl}")`, `print('QR ready: ${qrLibUrl}');`, `println!("QR URL: ${qrLibUrl}");`, `Console.WriteLine("QR URL: ${qrLibUrl}");`, `file_put_contents('qr.png', file_get_contents("${qrLibUrl}"));`, `puts "QR URL: ${qrLibUrl}"`, `std::cout << "QR URL: ${qrLibUrl}" << std::endl;`),
     },
   ];
 }
