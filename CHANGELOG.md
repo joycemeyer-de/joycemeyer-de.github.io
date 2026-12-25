@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-25
 
+- `9fcab3a` – mcp: use original brand SVG icons for AI platform cards
 - `eab6790` – style(mcp): upgrade /mcp/ page with platform icon cards, .api-console blocks, and copy buttons
 - `1ee16e3` – docs(mcp): mark MCP integration implemented in PLAN, PUBLIC_API, and MCP_INTEGRATION
 - `64ce5f8` – feat(mcp): add static /mcp/ setup hub and /mcp/manifest.json
