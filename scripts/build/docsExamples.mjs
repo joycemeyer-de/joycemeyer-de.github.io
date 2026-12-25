@@ -33,7 +33,7 @@ export function buildMultiLangExamples(siteUrl) {
       label: 'Python 3',
       lang: 'py',
       target: 'Backend / KI / Skripte',
-      code: `import urllib.request, json\n\nwith urllib.request.urlopen('${searchUrl}') as r:\n    data = json.loads(r.read().decode('utf-8'))\nprint(f"Einträge: {len(data.get('items', []))}")`,
+      code: `import urllib.request, json\n\nwith urllib.request.urlopen('${searchUrl}') as r:\n    data = json.loads(r.read().decode('utf-8'))\nitems = data if isinstance(data, list) else data.get('items', [])\nprint(f"Einträge: {len(items)}")`,
     },
     {
       id: 'swift',
@@ -112,13 +112,13 @@ export function buildMultiEndpointCurlExamples(siteUrl) {
   return [
     `curl -s "${siteUrl}/api/v1/meta.json" | jq '{version, counts}'`,
     `curl -s "${siteUrl}/api/v1/daily.json" | jq '(.verses[now | strftime("%Y-%m-%d")] // .verses._fallback) | {refKey, ref: .displayLocal}'`,
-    `curl -s "${siteUrl}/api/v1/devotionals.json" | jq '.items[:3] | map({title, publishedAt, url})'`,
-    `curl -s "${siteUrl}/api/v1/posts.json" | jq '.items[:3] | map({title, publishedAt, url})'`,
-    `curl -s "${siteUrl}/api/v1/videos.json" | jq '.items[:3] | map({title, publishedAt, url})'`,
-    `curl -s "${siteUrl}/api/v1/search-index.json" | jq '.items | length'`,
+    `curl -s "${siteUrl}/api/v1/devotionals.json" | jq '.[:3] | map({title, date, url})'`,
+    `curl -s "${siteUrl}/api/v1/posts.json" | jq '.[:3] | map({title, date, url})'`,
+    `curl -s "${siteUrl}/api/v1/videos.json" | jq '.[:3] | map({title, date, url})'`,
+    `curl -s "${siteUrl}/api/v1/search-index.json" | jq 'length'`,
     `curl -s "${siteUrl}/api/v1/resources.json" | jq 'keys'`,
     `curl -s "${siteUrl}/api/v1/shortlinks.json" | jq '.items[:3]'`,
-    `curl -s "${siteUrl}/api/v1/bible/books.json" | jq '.books[:5] | map({code, name})'`,
+    `curl -s "${siteUrl}/api/v1/bible/books.json" | jq '.[:5] | map({usfm, nameLocal})'`,
   ].join('\n');
 }
 

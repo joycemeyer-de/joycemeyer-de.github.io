@@ -1270,12 +1270,17 @@ export function buildStaticSite(options = {}) {
     );
 
     // 7. PUBLIC READ-ONLY JSON API v1 & LIVE EXPLORER (/api/ & /api/v1/*.json)
+    const apiSiteBase = siteConfig.siteUrl.replace(/\/+$/, '');
     const apiMeta = {
-      name: siteConfig.siteName,
+      name: `${siteConfig.siteName} Public Static API`,
       version: '1.0.0',
       language: 'de',
-      readOnly: true,
+      apiPrefix: '/api/v1',
+      baseUrl: `${apiSiteBase}/api/v1`,
       generatedAt: new Date().toISOString(),
+      timezone: siteConfig.timezone || 'Europe/Berlin',
+      readOnly: true,
+      cors: '*',
       counts: {
         total: allContents.length,
         devotionals: devotionals.length,
@@ -1284,6 +1289,25 @@ export function buildStaticSite(options = {}) {
         categories: categories.length,
         bibleBooks: bibleBooks.length,
       },
+      attribution: {
+        independentProject: true,
+        joyceMeyerRights: 'All original devotional and teaching rights belong to Joyce Meyer Ministries Deutschland.',
+        bibleRights: 'No unlicensed Bible full text is served; references link to official Bible.com pages.',
+      },
+      endpoints: [
+        `${apiSiteBase}/api/v1/meta.json`,
+        `${apiSiteBase}/api/v1/daily.json`,
+        `${apiSiteBase}/api/v1/devotionals.json`,
+        `${apiSiteBase}/api/v1/posts.json`,
+        `${apiSiteBase}/api/v1/videos.json`,
+        `${apiSiteBase}/api/v1/categories.json`,
+        `${apiSiteBase}/api/v1/bible/translations.json`,
+        `${apiSiteBase}/api/v1/bible/books.json`,
+        `${apiSiteBase}/api/v1/resources.json`,
+        `${apiSiteBase}/api/v1/shortlinks.json`,
+        `${apiSiteBase}/api/v1/search-index.json`,
+        `${apiSiteBase}/api/v1/openapi.json`,
+      ],
     };
     writeJson('/api/v1/meta.json', apiMeta);
     writeJson('/api/v1/daily.json', { highlights: dailyHighlightsMap, verses: dailyVersesMap });
