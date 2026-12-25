@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-25
 
+- `dc9a790` – fix(ui,cookie): isolate cookie-banner scroll inside .cookie-banner-inner
 - `af14baf` – docs(agent): update TASKS, PUBLIC_API, and TESTING for Phase 15 (/docs/, 9 MCP tools, mobile polish)
 - `bf6979a` – fix(api): standardize initial #api-status-badge to Ready
 - `03c98db` – fix(api): standardize statusBadge ERROR and Connection error to English
