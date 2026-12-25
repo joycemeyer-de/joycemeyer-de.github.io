@@ -7,6 +7,8 @@ import { buildSearchableGerman, formatGermanDate } from '../sync/textNormalizer.
 import { buildBibleComUrl } from '../sync/bibleParser.mjs';
 import { formatDateInTimezone } from '../sync/dailySelector.mjs';
 import { loadCachedResources } from '../sync/resourcesSync.mjs';
+import { highlightCode } from './syntaxHighlight.mjs';
+import { buildMultiLangExamples, renderMultiLangExplorer } from './docsExamples.mjs';
 import {
   renderLayout,
   renderContentCard,
@@ -1763,7 +1765,7 @@ export function buildStaticSite(options = {}) {
       { name: 'OpenAI Codex CLI', file: '.codex/config.toml', icon: 'openai', transport: 'stdio / HTTP' },
       { name: 'ChatGPT & Claude Web', file: 'Remote Connectors', icons: ['openai', 'claude'], transport: 'Streamable HTTP' },
     ];
-    const renderMcpBlock = (title, fileLabel, icons, codeText) => {
+    const renderMcpBlock = (title, fileLabel, icons, codeText, lang = 'json') => {
       const iconList = Array.isArray(icons) ? icons : [icons];
       return `
       <div class="api-console" style="margin-bottom:1.25rem;">
@@ -1777,9 +1779,9 @@ export function buildStaticSite(options = {}) {
               <code style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(fileLabel)}</code>
             </div>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm" data-copy-shortlink="${escapeHtml(codeText)}" data-copy-message="Konfiguration in die Zwischenablage kopiert." data-copy-error="Konfiguration konnte nicht kopiert werden.">${renderIcon('copy', 14)} Konfiguration kopieren</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-copy-shortlink="${escapeHtml(codeText)}" data-copy-message="Konfiguration in die Zwischenablage kopiert." data-copy-error="Konfiguration konnte nicht kopiert werden.">${renderIcon('copy', 14)} Kopieren</button>
         </div>
-        <pre class="api-output-pre"><code>${escapeHtml(codeText)}</code></pre>
+        <pre class="api-output-pre"><code>${highlightCode(codeText, lang)}</code></pre>
       </div>
     `;
     };
@@ -1832,7 +1834,7 @@ export function buildStaticSite(options = {}) {
 
               ${renderMcpBlock('Antigravity · Claude Code · Cursor · Gemini CLI', 'mcp_config.json / .mcp.json / .cursor/mcp.json / .gemini/settings.json', ['antigravity', 'claude', 'cursor', 'gemini'], mcpStdioConfig)}
               ${renderMcpBlock('VS Code & GitHub Copilot', '.vscode/mcp.json', 'vscode', mcpVsCodeConfig)}
-              ${renderMcpBlock('OpenAI Codex CLI', '.codex/config.toml', 'openai', mcpCodexConfig)}
+              ${renderMcpBlock('OpenAI Codex CLI', '.codex/config.toml', 'openai', mcpCodexConfig, 'toml')}
 
               <div class="prose-card" style="margin-bottom:1.25rem;">
                 <h2 style="margin:0 0 0.75rem;font-size:1.1rem;">Wichtige Hinweise für Entwickler</h2>
@@ -1854,9 +1856,7 @@ export function buildStaticSite(options = {}) {
       })
     );
 
-    const docCurlExample = `curl -s "https://joycemeyer-de.github.io/api/v1/daily.json" | jq '{date: .dailyBibleVerses[0].date, ref: .dailyBibleVerses[0].reference}'`;
-    const docJsExample = `const res = await fetch('https://joycemeyer-de.github.io/api/v1/search-index.json');\nconst { items } = await res.json();\nconst matches = items.filter((item) =>\n  [item.title, item.description].filter(Boolean).join(' ').toLowerCase().includes('frieden')\n);\nconsole.log(matches.slice(0, 5));`;
-    const docPyExample = `import urllib.request, json\n\nwith urllib.request.urlopen('https://joycemeyer-de.github.io/api/v1/bible/books.json') as r:\n    data = json.loads(r.read().decode('utf-8'))\nprint(f"Bücher: {len(data['books'])}")`;
+    const docExamples = buildMultiLangExamples('https://joycemeyer-de.github.io');
     const docMcpHttpExample = `PORT=8787 MCP_BEARER_TOKEN="dein-geheimer-token" npm --prefix mcp run start:http\n\n# Endpunkt: http://127.0.0.1:8787/mcp\n# Header:   Authorization: Bearer dein-geheimer-token`;
     const docMcpToolExample = JSON.stringify(
       {
@@ -1902,9 +1902,14 @@ export function buildStaticSite(options = {}) {
                 </ul>
               </div>
 
-              ${renderMcpBlock('cURL — Tagesvers abrufen', 'Terminal / Shell', 'code', docCurlExample)}
-              ${renderMcpBlock('JavaScript / Node.js (fetch) — Suche im Index', 'ESM / Browser', 'code', docJsExample)}
-              ${renderMcpBlock('Python 3 (urllib) — Bibelbücher laden', 'python3 example.py', 'code', docPyExample)}
+              ${renderMultiLangExplorer({
+                title: 'Code-Beispiele in 14 Top-Sprachen (Web, Mobile iOS/Android & Desktop)',
+                subtitle: 'Wähle eine Sprache aus und kopiere den fertigen Code mit Syntax-Highlighting',
+                copyLabel: 'Code kopieren',
+                copyMsg: 'Code-Beispiel in die Zwischenablage kopiert.',
+                copyErr: 'Code konnte nicht kopiert werden.',
+                examples: docExamples,
+              })}
 
               <div class="prose-card" style="margin-bottom:1.75rem;">
                 <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">2. Nutzung des MCP-Servers (<code>joycemeyer-de-mcp</code>)</h2>
@@ -1912,8 +1917,8 @@ export function buildStaticSite(options = {}) {
                 <p style="margin:0;color:var(--text-secondary);"><strong>Beispiel-Prompt für KI-Agenten:</strong> „Hole mit <code>get_daily_verse_and_inspiration</code> den heutigen deutschen Bibelvers und suche mit <code>search_content</code> drei passende Andachten zum Thema Frieden.“</p>
               </div>
 
-              ${renderMcpBlock('MCP Tool-Aufruf — Beispiel-Payload', 'search_content', ['antigravity', 'claude', 'cursor', 'gemini'], docMcpToolExample)}
-              ${renderMcpBlock('Streamable HTTP — Remote-Betrieb mit Bearer-Token', 'mcp/src/transports/http.mjs', 'openai', docMcpHttpExample)}
+              ${renderMcpBlock('MCP Tool-Aufruf — Beispiel-Payload', 'search_content', ['antigravity', 'claude', 'cursor', 'gemini'], docMcpToolExample, 'json')}
+              ${renderMcpBlock('Streamable HTTP — Remote-Betrieb mit Bearer-Token', 'mcp/src/transports/http.mjs', 'openai', docMcpHttpExample, 'bash')}
 
               <div class="notice-box">
                 <strong>Rechte &amp; Hinweise:</strong>
