@@ -1839,6 +1839,15 @@ export function buildStaticSite(options = {}) {
     ];
     function renderMcpBlock(title, fileLabel, icons, codeText, lang = 'json') {
       const iconList = Array.isArray(icons) ? icons : [icons];
+      const copyText =
+        lang === 'bash'
+          ? String(codeText)
+              .split('\n')
+              .filter((line) => !line.trimStart().startsWith('#'))
+              .join('\n')
+              .replace(/\n{3,}/g, '\n\n')
+              .trim()
+          : codeText;
       return `
       <div class="api-console" style="margin-bottom:1.25rem;">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
@@ -1851,7 +1860,7 @@ export function buildStaticSite(options = {}) {
               <code style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(fileLabel)}</code>
             </div>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm" data-copy-shortlink="${escapeHtml(codeText)}" data-copy-message="Konfiguration in die Zwischenablage kopiert." data-copy-error="Konfiguration konnte nicht kopiert werden.">${renderIcon('copy', 14)} Kopieren</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-copy-shortlink="${escapeHtml(copyText)}" data-copy-message="Konfiguration in die Zwischenablage kopiert." data-copy-error="Konfiguration konnte nicht kopiert werden.">${renderIcon('copy', 14)} Kopieren</button>
         </div>
         <pre class="api-output-pre"><code>${highlightCode(codeText, lang)}</code></pre>
       </div>
@@ -1919,7 +1928,7 @@ export function buildStaticSite(options = {}) {
     );
 
     const docExamples = buildMultiLangExamples('https://joycemeyer-de.github.io');
-    const docMcpHttpExample = `PORT=8787 MCP_BEARER_TOKEN="dein-geheimer-token" npm --prefix mcp run start:http\n\n# Endpunkt: http://127.0.0.1:8787/mcp\n# Header:   Authorization: Bearer dein-geheimer-token`;
+    const docMcpHttpExample = `PORT=8787 MCP_BEARER_TOKEN="your-secret-token" npm --prefix mcp run start:http\n\n# Endpoint: http://127.0.0.1:8787/mcp\n# Header:   Authorization: Bearer your-secret-token`;
     const docMcpToolExample = JSON.stringify(
       {
         tool: 'search_content',
@@ -2114,7 +2123,7 @@ export function buildStaticSite(options = {}) {
                 </table>
               </div>
 
-              ${renderMcpBlock('Tests & Build — 14-Sprachen-Beispiele & MCP-Server prüfen', 'npm test', 'code', '# Alle Projekt-Tests inkl. 126 Code-Beispiele (14 Sprachen × 9 Szenarien)\nnpm test\n\n# Nur die Dokumentations-Beispiele testen\nnode --test tests/docsExamples.test.mjs\n\n# MCP-Server testen & statische Website neu bauen\ncd mcp && npm test && cd .. && npm run build', 'bash')}
+              ${renderMcpBlock('Tests & Build — 14-Sprachen-Beispiele & MCP-Server prüfen', 'npm test', 'code', '# Run full test suite including 126 code examples (14 languages x 9 scenarios)\nnpm test\n\n# Run only the docs examples test\nnode --test tests/docsExamples.test.mjs\n\n# Test MCP server and rebuild static site\ncd mcp && npm test && cd .. && npm run build', 'bash')}
 
               <div id="dev-notes" class="prose-card" style="margin-bottom:1.25rem;">
                 <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">Wichtige Hinweise für Entwickler</h2>
