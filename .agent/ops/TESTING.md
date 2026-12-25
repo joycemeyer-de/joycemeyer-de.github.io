@@ -7,3 +7,4 @@ Uses Node.js built-in `node --test tests/*.test.mjs`:
 3. **`categorizer`:** Verifies metadata priority and weighted German keyword classification across all 9 categories.
 4. **`sanitizeTextToHtml`:** Verifies XSS `<script>` stripping and official `joyce-meyer.de` link formatting.
 5. **End-to-End Pipeline:** Runs SQLite migrations, idempotent sync, FTS5 search, strict Bible license gate (`licensed_text_local IS NULL`), 7-day daily engine (`Europe/Berlin`), and full static build verification (`index.html`, `404.html`, `sitemap.xml`, `robots.txt`, `.nojekyll`, `/api/v1/*.json`, `/resources/`, `/reading-plans/`, `/podcasts/`, `/ebooks/`, `/ratgeber/`, `/zeugnisse/`, `/tv-schedule/`).
+6. **14-Language Docs & MCP Verification (`tests/docsExamples.test.mjs`, `mcp/tests/tools.test.mjs`):** Validates all 9 API scenarios × 14 programming languages (126 panels, `10/10` site tests) and all 9 MCP tool registrations (`npm --prefix mcp test`: `2/2`).

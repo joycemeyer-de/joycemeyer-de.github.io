@@ -1,6 +1,6 @@
 # Public Static JSON API (`v1`) — `joycemeyer-de.github.io`
 
-All endpoints are static, read-only JSON files served under `/api/v1/` with an interactive Live API Explorer at `/api/`.
+All endpoints are static, read-only JSON files served under `/api/v1/` with an interactive Live API Explorer at `/api/` (using uniform English status badges: `Ready`, `Loading...`, `HTTP ... OK`/`ERROR`, `Connection error`) and 14-language Developer Docs at `/docs/`.
 
 ## Endpoints
 - `/api/v1/meta.json` — API version, language (`de`), `readOnly: true`, generation timestamp, and content counts.
@@ -15,4 +15,4 @@ All endpoints are static, read-only JSON files served under `/api/v1/` with an i
 - `/api/v1/shortlinks.json` — Deterministic Base62 short links (`/s/<code>/`) mapping to content, category, resource, and static routes.
 - `/api/v1/search-index.json` — Normalized client search index.
 - `/api/v1/openapi.json` — OpenAPI 3.1.0 specification.
-- `/mcp/manifest.json` — Static MCP discovery manifest (paired with `/mcp/` setup guide).
+- `/mcp/manifest.json` — Static MCP discovery manifest (paired with `/mcp/` setup guide and `512×512` QR PNG helpers with `qzone=2`, `#0b1324`).
