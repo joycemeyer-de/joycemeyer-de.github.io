@@ -8,7 +8,7 @@ import { buildBibleComUrl } from '../sync/bibleParser.mjs';
 import { formatDateInTimezone } from '../sync/dailySelector.mjs';
 import { loadCachedResources } from '../sync/resourcesSync.mjs';
 import { highlightCode } from './syntaxHighlight.mjs';
-import { buildMultiLangExamples, renderMultiLangExplorer } from './docsExamples.mjs';
+import { buildMultiLangExamples, buildMultiEndpointCurlExamples, renderMultiLangExplorer } from './docsExamples.mjs';
 import {
   renderLayout,
   renderContentCard,
@@ -1439,6 +1439,8 @@ export function buildStaticSite(options = {}) {
                 examples: buildMultiLangExamples('https://joycemeyer-de.github.io'),
               })}
 
+              ${renderMcpBlock('cURL — Beispiele für alle API-Endpunkte', 'meta · daily · devotionals · posts · videos · search · resources · shortlinks · bible', 'code', buildMultiEndpointCurlExamples('https://joycemeyer-de.github.io'), 'bash')}
+
               <div class="notice-box notice-box-warning">
                 <strong>Nutzungsbedingungen &amp; Urheberrecht der API:</strong>
                 Die Nutzung dieser schreibgeschützten API ist für nicht-kommerzielle Projekte unter Angabe der Originalquellen (<bdi dir="ltr">Joyce Meyer Ministries Deutschland</bdi> und Bibelverlage) frei. Es werden keine unlizenzierten Bibelvolltexte ausgeliefert, und Videos enthalten ausschließlich offizielle YouTube-Metadaten.
@@ -1774,7 +1776,7 @@ export function buildStaticSite(options = {}) {
       { name: 'OpenAI Codex CLI', file: '.codex/config.toml', icon: 'openai', transport: 'stdio / HTTP' },
       { name: 'ChatGPT & Claude Web', file: 'Remote Connectors', icons: ['openai', 'claude'], transport: 'Streamable HTTP' },
     ];
-    const renderMcpBlock = (title, fileLabel, icons, codeText, lang = 'json') => {
+    function renderMcpBlock(title, fileLabel, icons, codeText, lang = 'json') {
       const iconList = Array.isArray(icons) ? icons : [icons];
       return `
       <div class="api-console" style="margin-bottom:1.25rem;">
@@ -1919,6 +1921,8 @@ export function buildStaticSite(options = {}) {
                 copyErr: 'Code konnte nicht kopiert werden.',
                 examples: docExamples,
               })}
+
+              ${renderMcpBlock('cURL — Beispiele für alle API-Endpunkte', 'meta · daily · devotionals · posts · videos · search · resources · shortlinks · bible', 'code', buildMultiEndpointCurlExamples('https://joycemeyer-de.github.io'), 'bash')}
 
               <div class="prose-card" style="margin-bottom:1.75rem;">
                 <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">2. Nutzung des MCP-Servers (<code>joycemeyer-de-mcp</code>)</h2>
