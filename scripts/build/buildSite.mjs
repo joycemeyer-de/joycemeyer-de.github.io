@@ -2020,13 +2020,35 @@ export function buildStaticSite(options = {}) {
 
               <div id="api-quickstart" class="prose-card" style="margin-bottom:1.75rem;">
                 <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">1. Schnellstart mit der REST JSON API v1</h2>
-                <p style="margin:0 0 0.75rem;color:var(--text-secondary);">Alle Endpunkte unter <code>https://joycemeyer-de.github.io/api/v1/</code> sind schreibgeschützt (Read-Only), kostenlos, benötigen keinen API-Key und unterstützen <code>CORS: *</code>.</p>
-                <ul style="margin:0;padding-inline-start:1.25rem;display:grid;gap:0.35rem;color:var(--text-secondary);">
-                  <li><code>daily.json</code>: Bibelvers des Tages &amp; Impuls des Tages</li>
-                  <li><code>devotionals.json</code>, <code>posts.json</code>, <code>videos.json</code>: Alle Andachten, Beiträge &amp; YouTube-Videos</li>
-                  <li><code>search-index.json</code>: Einheitlicher Suchindex für schnelle Client-Suche</li>
-                  <li><code>resources.json</code>, <code>shortlinks.json</code>, <code>bible/books.json</code>: Bücher, Podcasts, Lesepläne, ShortLinks &amp; 66 Bibelbücher</li>
-                </ul>
+                <div class="api-url-bar" style="margin-bottom:0.85rem;justify-content:space-between;">
+                  <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+                    <span class="api-method-pill">GET</span>
+                    <code>https://joycemeyer-de.github.io/api/v1/</code>
+                  </div>
+                  <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+                    <span class="badge">Read-Only</span>
+                    <span class="badge badge-neutral">Kein API-Key</span>
+                    <span class="badge badge-neutral">CORS: *</span>
+                  </div>
+                </div>
+                <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+                  <div class="card" style="padding:0.9rem;">
+                    <div class="card-meta"><span class="badge">daily.json</span></div>
+                    <p class="card-excerpt" style="font-size:0.85rem;margin:0;">Bibelvers des Tages (Bible.com) &amp; Impuls des Tages.</p>
+                  </div>
+                  <div class="card" style="padding:0.9rem;">
+                    <div class="card-meta"><span class="badge">devotionals · posts · videos</span></div>
+                    <p class="card-excerpt" style="font-size:0.85rem;margin:0;">Alle Andachten, Beiträge &amp; offiziellen YouTube-Videos.</p>
+                  </div>
+                  <div class="card" style="padding:0.9rem;">
+                    <div class="card-meta"><span class="badge">search-index.json</span></div>
+                    <p class="card-excerpt" style="font-size:0.85rem;margin:0;">Einheitlicher Suchindex für schnelle Client-Suche &amp; Filter.</p>
+                  </div>
+                  <div class="card" style="padding:0.9rem;">
+                    <div class="card-meta"><span class="badge">resources · shortlinks · bible</span></div>
+                    <p class="card-excerpt" style="font-size:0.85rem;margin:0;">Bücher, Podcasts, Lesepläne, ShortLinks &amp; 66 Bibelbücher.</p>
+                  </div>
+                </div>
               </div>
 
               <div id="code-examples">
