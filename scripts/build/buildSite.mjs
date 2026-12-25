@@ -1772,7 +1772,7 @@ export function buildStaticSite(options = {}) {
                   <p class="section-subtitle">Fertige Konfigurationen für Antigravity, Claude Code, VS Code / Copilot, Cursor, Gemini CLI und Codex CLI</p>
                 </div>
                 <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-                  <a class="btn btn-secondary btn-sm" href="${withBase(basePath, '/mcp/manifest.json')}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} manifest.json</a>
+                  <a class="btn btn-secondary btn-sm" href="${withBase(basePath, '/mcp/manifest.json')}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} MCP Manifest JSON</a>
                   <a class="btn btn-secondary btn-sm" href="${withBase(basePath, '/api/')}">${renderIcon('code', 14)} API v1</a>
                 </div>
               </div>
