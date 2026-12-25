@@ -1923,6 +1923,22 @@ export function buildStaticSite(options = {}) {
                 <strong>Beispiel-Prompt für KI-Agenten:</strong> „Hole mit <code>get_daily_verse_and_inspiration</code> den heutigen deutschen Bibelvers und suche mit <code>search_content</code> drei passende Andachten zum Thema Frieden.“
               </div>
 
+              <div class="prose-card" style="margin-bottom:1.25rem;">
+                <h2 style="margin:0 0 0.75rem;font-size:1.1rem;">Hinweise für macOS, Linux &amp; Windows</h2>
+                <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+                  <div class="card" style="padding:1rem;">
+                    <div class="card-meta"><span class="badge">macOS &amp; Linux</span></div>
+                    <h3 class="card-title" style="font-size:0.98rem;margin-bottom:0.3rem;"><code>~/</code>-Pfade &amp; <code>bash/zsh</code></h3>
+                    <p class="card-excerpt" style="font-size:0.85rem;margin:0;">Alle oben gezeigten Pfade mit <code>~/</code> sowie <code>PORT=8787 MCP_BEARER_TOKEN="..." npm --prefix mcp run start:http</code> funktionieren direkt 1:1.</p>
+                  </div>
+                  <div class="card" style="padding:1rem;">
+                    <div class="card-meta"><span class="badge">Windows · PowerShell</span></div>
+                    <h3 class="card-title" style="font-size:0.98rem;margin-bottom:0.3rem;">Windows-Pfade &amp; PowerShell</h3>
+                    <p class="card-excerpt" style="font-size:0.85rem;margin:0;"><code>~/</code> entspricht <code>%USERPROFILE%\</code>. In <code>args</code> <code>C:/Users/.../stdio.mjs</code> (oder <code>\\</code>) nutzen und in PowerShell <code>$env:PORT="8787"; $env:MCP_BEARER_TOKEN="..."; npm --prefix mcp run start:http</code> verwenden.</p>
+                  </div>
+                </div>
+              </div>
+
               <div class="notice-box notice-box-warning">
                 <strong>Hinweis zu GitHub Pages:</strong>
                 <code>*.github.io</code> stellt statisch die JSON-Daten unter <code>/api/v1/*.json</code> und <code>/mcp/manifest.json</code> bereit; der ausführbare MCP-Server (<code>joycemeyer-de-mcp</code>) läuft lokal per <code>stdio</code> oder auf einem Cloud-Host per <code>Streamable HTTP</code> (für ChatGPT / Claude Web).
