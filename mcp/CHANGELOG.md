@@ -4,6 +4,7 @@
 
 ## 2026-12-25
 
+- docs: expand tech/language badges and remove status badge (`c3b7999`)
 - docs: add for-the-badge Shields.io badges to README and mcp/README (`2ef48d7`)
 - ci/mcp: add mcp/CHANGELOG.md auto-update workflow and MCP CI tests (`d0ec4a5`)
 - mcp: add standalone per-project mcp/ server, developer notes, and README (`9210038`)
