@@ -711,7 +711,7 @@
                 <p class="card-excerpt" style="font-size:0.85rem;">Fertige Konfigurationen für Antigravity, Claude Code, VS Code, Cursor, Gemini CLI &amp; Codex.</p>
               </a>
               <a href="${escapeHtml(BASE_PATH)}/docs/" class="card" style="text-decoration:none;color:inherit;">
-                <div class="card-meta"><span class="badge">14 Sprachen · Guide · SDKs</span></div>
+                <div class="card-meta"><span class="badge" style="white-space:nowrap;">14 Sprachen · Guide</span></div>
                 <h3 class="card-title" style="font-size:1.05rem;margin-bottom:0.35rem;">API &amp; MCP Docs</h3>
                 <p class="card-excerpt" style="font-size:0.85rem;">Schritt-für-Schritt-Anleitung und Code-Beispiele in 14 Programmiersprachen (Web, Mobile &amp; Desktop) für API v1 &amp; MCP.</p>
               </a>
