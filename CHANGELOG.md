@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-25
 
+- `70f6659` – api/docs: add multi-endpoint cURL examples and copy cURL without comments
 - `3b88f95` – api/docs: fix C++ tab bdi and add VS Code JSON highlighting + 14-lang explorer to /api/
 - `021f713` – docs: fix daily.json fields, code-tabs dir=ltr, and cache-bust CSS/JS
 - `e7c1b95` – docs: add VS Code syntax highlighting and 14-language code explorer (Web/Mobile/Desktop)
