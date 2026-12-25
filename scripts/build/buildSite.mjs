@@ -1916,6 +1916,12 @@ export function buildStaticSite(options = {}) {
               ${renderMcpBlock('Antigravity · Claude Code · Cursor · Gemini CLI', 'mcp_config.json / .mcp.json / .cursor/mcp.json / .gemini/settings.json', ['antigravity', 'claude', 'cursor', 'gemini'], mcpStdioConfig)}
               ${renderMcpBlock('VS Code & GitHub Copilot', '.vscode/mcp.json', 'vscode', mcpVsCodeConfig)}
               ${renderMcpBlock('OpenAI Codex CLI', '.codex/config.toml', 'openai', mcpCodexConfig, 'toml')}
+              ${renderMcpBlock('MCP Quickstart — Klonen, installieren & lokal testen', 'cd mcp && npm install && npm test', ['antigravity', 'claude', 'cursor', 'gemini'], 'git clone https://github.com/joycemeyer-de/joycemeyer-de.github.io.git\ncd joycemeyer-de.github.io/mcp\nnpm install\nnpm test\nnpm start', 'bash')}
+              ${renderMcpBlock('Streamable HTTP — Remote-Betrieb für ChatGPT / Claude Web', 'mcp/src/transports/http.mjs', 'openai', 'PORT=8787 MCP_BEARER_TOKEN="your-secret-token" npm --prefix mcp run start:http\n\n# Endpoint: http://127.0.0.1:8787/mcp\n# Header:   Authorization: Bearer your-secret-token', 'bash')}
+
+              <div class="notice-box" style="margin-bottom:1.25rem;">
+                <strong>Beispiel-Prompt für KI-Agenten:</strong> „Hole mit <code>get_daily_verse_and_inspiration</code> den heutigen deutschen Bibelvers und suche mit <code>search_content</code> drei passende Andachten zum Thema Frieden.“
+              </div>
 
               <div class="notice-box notice-box-warning">
                 <strong>Hinweis zu GitHub Pages:</strong>
