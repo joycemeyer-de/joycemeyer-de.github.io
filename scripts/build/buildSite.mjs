@@ -1931,16 +1931,25 @@ export function buildStaticSite(options = {}) {
                 <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
                   <div class="card" style="padding:1rem;">
                     <div class="card-meta"><span class="badge">macOS &amp; Linux</span></div>
-                    <h3 class="card-title" style="font-size:0.98rem;margin-bottom:0.3rem;"><code>~/</code>-Pfade &amp; <code>bash/zsh</code></h3>
-                    <p class="card-excerpt" style="font-size:0.85rem;margin:0;">Alle oben gezeigten Pfade mit <code>~/</code> sowie <code>PORT=8787 MCP_BEARER_TOKEN="..." npm --prefix mcp run start:http</code> funktionieren direkt 1:1.</p>
+                    <h3 class="card-title" style="font-size:0.98rem;margin-bottom:0.45rem;">Terminal (<code>bash / zsh</code>)</h3>
+                    <ul style="margin:0;padding-inline-start:1.15rem;display:grid;gap:0.35rem;font-size:0.85rem;color:var(--text-secondary);">
+                      <li><strong>Home-Ordner:</strong> <code>~/</code> steht für <code>/Users/&lt;Name&gt;/</code> (macOS) bzw. <code>/home/&lt;Name&gt;/</code> (Linux).</li>
+                      <li><strong>Pfad in <code>args</code>:</strong> <code>"/Users/&lt;Name&gt;/.../mcp/src/transports/stdio.mjs"</code></li>
+                      <li><strong>HTTP-Start:</strong> Funktioniert direkt mit <code>PORT=8787 MCP_BEARER_TOKEN="..."</code>.</li>
+                    </ul>
                   </div>
                   <div class="card" style="padding:1rem;">
                     <div class="card-meta"><span class="badge">Windows · PowerShell</span></div>
-                    <h3 class="card-title" style="font-size:0.98rem;margin-bottom:0.3rem;">Windows-Pfade &amp; PowerShell</h3>
-                    <p class="card-excerpt" style="font-size:0.85rem;margin:0;"><code>~/</code> entspricht <code>%USERPROFILE%\</code>. In <code>args</code> <code>C:/Users/.../stdio.mjs</code> (oder <code>\\</code>) nutzen und in PowerShell <code>$env:PORT="8787"; $env:MCP_BEARER_TOKEN="..."; npm --prefix mcp run start:http</code> verwenden.</p>
+                    <h3 class="card-title" style="font-size:0.98rem;margin-bottom:0.45rem;">Windows (<code>PowerShell</code>)</h3>
+                    <ul style="margin:0;padding-inline-start:1.15rem;display:grid;gap:0.35rem;font-size:0.85rem;color:var(--text-secondary);">
+                      <li><strong>Home-Ordner:</strong> <code>~/</code> entspricht <code>C:\Users\&lt;Name&gt;\</code> (<code>%USERPROFILE%\</code>).</li>
+                      <li><strong>Pfad in <code>args</code>:</strong> Vorwärtsschrägstriche nutzen: <code>"C:/Users/&lt;Name&gt;/.../stdio.mjs"</code></li>
+                      <li><strong>HTTP-Start:</strong> In PowerShell <code>$env:PORT</code> und <code>$env:MCP_BEARER_TOKEN</code> nutzen (siehe Block unten).</li>
+                    </ul>
                   </div>
                 </div>
               </div>
+              ${renderMcpBlock('Windows PowerShell · Streamable HTTP', 'mcp/src/transports/http.mjs', 'vscode', '# Start MCP Streamable HTTP server in Windows PowerShell\n$env:PORT="8787"; $env:MCP_BEARER_TOKEN="your-secret-token"; npm --prefix mcp run start:http', 'bash')}
 
               <div class="notice-box notice-box-warning">
                 <strong>Hinweis zu GitHub Pages:</strong>
