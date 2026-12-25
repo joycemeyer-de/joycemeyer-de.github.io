@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-25
 
+- `39668d3` – docs: update TASKS.md Phase 14 UI details
 - `b83dc0d` – ui: remove redundant footer buttons from API & MCP modal
 - `7437a6d` – icons: render Antigravity SVG in currentColor to match other icons
 - `506facb` – ui: add API & MCP selector modal in footer and multi-icon MCP config header
