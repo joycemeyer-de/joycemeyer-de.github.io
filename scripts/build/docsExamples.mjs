@@ -157,6 +157,7 @@ export function buildMultiLangExamples(siteUrl) {
 
 export function buildMultiEndpointCurlExamples(siteUrl) {
   return [
+    `# Test all public v1 JSON endpoints with curl and jq`,
     `curl -s "${siteUrl}/api/v1/meta.json" | jq '{version, counts}'`,
     `curl -s "${siteUrl}/api/v1/daily.json" | jq '(.verses[now | strftime("%Y-%m-%d")] // .verses._fallback) | {refKey, ref: .displayLocal}'`,
     `curl -s "${siteUrl}/api/v1/devotionals.json" | jq '.[:3] | map({title, date, url})'`,
