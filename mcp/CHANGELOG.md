@@ -4,4 +4,5 @@
 
 ## 2026-12-25
 
+- ci/mcp: add mcp/CHANGELOG.md auto-update workflow and MCP CI tests (`d0ec4a5`)
 - mcp: add standalone per-project mcp/ server, developer notes, and README (`9210038`)
