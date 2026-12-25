@@ -1486,6 +1486,22 @@ export function buildStaticSite(options = {}) {
 
               ${renderMcpBlock('Batch & Parallel — Mehrere Endpunkte & Slices in cURL', 'meta + daily + shortlinks[:5]', 'code', 'curl -s \\\n  "https://joycemeyer-de.github.io/api/v1/meta.json" \\\n  "https://joycemeyer-de.github.io/api/v1/daily.json" \\\n  "https://joycemeyer-de.github.io/api/v1/shortlinks.json" \\\n| jq -s \'{counts: .[0].counts, today: .[1].verses._fallback.displayLocal, links: .[2].items[:5]}\'', 'bash')}
 
+              <div class="prose-card" style="margin-bottom:1.5rem;">
+                <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">Best Practices im Client (Suche, Tagesvers &amp; Caching)</h2>
+                <div class="cards-grid">
+                  <div class="card" style="padding:1rem;">
+                    <div class="card-meta"><span class="badge">search-index.json</span></div>
+                    <h3 class="card-title" style="font-size:1rem;margin-bottom:0.35rem;">Client-Suche &amp; Filterung</h3>
+                    <p class="card-excerpt" style="font-size:0.86rem;margin:0;"><code>search-index.json</code> einmal laden und lokal per <code>items.filter(x =&gt; x.title.includes(q))</code> oder nach <code>category</code> / <code>type</code> filtern.</p>
+                  </div>
+                  <div class="card" style="padding:1rem;">
+                    <div class="card-meta"><span class="badge">daily.json · ETag</span></div>
+                    <h3 class="card-title" style="font-size:1rem;margin-bottom:0.35rem;">Tagesdatum (_fallback) &amp; Caching</h3>
+                    <p class="card-excerpt" style="font-size:0.86rem;margin:0;">Immer <code>verses[today] ?? verses._fallback</code> lesen (vermeidet <code>null</code>) und große JSONs per <code>localStorage</code> oder <code>ETag</code> zwischenspeichern.</p>
+                  </div>
+                </div>
+              </div>
+
               <div class="notice-box notice-box-warning">
                 <strong>Nutzungsbedingungen &amp; Urheberrecht der API:</strong>
                 Die Nutzung dieser schreibgeschützten API ist für nicht-kommerzielle Projekte unter Angabe der Originalquellen (<bdi dir="ltr">Joyce Meyer Ministries Deutschland</bdi> und Bibelverlage) frei. Es werden keine unlizenzierten Bibelvolltexte ausgeliefert, und Videos enthalten ausschließlich offizielle YouTube-Metadaten.
@@ -2011,6 +2027,22 @@ export function buildStaticSite(options = {}) {
               </div>
 
               ${renderMcpBlock('Batch & Parallel — Mehrere Endpunkte & Slices in cURL', 'meta + daily + shortlinks[:5]', 'code', 'curl -s \\\n  "https://joycemeyer-de.github.io/api/v1/meta.json" \\\n  "https://joycemeyer-de.github.io/api/v1/daily.json" \\\n  "https://joycemeyer-de.github.io/api/v1/shortlinks.json" \\\n| jq -s \'{counts: .[0].counts, today: .[1].verses._fallback.displayLocal, links: .[2].items[:5]}\'', 'bash')}
+
+              <div class="prose-card" style="margin-bottom:1.5rem;">
+                <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">Best Practices im Client (Suche, Tagesvers &amp; Caching)</h2>
+                <div class="cards-grid">
+                  <div class="card" style="padding:1rem;">
+                    <div class="card-meta"><span class="badge">search-index.json</span></div>
+                    <h3 class="card-title" style="font-size:1rem;margin-bottom:0.35rem;">Client-Suche &amp; Filterung</h3>
+                    <p class="card-excerpt" style="font-size:0.86rem;margin:0;"><code>search-index.json</code> einmal laden und lokal per <code>items.filter(x =&gt; x.title.includes(q))</code> oder nach <code>category</code> / <code>type</code> filtern.</p>
+                  </div>
+                  <div class="card" style="padding:1rem;">
+                    <div class="card-meta"><span class="badge">daily.json · ETag</span></div>
+                    <h3 class="card-title" style="font-size:1rem;margin-bottom:0.35rem;">Tagesdatum (_fallback) &amp; Caching</h3>
+                    <p class="card-excerpt" style="font-size:0.86rem;margin:0;">Immer <code>verses[today] ?? verses._fallback</code> lesen (vermeidet <code>null</code>) und große JSONs per <code>localStorage</code> oder <code>ETag</code> zwischenspeichern.</p>
+                  </div>
+                </div>
+              </div>
 
               <div id="mcp-usage" class="prose-card" style="margin-bottom:1.5rem;">
                 <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">2. Nutzung des MCP-Servers (<code>joycemeyer-de-mcp</code>)</h2>
