@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-25
 
+- `bb8379f` – feat(ui): use official OpenCode SVG icon
 - `7739a49` – feat(ui): use Windows icon for Windows PowerShell block on /mcp/
 - `4bdc1a1` – feat(mcp,docs): add OpenCode and T3 Code icons and MCP configurations
 - `0f698ec` – fix(ui): unify .btn/.btn-sm heights and align DE hero buttons side-by-side
