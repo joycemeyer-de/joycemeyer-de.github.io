@@ -438,9 +438,10 @@
       }
     }
 
-    function openModal({ title, bodyHtml, footerHtml, onMount }) {
+    function openModal({ title, titleHtml, bodyHtml, footerHtml, onMount }) {
       lastFocusedElement = document.activeElement;
-      titleEl.textContent = title;
+      if (titleHtml) titleEl.innerHTML = titleHtml;
+      else titleEl.textContent = title || '';
       bodyEl.innerHTML = bodyHtml;
       footerEl.innerHTML = footerHtml || '';
       footerEl.hidden = !footerHtml;
@@ -696,7 +697,7 @@
       if (devBtn) {
         e.preventDefault();
         openModal({
-          title: 'Entwickler & KI-Integration (API & MCP & DOC)',
+          title: 'Entwickler & KI (API & MCP & DOC)',
           bodyHtml: `
             <p style="margin:0 0 1rem;color:var(--text-secondary);">Wähle die passende Schnittstelle für deinen Anwendungsfall:</p>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.85rem;">

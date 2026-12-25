@@ -1400,7 +1400,7 @@ export function buildStaticSite(options = {}) {
                     <span id="api-status-badge" class="badge badge-neutral">Bereit</span>
                     <span id="api-response-meta" style="font-size:0.82rem;color:var(--text-muted);"></span>
                   </div>
-                  <button id="api-copy-json-inline-btn" type="button" class="btn btn-secondary btn-sm">${renderIcon('copy', 14)} JSON kopieren</button>
+
                 </div>
 
                 <pre id="api-response-output" class="api-output-pre">Lädt...</pre>
@@ -1971,7 +1971,7 @@ export function buildStaticSite(options = {}) {
                     <div class="card-meta"><span class="badge">Windows · PowerShell</span></div>
                     <h3 class="card-title" style="font-size:0.98rem;margin-bottom:0.45rem;">Windows (<code>PowerShell</code>)</h3>
                     <ul style="margin:0;padding-inline-start:1.15rem;display:grid;gap:0.35rem;font-size:0.85rem;color:var(--text-secondary);">
-                      <li><strong>Home-Ordner:</strong> <code>~/</code> entspricht <code>C:\Users\&lt;Name&gt;\</code> (<code>%USERPROFILE%\</code>).</li>
+                      <li><strong>Home-Ordner:</strong> <code>~/</code> entspricht <code>C:\\Users\\&lt;Name&gt;\\</code> (<code>%USERPROFILE%\\</code>).</li>
                       <li><strong>Pfad in <code>args</code>:</strong> Vorwärtsschrägstriche nutzen: <code>"C:/Users/&lt;Name&gt;/.../stdio.mjs"</code></li>
                       <li><strong>HTTP-Start:</strong> In PowerShell <code>$env:PORT</code> und <code>$env:MCP_BEARER_TOKEN</code> nutzen (siehe Block unten).</li>
                     </ul>
