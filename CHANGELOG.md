@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-25
 
+- `0537e46` – docs: add data schemas, caching, status codes, MCP tools, and test commands to /docs/
 - `4706982` – feat(ui,docs): update footer pill to API & MCP & DOC and improve Docs tags for 14 languages
 - `ca1937e` – feat(docs,api): add multi-item and batch request examples across 14 languages
 - `1d3c8ad` – feat(docs): include all share channels in share code examples
