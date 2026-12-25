@@ -15,3 +15,4 @@ All endpoints are static, read-only JSON files served under `/api/v1/` with an i
 - `/api/v1/shortlinks.json` — Deterministic Base62 short links (`/s/<code>/`) mapping to content, category, resource, and static routes.
 - `/api/v1/search-index.json` — Normalized client search index.
 - `/api/v1/openapi.json` — OpenAPI 3.1.0 specification.
+- `/mcp/manifest.json` — Static MCP discovery manifest (paired with `/mcp/` setup guide).
