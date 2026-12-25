@@ -1345,7 +1345,10 @@ export function buildStaticSite(options = {}) {
                   <h1 class="section-title" style="margin-top:0.5rem;">Öffentliche JSON-API (v1) &amp; Live-Tester</h1>
                   <p class="section-subtitle">Kostenlose, schreibgeschützte (Read-Only) Endpunkte ohne API-Key über GitHub Pages CDN</p>
                 </div>
-                <a class="btn btn-secondary btn-sm" href="${withBase(basePath, '/api/v1/openapi.json')}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} OpenAPI 3.1 JSON</a>
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                  <a class="btn btn-secondary btn-sm" href="${withBase(basePath, '/api/v1/openapi.json')}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} OpenAPI 3.1 JSON</a>
+                  <a class="btn btn-secondary btn-sm" href="${withBase(basePath, '/mcp/')}">${renderIcon('code', 14)} MCP</a>
+                </div>
               </div>
 
               <div class="api-console" style="margin-bottom:2rem;">
@@ -1705,7 +1708,7 @@ export function buildStaticSite(options = {}) {
       apiBaseUrl: `${baseRoot}/api/v1`,
       transports: ['stdio', 'streamable-http'],
       tools: [
-        { name: 'search_content', description: 'Durchsucht Andachten, Beiträge und Videos in FA/DE/EN' },
+        { name: 'search_content', description: 'Durchsucht Andachten, Beiträge und Videos in DE' },
         { name: 'get_daily_verse_and_inspiration', description: 'Liefert Bibelvers des Tages & Impuls des Tages' },
         { name: 'get_latest_items', description: 'Listet aktuelle Andachten, Beiträge oder Videos auf' },
         { name: 'get_resources', description: 'Listet Bücher, Podcasts, Lesepläne, Ratgeber & Sendezeiten auf' },
