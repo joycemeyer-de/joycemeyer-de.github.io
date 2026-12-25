@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-25
 
+- `506facb` – ui: add API & MCP selector modal in footer and multi-icon MCP config header
 - `2e2dec1` – api/mcp: use official Antigravity SVG and add inline JSON copy button with toast
 - `f9b2059` – ui: use contextual toast icons and MCP config copy message
 - `23f4abd` – mcp: label manifest button as MCP Manifest JSON
