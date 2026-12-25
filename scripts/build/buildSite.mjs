@@ -1064,6 +1064,16 @@ export function buildStaticSite(options = {}) {
                   <p class="card-excerpt" style="font-size:0.86rem;">Deutschsprachige Ausstrahlungen von „Das Leben genießen“.</p>
                 </a>
               </div>
+              <div class="prose-card" style="margin-bottom:1.25rem;">
+                <h2 style="margin:0 0 0.75rem;font-size:1.1rem;">Wichtige Hinweise für Entwickler</h2>
+                <ul style="margin:0;padding-inline-start:1.25rem;display:grid;gap:0.45rem;color:var(--text-secondary);">
+                  <li><strong>Node.js &gt;= 22 &amp; Installation:</strong> Vor dem Start im Ordner <code>mcp/</code> einmal <code>npm install &amp;&amp; npm test</code> ausführen.</li>
+                  <li><strong>Local-first Datenquelle:</strong> Der Server liest zuerst lokal aus <code>dist/api/v1/*.json</code> (falls gebaut) und fällt sonst automatisch auf <code>https://joycemeyer-de.github.io/api/v1/</code> mit 5-Minuten-Cache zurück.</li>
+                  <li><strong><code>stdio</code>-Regel &amp; HTTP-Sicherheit:</strong> Im <code>stdio</code>-Modus niemals nach <code>stdout</code> loggen (nur <code>console.error</code>). Für Remote-Hosting (<code>npm run start:http</code>) immer <code>MCP_BEARER_TOKEN</code> hinter HTTPS setzen.</li>
+                  <li><strong>Read-Only &amp; Urheberrecht:</strong> Keine unlizenzierten Bibel-Volltexte (Links führen zu Bible.com); Inhaltsrechte liegen bei Joyce Meyer Ministries.</li>
+                </ul>
+              </div>
+
               <div class="notice-box notice-box-warning">
                 <strong>Urheberrechtshinweis:</strong>
                 Auf dieser Website werden keine Audio- oder Buchdateien neu gehostet; alle Links führen direkt zu den offiziellen Seiten auf <bdi dir="ltr">joyce-meyer.de</bdi>.
@@ -1407,6 +1417,16 @@ export function buildStaticSite(options = {}) {
                 </table>
               </div>
 
+              <div class="prose-card" style="margin-bottom:1.25rem;">
+                <h2 style="margin:0 0 0.75rem;font-size:1.1rem;">Wichtige Hinweise für Entwickler</h2>
+                <ul style="margin:0;padding-inline-start:1.25rem;display:grid;gap:0.45rem;color:var(--text-secondary);">
+                  <li><strong>Node.js &gt;= 22 &amp; Installation:</strong> Vor dem Start im Ordner <code>mcp/</code> einmal <code>npm install &amp;&amp; npm test</code> ausführen.</li>
+                  <li><strong>Local-first Datenquelle:</strong> Der Server liest zuerst lokal aus <code>dist/api/v1/*.json</code> (falls gebaut) und fällt sonst automatisch auf <code>https://joycemeyer-de.github.io/api/v1/</code> mit 5-Minuten-Cache zurück.</li>
+                  <li><strong><code>stdio</code>-Regel &amp; HTTP-Sicherheit:</strong> Im <code>stdio</code>-Modus niemals nach <code>stdout</code> loggen (nur <code>console.error</code>). Für Remote-Hosting (<code>npm run start:http</code>) immer <code>MCP_BEARER_TOKEN</code> hinter HTTPS setzen.</li>
+                  <li><strong>Read-Only &amp; Urheberrecht:</strong> Keine unlizenzierten Bibel-Volltexte (Links führen zu Bible.com); Inhaltsrechte liegen bei Joyce Meyer Ministries.</li>
+                </ul>
+              </div>
+
               <div class="notice-box notice-box-warning">
                 <strong>Nutzungsbedingungen &amp; Urheberrecht der API:</strong>
                 Die Nutzung dieser schreibgeschützten API ist für nicht-kommerzielle Projekte unter Angabe der Originalquellen (<bdi dir="ltr">Joyce Meyer Ministries Deutschland</bdi> und Bibelverlage) frei. Es werden keine unlizenzierten Bibelvolltexte ausgeliefert, und Videos enthalten ausschließlich offizielle YouTube-Metadaten.
@@ -1722,16 +1742,16 @@ export function buildStaticSite(options = {}) {
     writeJson('/mcp/manifest.json', mcpManifest);
 
     const mcpStdioConfig = JSON.stringify(
-      { mcpServers: { joycemeyer: { command: 'node', args: ['/path/to/joycemeyer-mcp/src/transports/stdio.mjs'] } } },
+      { mcpServers: { 'joycemeyer-de': { command: 'node', args: ['/path/to/joycemeyer-de.github.io/mcp/src/transports/stdio.mjs'] } } },
       null,
       2
     );
     const mcpVsCodeConfig = JSON.stringify(
-      { servers: { joycemeyer: { command: 'node', args: ['/path/to/joycemeyer-mcp/src/transports/stdio.mjs'] } } },
+      { servers: { 'joycemeyer-de': { command: 'node', args: ['/path/to/joycemeyer-de.github.io/mcp/src/transports/stdio.mjs'] } } },
       null,
       2
     );
-    const mcpCodexConfig = `[mcp_servers.joycemeyer]\ncommand = "node"\nargs = ["/path/to/joycemeyer-mcp/src/transports/stdio.mjs"]`;
+    const mcpCodexConfig = `[mcp_servers.joycemeyer-de]\ncommand = "node"\nargs = ["/path/to/joycemeyer-de.github.io/mcp/src/transports/stdio.mjs"]`;
 
     const mcpClients = [
       { name: 'Google Antigravity', file: '~/.gemini/config/mcp_config.json', icon: 'antigravity', transport: 'stdio / HTTP' },
@@ -1811,6 +1831,16 @@ export function buildStaticSite(options = {}) {
               ${renderMcpBlock('Antigravity · Claude Code · Cursor · Gemini CLI', 'mcp_config.json / .mcp.json / .cursor/mcp.json / .gemini/settings.json', ['antigravity', 'claude', 'cursor', 'gemini'], mcpStdioConfig)}
               ${renderMcpBlock('VS Code & GitHub Copilot', '.vscode/mcp.json', 'vscode', mcpVsCodeConfig)}
               ${renderMcpBlock('OpenAI Codex CLI', '.codex/config.toml', 'openai', mcpCodexConfig)}
+
+              <div class="prose-card" style="margin-bottom:1.25rem;">
+                <h2 style="margin:0 0 0.75rem;font-size:1.1rem;">Wichtige Hinweise für Entwickler</h2>
+                <ul style="margin:0;padding-inline-start:1.25rem;display:grid;gap:0.45rem;color:var(--text-secondary);">
+                  <li><strong>Node.js &gt;= 22 &amp; Installation:</strong> Vor dem Start im Ordner <code>mcp/</code> einmal <code>npm install &amp;&amp; npm test</code> ausführen.</li>
+                  <li><strong>Local-first Datenquelle:</strong> Der Server liest zuerst lokal aus <code>dist/api/v1/*.json</code> (falls gebaut) und fällt sonst automatisch auf <code>https://joycemeyer-de.github.io/api/v1/</code> mit 5-Minuten-Cache zurück.</li>
+                  <li><strong><code>stdio</code>-Regel &amp; HTTP-Sicherheit:</strong> Im <code>stdio</code>-Modus niemals nach <code>stdout</code> loggen (nur <code>console.error</code>). Für Remote-Hosting (<code>npm run start:http</code>) immer <code>MCP_BEARER_TOKEN</code> hinter HTTPS setzen.</li>
+                  <li><strong>Read-Only &amp; Urheberrecht:</strong> Keine unlizenzierten Bibel-Volltexte (Links führen zu Bible.com); Inhaltsrechte liegen bei Joyce Meyer Ministries.</li>
+                </ul>
+              </div>
 
               <div class="notice-box notice-box-warning">
                 <strong>Hinweis zu GitHub Pages:</strong>
