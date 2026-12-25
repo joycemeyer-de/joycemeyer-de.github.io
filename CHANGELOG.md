@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-25
 
+- `a174df0` – feat(docs,api): add 14-language Batch & Parallel reference table to /api/ and /docs/
 - `5fea775` – feat(api): upgrade Batch & Parallel section on /api/ to match /docs/ cards and code block
 - `c2e16b3` – feat(docs): redesign /docs/ with quick-nav, cards, schema tables, and code blocks
 - `83589fe` – fix(ui): keep Docs modal badge on a single line
