@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-25
 
+- `64ce5f8` – feat(mcp): add static /mcp/ setup hub and /mcp/manifest.json
 - `0fbd260` – docs(mcp): add MCP_INTEGRATION.md plan and Phase 14 tasks
 - `ccfdafc` – docs(tasks): document parenthesis and punctuation normalization
 - `55f826c` – fix(text): normalize parentheses, guillemets, and punctuation spacing
