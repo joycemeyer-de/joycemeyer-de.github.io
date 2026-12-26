@@ -1402,7 +1402,7 @@ export function buildStaticSite(options = {}) {
 
                 </div>
 
-                <pre id="api-response-output" class="api-output-pre">Lädt...</pre>
+                <pre id="api-response-output" class="api-output-pre">Loading...</pre>
               </div>
 
               <div class="prose-card" style="margin-bottom:2rem;overflow-x:auto;">
