@@ -20,7 +20,8 @@ dist/  (Static HTML, CSS, JS, /data/*.json, /api/v1/*.json, sitemap.xml)
 - `scripts/sync/` — Live fetcher + cached archive adapter (`sourceAdapter.mjs`), `resourcesSync.mjs`, `bibleParser.mjs`, `categorizer.mjs`, `dailySelector.mjs`, `textNormalizer.mjs`.
 - `scripts/build/` — `templates.mjs`, `icons.mjs`, `shortLinks.mjs` (Base62 `/s/<code>/` + OG/Twitter cards), and `buildSite.mjs`.
 - `public/` — Static CSS, client-side JS (`app.js`, `search.js`, `apiExplorer.js`), and image assets.
-- `tests/` — End-to-end `node:test` suite (`pipeline.test.mjs`).
+- `mcp/` — Standalone 9-tool MCP server (`joycemeyer-de-mcp`: `stdio`, Vercel `api/mcp.mjs`, Cloudflare Workers `worker.mjs`, and PaaS `http.mjs` + `Procfile`).
+- `tests/` — End-to-end `node:test` suite (`pipeline.test.mjs`, `docsExamples.test.mjs`).
 
 ## Categorization, Bible Parsing & Series Tagging
 - **Weighted Categorizer (`scripts/sync/categorizer.mjs`):** Scores `title` (`+3`), `playlistTitle` (`+2`), and `description` (`+2`) or `body` (`+1`, no excerpt/body double-counting). Secondary tags use `Math.max(3, Math.min(6, topScore * 0.5))` for consistent multi-part series tagging.

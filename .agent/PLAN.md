@@ -15,5 +15,5 @@
 - `/bible/` with Translation Selector (`LUT2017`, `NLB`, `NGU2011`, `HFA`) and all 66 German Bible books.
 - `/resources/` hub with `/reading-plans/`, `/podcasts/`, `/ebooks/`, `/ratgeber/`, `/zeugnisse/`, and `/tv-schedule/`.
 - `/search/` with German umlaut/eszett-tolerant matching and live header autocomplete dropdown.
-- `/api/` Live API Explorer + `/api/v1/*.json` + OpenAPI 3.1 specification.
-- `/mcp/` static MCP Setup Hub + `/mcp/manifest.json` (see [MCP_INTEGRATION.md](./specs/MCP_INTEGRATION.md)) paired with standalone `mcp/` (`joycemeyer-de-mcp`, `stdio` + `Streamable HTTP`).
+- `/api/` Live API Explorer + `/api/v1/*.json` + OpenAPI 3.1 specification + `/docs/` 14-language Developer Docs.
+- `/mcp/` static MCP Setup Hub + `/mcp/manifest.json` (see [MCP_INTEGRATION.md](./specs/MCP_INTEGRATION.md)) paired with standalone `mcp/` (`joycemeyer-de-mcp`, `stdio`, Vercel, Cloudflare Workers, and Node.js/Container PaaS).
