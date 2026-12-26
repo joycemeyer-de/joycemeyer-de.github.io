@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-26
 
+- `7ed32df` – style(share): use stacked Share & ShortLink card layout across all viewports
 - `d8bd3d5` – style(share): split ShortLink and Share into two separate cards
 - `c86d5ab` – chore(ui): shorten official channels label to Offizielle Kanäle
 - `37da6e4` – style(share): restore 2.35rem/0.5rem icon sizing and only compact below 420px
