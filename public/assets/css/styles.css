@@ -2093,8 +2093,10 @@ main {
   }
 
   .hero-actions,
-  .source-actions {
+  .source-actions,
+  .share-actions-row {
     flex-direction: column;
+    align-items: stretch;
   }
 
   .hero-actions .btn,
@@ -2527,7 +2529,15 @@ main {
   color: var(--text-primary);
 }
 
+.share-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
 .share-shortlink-box {
+  flex: 1 1 auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
