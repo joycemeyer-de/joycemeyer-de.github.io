@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-26
 
+- `e350fd2` – style(search): move category tag to card-meta and make View button full-width
 - `c87a35d` – feat(ui): style all select dropdowns with themed custom select and inner scroll
 - `ea4ba2a` – style(search): move live-search scrollbar into inner wrapper like modals
 - `f0b7127` – style(mobile): widen mobile drawer to 352px and tighten live-search meta
