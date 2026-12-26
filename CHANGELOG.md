@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-26
 
+- `e54defa` – style(video): render yellow series badge on dedicated row below category tags
 - `38d6319` – style(search): place search input full-width above filter dropdowns on desktop
 - `0f11981` – style(ui): stack tablet card/verse buttons, place yellow series tag below categories, tighten dropdown font
 - `954e4bd` – style(cards): place category badge-neutral consistently on second row in card-meta
