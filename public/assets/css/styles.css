@@ -1074,8 +1074,8 @@ main {
 }
 
 .share-shortlink-box .btn {
-  flex: 1 1 136px;
-  min-width: 136px;
+  flex: 1 1 112px;
+  min-width: 112px;
   white-space: nowrap;
 }
 
@@ -2093,8 +2093,7 @@ main {
   }
 
   .hero-actions,
-  .source-actions,
-  .share-actions-row {
+  .source-actions {
     flex-direction: column;
     align-items: stretch;
   }
@@ -2187,6 +2186,11 @@ main {
 
   .header-inner {
     min-height: 62px;
+  }
+
+  .share-actions-row {
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .brand-link {
