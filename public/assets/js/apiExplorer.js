@@ -82,7 +82,7 @@
         };
         const preview =
           formatted.length > 28000
-            ? `${formatted.slice(0, 28000)}\n\n... [Vorschau gekürzt — für das vollständige JSON „JSON kopieren“ oder die direkte URL verwenden]`
+            ? `${formatted.slice(0, 28000)}\n\n... [Vorschau gekürzt - für das vollständige JSON „JSON kopieren“ oder die direkte URL verwenden]`
             : formatted;
         outputEl.innerHTML = highlightJson(preview);
         outputEl.scrollTop = 0;

@@ -212,6 +212,10 @@ test('German auto-correction normalizes punctuation, spaces, and legacy daß/mu�
     autoCorrectGermanText('Folge aus der Reihe „„Das Leben genießen“ – Podcast“'),
     'Folge aus der Reihe „Das Leben genießen“ – Podcast“'
   );
+  assert.equal(
+    autoCorrectGermanText('Gott hilft—auch heute noch'),
+    'Gott hilft - auch heute noch'
+  );
 });
 
 test('ShortLink security and deterministic Base62 generation', () => {

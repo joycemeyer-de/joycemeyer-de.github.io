@@ -360,7 +360,7 @@
           required_copyright_text:
             'Lutherbibel, revidiert 2017, © 2016 Deutsche Bibelgesellschaft, Stuttgart.',
           copyright_text_local:
-            'Lutherbibel 2017 — Volltext wird über offizielle Bible.com-Links geöffnet.',
+            'Lutherbibel 2017 - Volltext wird über offizielle Bible.com-Links geöffnet.',
         },
       ];
     }
@@ -748,7 +748,7 @@
             </div>
             <div>${paragraphs}</div>
             <div class="notice-box">
-              Originalquelle: Joyce Meyer Ministries Deutschland (joyce-meyer.de) — diese Website ist ein unabhängiges Archiv.
+              Originalquelle: Joyce Meyer Ministries Deutschland (joyce-meyer.de) - diese Website ist ein unabhängiges Archiv.
             </div>
           `,
           footerHtml: `
