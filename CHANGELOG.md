@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-26
 
+- `1916846` – chore(resources): use real book excerpts and remove boilerplate subtitles
 - `f4f38d7` – fix(ui,mobile): span full width for single-button .card-actions and prevent button text overflow
 - `69aced8` – feat(seo): add noindex, nofollow to 404.html and document in SEO spec
 - `d0d2ef9` – feat(seo): label DE hero badge as independent archive
