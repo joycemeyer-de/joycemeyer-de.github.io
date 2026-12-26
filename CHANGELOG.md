@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-26
 
+- `69aced8` – feat(seo): add noindex, nofollow to 404.html and document in SEO spec
 - `d0d2ef9` – feat(seo): label DE hero badge as independent archive
 
 ## [Commits] - 2026-12-25
