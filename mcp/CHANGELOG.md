@@ -4,6 +4,7 @@
 
 ## 2026-12-26
 
+- docs(mcp): add cloud platform table with official URLs to mcp/README (`b9c09f3`)
 - feat(mcp): add Cloudflare Workers WebStandard adapter, wrangler.toml, and docs (`5aba97e`)
 - docs: add Vercel and Cloud PaaS badges to README and mcp/README (`74fa267`)
 - feat(mcp): add Vercel serverless handler and PaaS HTTP deployment support (`284cc19`)
