@@ -36,8 +36,22 @@ npm test
 
 Der `mcp/`-Ordner kann für jedes Projekt getrennt ausgerollt werden:
 
+| Plattform | Offizielle Website | Adapter / Einstiegspunkt | Root Directory |
+| :--- | :--- | :--- | :--- |
+| **Vercel** | [vercel.com](https://vercel.com/) | `api/mcp.mjs` + `vercel.json` | `mcp` |
+| **Cloudflare Workers** | [workers.cloudflare.com](https://workers.cloudflare.com/) | `src/transports/worker.mjs` + `wrangler.toml` | `mcp` |
+| **Fly.io** | [fly.io](https://fly.io/) | `npm run start:http` (`src/transports/http.mjs`) | `mcp` |
+| **Render** | [render.com](https://render.com/) | `npm run start:http` (`Procfile`) | `mcp` |
+| **Railway** | [railway.com](https://railway.com/) | `npm run start:http` (`Procfile`) | `mcp` |
+| **Koyeb** | [koyeb.com](https://www.koyeb.com/) | `npm run start:http` (`Procfile`) | `mcp` |
+| **Northflank** | [northflank.com](https://northflank.com/) | `npm run start:http` (`src/transports/http.mjs`) | `mcp` |
+| **DigitalOcean App Platform** | [digitalocean.com](https://www.digitalocean.com/products/app-platform) | `npm run start:http` (`src/transports/http.mjs`) | `mcp` |
+| **Heroku** | [heroku.com](https://www.heroku.com/) | `npm run start:http` (`Procfile`) | `mcp` |
+| **Zeabur** | [zeabur.com](https://zeabur.com/) | `npm run start:http` (`src/transports/http.mjs`) | `mcp` |
+| **Back4App Containers** | [back4app.com](https://www.back4app.com/containers) | `npm run start:http` (`Procfile`) | `mcp` |
+
 - **Vercel (Hobby / Pro):** Repository importieren, **Root Directory** auf `mcp` setzen und deployen (`api/mcp.mjs` + `vercel.json` stellen `/mcp` und `/health` im zustandslosen Streamable-HTTP-Modus bereit). Optional `MCP_BEARER_TOKEN` als Umgebungsvariable setzen.
-- **Node.js- / Container-PaaS (Fly.io, Render, Railway, Koyeb, Northflank, DigitalOcean App Platform, Heroku, Zeabur, Back4App Containers):** **Root Directory** auf `mcp` setzen, Start-Command `npm run start:http` (oder `Procfile`) und Node.js `>= 22`. Der Server lauscht auf `0.0.0.0:$PORT` mit `/mcp` und `/health`.
+- **Node.js- / Container-PaaS:** **Root Directory** auf `mcp` setzen, Start-Command `npm run start:http` (oder `Procfile`) und Node.js `>= 22`. Der Server lauscht auf `0.0.0.0:$PORT` mit `/mcp` und `/health`.
 - **Cloudflare Workers:** Direkt einsatzbereit über `src/transports/worker.mjs` (`WebStandardStreamableHTTPServerTransport`) und `wrangler.toml` (`npx wrangler deploy` im Ordner `mcp/`). Optional `MCP_BEARER_TOKEN` per `wrangler secret put MCP_BEARER_TOKEN` setzen.
 
 ## Tools (9)
