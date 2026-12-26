@@ -350,7 +350,7 @@ export function buildStaticSite(options = {}) {
         <section class="hero-section">
           <div class="container hero-grid">
             <div>
-              <span class="badge badge-accent">${renderIcon('sparkles', 14)} Willkommen bei Joyce Meyer Deutsch</span>
+              <span class="badge badge-accent">${renderIcon('sparkles', 14)} Unabhängiges Archiv · Joyce Meyer Deutsch</span>
               <h1 class="hero-title"><span class="gradient-text">Tägliche Andachten, Videos</span> und biblische Ermutigung auf Deutsch</h1>
               <p class="hero-lead">${escapeHtml(siteConfig.siteDescription)}</p>
               <div class="hero-actions">
