@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-26
 
+- `dbbe4a3` – style(ui): shrink shortlink URL font-size and keep card action buttons single-line
 - `7ed32df` – style(share): use stacked Share & ShortLink card layout across all viewports
 - `d8bd3d5` – style(share): split ShortLink and Share into two separate cards
 - `c86d5ab` – chore(ui): shorten official channels label to Offizielle Kanäle
