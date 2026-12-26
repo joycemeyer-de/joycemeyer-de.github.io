@@ -174,7 +174,7 @@ export function seedReferenceData(db) {
     'Joyce Meyer Ministries Deutschland',
     'Official German devotionals and reading plans with source attribution',
     'approved',
-    'Originalquelle: Joyce Meyer Deutschland (joyce-meyer.de) — Verlinkung und Archivierung mit Quellenangabe.',
+    'Originalquelle: Joyce Meyer Deutschland (joyce-meyer.de) - Verlinkung und Archivierung mit Quellenangabe.',
     'https://www.joyce-meyer.de/',
     now,
     now

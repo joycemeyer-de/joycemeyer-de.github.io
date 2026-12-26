@@ -687,7 +687,7 @@ export function buildStaticSite(options = {}) {
                     <p style="margin:0.35rem 0 0.65rem;">
                       ${escapeHtml(item.copyright_notice_local || 'Originalquelle: Joyce Meyer Ministries Deutschland')}
                     </p>
-                    <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+                    <div class="source-actions">
                       ${item.devotional_url ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(item.devotional_url)}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} Auf joyce-meyer.de lesen</a>` : ''}
                       ${item.external_url ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(item.external_url)}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} ${isVideo ? 'Auf YouTube ansehen' : 'Originalquelle öffnen'}</a>` : ''}
                     </div>
