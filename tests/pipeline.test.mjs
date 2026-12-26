@@ -208,6 +208,10 @@ test('German auto-correction normalizes punctuation, spaces, and legacy daß/mu�
     autoCorrectGermanText('Joyce Meyer:\u00A0Glaube\u200B & Vertrauen'),
     'Joyce Meyer: Glaube & Vertrauen'
   );
+  assert.equal(
+    autoCorrectGermanText('Folge aus der Reihe „„Das Leben genießen“ – Podcast“'),
+    'Folge aus der Reihe „Das Leben genießen“ – Podcast“'
+  );
 });
 
 test('ShortLink security and deterministic Base62 generation', () => {

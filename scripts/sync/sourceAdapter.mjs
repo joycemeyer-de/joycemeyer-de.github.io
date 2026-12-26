@@ -191,7 +191,9 @@ export function cleanVideoDescription(rawDesc, fallbackTitle = '', meta = {}) {
     const categoryPart = categoryName ? ` zum Thema ${categoryName}` : '';
     const durationPart = durationText ? ` (${durationText} Min.)` : '';
     if (playlistTitle) {
-      return `Folge aus der Reihe „${playlistTitle}“ von Joyce Meyer Deutschland${categoryPart}${durationPart}.`;
+      const cleanSeries = autoCorrectGermanText(playlistTitle);
+      const formattedSeries = /^[„"«]/.test(cleanSeries) ? cleanSeries : `„${cleanSeries}“`;
+      return `Folge aus der Reihe ${formattedSeries} von Joyce Meyer Deutschland${categoryPart}${durationPart}.`;
     }
     if (isShort) {
       return `YouTube Short von Joyce Meyer Deutschland${categoryPart}${durationPart}.`;
