@@ -7,6 +7,7 @@
 [![Zod](https://img.shields.io/badge/ZOD-3.24-3E67B1?style=for-the-badge&logo=zod&logoColor=white)](#)
 [![Transports](https://img.shields.io/badge/TRANSPORTS-STDIO%20%7C%20HTTP-0078D4?style=for-the-badge)](#)
 [![Vercel](https://img.shields.io/badge/VERCEL-SERVERLESS-000000?style=for-the-badge&logo=vercel&logoColor=white)](#cloud-deployment-eigenst%C3%A4ndig)
+[![Cloudflare Workers](https://img.shields.io/badge/CLOUDFLARE%20WORKERS-READY-F38020?style=for-the-badge&logo=cloudflareworkers&logoColor=white)](#cloud-deployment-eigenst%C3%A4ndig)
 [![Fly.io](https://img.shields.io/badge/FLY.IO-READY-7B3FE4?style=for-the-badge&logo=flydotio&logoColor=white)](#cloud-deployment-eigenst%C3%A4ndig)
 [![Render](https://img.shields.io/badge/RENDER-READY-46E3B7?style=for-the-badge&logo=render&logoColor=black)](#cloud-deployment-eigenst%C3%A4ndig)
 [![Railway](https://img.shields.io/badge/RAILWAY-READY-0B0D0E?style=for-the-badge&logo=railway&logoColor=white)](#cloud-deployment-eigenst%C3%A4ndig)
@@ -37,7 +38,7 @@ Der `mcp/`-Ordner kann für jedes Projekt getrennt ausgerollt werden:
 
 - **Vercel (Hobby / Pro):** Repository importieren, **Root Directory** auf `mcp` setzen und deployen (`api/mcp.mjs` + `vercel.json` stellen `/mcp` und `/health` im zustandslosen Streamable-HTTP-Modus bereit). Optional `MCP_BEARER_TOKEN` als Umgebungsvariable setzen.
 - **Node.js- / Container-PaaS (Fly.io, Render, Railway, Koyeb, Northflank, DigitalOcean App Platform, Heroku, Zeabur, Back4App Containers):** **Root Directory** auf `mcp` setzen, Start-Command `npm run start:http` (oder `Procfile`) und Node.js `>= 22`. Der Server lauscht auf `0.0.0.0:$PORT` mit `/mcp` und `/health`.
-- **Cloudflare Workers:** Nutzt Web-Standard-`fetch()` statt `node:http` und bräuchte dafür einen eigenen `WebStandardStreamableHTTPServerTransport`-Adapter.
+- **Cloudflare Workers:** Direkt einsatzbereit über `src/transports/worker.mjs` (`WebStandardStreamableHTTPServerTransport`) und `wrangler.toml` (`npx wrangler deploy` im Ordner `mcp/`). Optional `MCP_BEARER_TOKEN` per `wrangler secret put MCP_BEARER_TOKEN` setzen.
 
 ## Tools (9)
 
