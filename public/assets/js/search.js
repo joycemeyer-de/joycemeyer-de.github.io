@@ -143,7 +143,7 @@
               <div class="card-meta">
                 <span class="badge">${escapeHtml(TYPE_LABELS[item.type] || item.type)}</span>
                 <span class="dual-date"><span>${escapeHtml(item.dateDisplay || item.date)}</span></span>
-                ${item.categoryNames.length ? `<span class="badge badge-neutral">${escapeHtml(item.categoryNames[0])}</span>` : ''}
+                ${item.categoryNames.length && item.categories?.length ? `<a class="badge badge-neutral" href="${escapeHtml(`${BASE_PATH}/categories/${encodeURIComponent(item.categories[0])}/`)}">${escapeHtml(item.categoryNames[0])}</a>` : item.categoryNames.length ? `<span class="badge badge-neutral">${escapeHtml(item.categoryNames[0])}</span>` : ''}
               </div>
               <h3 class="card-title"><a href="${escapeHtml(`${BASE_PATH}${item.url}`)}">${escapeHtml(item.title)}</a></h3>
               <p class="card-excerpt">${escapeHtml(item.description)}</p>
