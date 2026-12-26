@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-26
 
+- `df2d572` – ci: add 7-day automatic workflow run cleanup and update retention/docs
 - `37196b0` – fix(sync): prevent double German quotes on series and normalize em-dashes/entities
 - `125f1c3` – style(mobile): stack .card-actions and .verse-actions full-width with equal height
 - `565b045` – docs: polish PLAN.md, ARCHITECTURE.md, and PUBLIC_API.md formatting and MCP/docs refs
