@@ -1044,9 +1044,11 @@
 
         const searchAllUrl = `${BASE_PATH}/search/?q=${encodeURIComponent(raw)}`;
         dropdown.innerHTML = `
-          ${itemsHtml}
-          <div class="live-search-footer">
-            <a href="${escapeHtml(searchAllUrl)}">Alle Ergebnisse für „${escapeHtml(raw)}“ anzeigen (${matches.length} Treffer)</a>
+          <div class="live-search-dropdown-inner">
+            ${itemsHtml}
+            <div class="live-search-footer">
+              <a href="${escapeHtml(searchAllUrl)}">Alle Ergebnisse für „${escapeHtml(raw)}“ anzeigen (${matches.length} Treffer)</a>
+            </div>
           </div>
         `;
         activeIdx = -1;
