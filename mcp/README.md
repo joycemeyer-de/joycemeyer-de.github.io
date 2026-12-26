@@ -6,6 +6,13 @@
 [![JavaScript](https://img.shields.io/badge/JAVASCRIPT-ESM-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](#)
 [![Zod](https://img.shields.io/badge/ZOD-3.24-3E67B1?style=for-the-badge&logo=zod&logoColor=white)](#)
 [![Transports](https://img.shields.io/badge/TRANSPORTS-STDIO%20%7C%20HTTP-0078D4?style=for-the-badge)](#)
+[![Vercel](https://img.shields.io/badge/VERCEL-SERVERLESS-000000?style=for-the-badge&logo=vercel&logoColor=white)](#cloud-deployment-eigenst%C3%A4ndig)
+[![Fly.io](https://img.shields.io/badge/FLY.IO-READY-7B3FE4?style=for-the-badge&logo=flydotio&logoColor=white)](#cloud-deployment-eigenst%C3%A4ndig)
+[![Render](https://img.shields.io/badge/RENDER-READY-46E3B7?style=for-the-badge&logo=render&logoColor=black)](#cloud-deployment-eigenst%C3%A4ndig)
+[![Railway](https://img.shields.io/badge/RAILWAY-READY-0B0D0E?style=for-the-badge&logo=railway&logoColor=white)](#cloud-deployment-eigenst%C3%A4ndig)
+[![DigitalOcean](https://img.shields.io/badge/DIGITALOCEAN-READY-0080FF?style=for-the-badge&logo=digitalocean&logoColor=white)](#cloud-deployment-eigenst%C3%A4ndig)
+[![Heroku](https://img.shields.io/badge/HEROKU-PROCFILE-430098?style=for-the-badge&logo=heroku&logoColor=white)](#cloud-deployment-eigenst%C3%A4ndig)
+[![Cloud PaaS](https://img.shields.io/badge/KOYEB%20%7C%20NORTHFLANK%20%7C%20ZEABUR%20%7C%20BACK4APP-HTTP-0EA5E9?style=for-the-badge)](#cloud-deployment-eigenst%C3%A4ndig)
 
 Eigenständiger **Model Context Protocol (MCP)**-Server für **Joyce Meyer Deutsch** (`https://joycemeyer-de.github.io`).
 
