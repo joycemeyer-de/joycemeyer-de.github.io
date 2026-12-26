@@ -111,4 +111,3 @@ All engineering, architecture, database, copyright, testing, and deployment docs
 | [`.agent/ops/AUTOMATION.md`](./.agent/ops/AUTOMATION.md) | Sync pipeline &amp; GitHub Actions workflows |
 | [`.agent/ops/TESTING.md`](./.agent/ops/TESTING.md) | Automated (`10/10` site + `4/4` MCP) &amp; manual QA guide |
 | [`.agent/ops/DEPLOYMENT.md`](./.agent/ops/DEPLOYMENT.md) | GitHub Pages &amp; standalone MCP cloud deployment |
-- [`.agent/ops/DEPLOYMENT.md`](./.agent/ops/DEPLOYMENT.md) — GitHub Pages & Deployment setup
