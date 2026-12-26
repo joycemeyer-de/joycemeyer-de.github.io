@@ -31,6 +31,14 @@ function cleanText(raw) {
     .trim();
 }
 
+function summarizeExcerpt(html, maxLen = 135) {
+  const text = cleanText(html);
+  if (!text) return '';
+  if (text.length <= maxLen) return text;
+  const sliced = text.slice(0, maxLen).replace(/\s+\S*$/, '').trim();
+  return sliced ? `${sliced}…` : `${text.slice(0, maxLen - 1).trim()}…`;
+}
+
 async function fetchText(url, timeoutMs = 12000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -128,7 +136,7 @@ export async function syncDeResources(cachePath = CACHE_PATH) {
       next.readingPlans = items.map((item) => ({
         title: cleanText(item.title?.rendered || ''),
         url: item.link || RESOURCE_SOURCES.officialSite,
-        subtitle: cleanText(item.excerpt?.rendered || '') || 'Offizieller Leseplan auf joyce-meyer.de',
+        subtitle: summarizeExcerpt(item.excerpt?.rendered || ''),
       }));
       status.readingPlans = `live (${next.readingPlans.length})`;
     }
@@ -204,7 +212,7 @@ export async function syncDeResources(cachePath = CACHE_PATH) {
       next.ebooks = products.map((p) => ({
         title: cleanText(p.title),
         url: `https://shop.joyce-meyer.de/products/${p.handle}`,
-        subtitle: 'Offizielles Buch im Joyce Meyer Shop (shop.joyce-meyer.de)',
+        subtitle: summarizeExcerpt(p.body_html),
       }));
       status.ebooks = `live (${next.ebooks.length})`;
     }
