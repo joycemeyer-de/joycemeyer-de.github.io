@@ -982,7 +982,6 @@ export function buildStaticSite(options = {}) {
                           <span class="badge">Offizielle Quelle</span>
                         </div>
                         <h2 class="card-title">${escapeHtml(r.title)}</h2>
-                        ${r.subtitle ? `<p class="card-excerpt">${escapeHtml(r.subtitle)}</p>` : ''}
                         <div class="card-actions">
                           <a class="btn btn-primary btn-sm" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} Auf joyce-meyer.de öffnen</a>
                         </div>
