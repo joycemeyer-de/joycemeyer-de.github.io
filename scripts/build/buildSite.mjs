@@ -666,9 +666,9 @@ export function buildStaticSite(options = {}) {
                   ${
                     isVideo
                       ? `
-                    <section class="share-bar" aria-label="Offizielle Kanäle von Joyce Meyer Deutschland">
+                    <section class="share-bar" aria-label="Offizielle Kanäle">
                       <div class="share-bar-header">
-                        <span class="share-bar-label">${renderIcon('globe', 16)} <span>Offizielle Kanäle von Joyce Meyer Deutschland</span></span>
+                        <span class="share-bar-label">${renderIcon('globe', 16)} <span>Offizielle Kanäle</span></span>
                       </div>
                       <div class="share-buttons">
                         <a class="share-btn" href="${escapeHtml(siteConfig.officialSiteUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Offizielle Website (joyce-meyer.de)" title="Offizielle Website (joyce-meyer.de)">${renderIcon('globe', 18)}</a>
