@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-26
 
+- `7b0c5eb` – style(mobile): make copy and share buttons icon-only beside social icons
 - `399e93c` – style(tablet): keep share actions and social icons in single row on iPad mini
 - `a83f562` – style(share): place social icons beside action buttons on desktop
 - `dbbe4a3` – style(ui): shrink shortlink URL font-size and keep card action buttons single-line
