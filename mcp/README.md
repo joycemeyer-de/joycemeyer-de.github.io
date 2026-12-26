@@ -22,7 +22,15 @@ npm test
 - **Lokal (`stdio`):** `node src/transports/stdio.mjs`
   Funktioniert direkt mit Google Antigravity, Claude Code, VS Code & GitHub Copilot, Cursor, Gemini CLI, OpenAI Codex CLI, OpenCode und T3 Code.
 - **Remote (`Streamable HTTP`):** `npm run start:http`
-  Läuft auf `http://127.0.0.1:8787/mcp` (für Remote-Hosting hinter HTTPS `PORT` und `MCP_BEARER_TOKEN` setzen, z. B. für ChatGPT / Claude Web).
+  Läuft auf `http://0.0.0.0:8787/mcp` (Health-Check unter `/health`, CORS aktiv; optional `PORT`, `HOST` und `MCP_BEARER_TOKEN` setzen).
+
+## Cloud-Deployment (eigenständig)
+
+Der `mcp/`-Ordner kann für jedes Projekt getrennt ausgerollt werden:
+
+- **Vercel (Hobby / Pro):** Repository importieren, **Root Directory** auf `mcp` setzen und deployen (`api/mcp.mjs` + `vercel.json` stellen `/mcp` und `/health` im zustandslosen Streamable-HTTP-Modus bereit). Optional `MCP_BEARER_TOKEN` als Umgebungsvariable setzen.
+- **Node.js- / Container-PaaS (Fly.io, Render, Railway, Koyeb, Northflank, DigitalOcean App Platform, Heroku, Zeabur, Back4App Containers):** **Root Directory** auf `mcp` setzen, Start-Command `npm run start:http` (oder `Procfile`) und Node.js `>= 22`. Der Server lauscht auf `0.0.0.0:$PORT` mit `/mcp` und `/health`.
+- **Cloudflare Workers:** Nutzt Web-Standard-`fetch()` statt `node:http` und bräuchte dafür einen eigenen `WebStandardStreamableHTTPServerTransport`-Adapter.
 
 ## Tools (9)
 
