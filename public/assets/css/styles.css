@@ -2101,8 +2101,7 @@ main {
   }
 
   .card-actions,
-  .verse-actions,
-  .share-cards-grid {
+  .verse-actions {
     grid-template-columns: 1fr;
   }
 
@@ -2213,8 +2212,7 @@ main {
   }
 
   .card-actions,
-  .verse-actions,
-  .share-cards-grid {
+  .verse-actions {
     grid-template-columns: 1fr;
   }
 
@@ -2499,17 +2497,6 @@ main {
    ShortLink & Social Media Share Bar
    ========================================================================== */
 
-.share-cards-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.9rem;
-  margin-block: 1.5rem;
-}
-
-.share-cards-grid > .share-bar {
-  margin-block: 0;
-}
-
 .share-bar {
   margin-block: 1.5rem;
   padding: 1.1rem 1.25rem;
@@ -2523,9 +2510,8 @@ main {
 
 .share-bar-header {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: stretch;
   gap: 0.75rem;
 }
 
