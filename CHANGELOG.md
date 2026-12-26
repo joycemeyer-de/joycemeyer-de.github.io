@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-26
 
+- `284cc19` – feat(mcp): add Vercel serverless handler and PaaS HTTP deployment support
 - `8f97eda` – chore(resources): omit subtitles from resource cards
 - `1916846` – chore(resources): use real book excerpts and remove boilerplate subtitles
 - `f4f38d7` – fix(ui,mobile): span full width for single-button .card-actions and prevent button text overflow
