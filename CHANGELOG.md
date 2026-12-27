@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-27
 
+- `4d6e6d3` – Merge pull request #8 from joycemeyer-de/fix/youtube-player-date
+- `0ee3689` – feat(sync): use YouTube player JSON API for exact publishDate
 - `8c3439e` – Merge pull request #7 from joycemeyer-de/fix/youtube-exact-dates
 - `bbe1d75` – fix(sync): fetch exact YouTube publishDate instead of placeholder dates
 - `9c327ab` – Merge pull request #6 from joycemeyer-de/docs/update-tap-highlight-md
