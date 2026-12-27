@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-27
 
+- `90bb1f7` – fix(votd): bypass Jina cache, verify Bible.com date, and unify fallback pool across FA/DE/EN
 - `5934f24` – style(mobile,tablet): refine toast text size and safe-area bottom spacing
 
 ## [Commits] - 2026-12-26
