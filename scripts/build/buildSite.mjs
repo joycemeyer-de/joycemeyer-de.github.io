@@ -688,8 +688,8 @@ export function buildStaticSite(options = {}) {
                       ${escapeHtml(item.copyright_notice_local || 'Originalquelle: Joyce Meyer Ministries Deutschland')}
                     </p>
                     <div class="source-actions">
-                      ${item.devotional_url ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(item.devotional_url)}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} Auf joyce-meyer.de lesen</a>` : ''}
-                      ${item.external_url ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(item.external_url)}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} ${isVideo ? 'Auf YouTube ansehen' : 'Originalquelle öffnen'}</a>` : ''}
+                      ${item.devotional_url && item.devotional_url.trim() !== (item.external_url || '').trim() ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(item.devotional_url)}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} Auf joyce-meyer.de lesen</a>` : ''}
+                      ${item.external_url ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(item.external_url)}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} ${isVideo ? 'Auf YouTube ansehen' : 'Originalquelle öffnen'}</a>` : item.devotional_url ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(item.devotional_url)}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} Originalquelle öffnen</a>` : ''}
                     </div>
                   </div>
                 </article>
