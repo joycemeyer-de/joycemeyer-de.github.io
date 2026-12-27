@@ -1795,10 +1795,10 @@ export function buildStaticSite(options = {}) {
         bodyHtml: `
           <section class="section">
             <div class="container prose-container">
-              <div class="empty-state">
-                <h1 style="margin:0 0 0.6rem;font-size:2rem;">404 - Seite nicht gefunden</h1>
-                <p style="margin:0 0 1.25rem;">Die angeforderte Adresse wurde möglicherweise verschoben oder existiert nicht mehr.</p>
-                <div style="display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;">
+              <div class="empty-state error-404-state">
+                <h1 class="error-404-title">404 - Seite nicht gefunden</h1>
+                <p class="error-404-desc">Die angeforderte Adresse wurde möglicherweise verschoben oder existiert nicht mehr.</p>
+                <div class="error-404-actions">
                   <a class="btn btn-primary" href="${withBase(basePath, '/')}">Zur Startseite</a>
                   <a class="btn btn-secondary" href="${withBase(basePath, '/search/')}">Website durchsuchen</a>
                 </div>
