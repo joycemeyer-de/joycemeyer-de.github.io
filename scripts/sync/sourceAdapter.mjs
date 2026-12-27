@@ -438,6 +438,27 @@ export async function fetchLiveGermanSources(archiveDir) {
 
   const fetchYouTubePublishDate = async (videoId) => {
     try {
+      const res = await fetch('https://www.youtube.com/youtubei/v1/player?prettyPrint=false', {
+        method: 'POST',
+        signal: AbortSignal.timeout(10000),
+        headers: {
+          'Content-Type': 'application/json',
+          'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+        },
+        body: JSON.stringify({
+          context: { client: { clientName: 'WEB', clientVersion: '2.20241201.00.00' } },
+          videoId,
+        }),
+      });
+      if (res.ok) {
+        const json = await res.json();
+        const pd = json?.microformat?.playerMicroformatRenderer?.publishDate;
+        if (typeof pd === 'string' && /^\d{4}-\d{2}-\d{2}/.test(pd)) return pd.slice(0, 10);
+      }
+    } catch {
+      // Fall back to watch HTML
+    }
+    try {
       const html = await fetchText(`https://www.youtube.com/watch?v=${videoId}`);
       const m =
         html.match(/"publishDate":"(\d{4}-\d{2}-\d{2})/) ||
