@@ -434,16 +434,33 @@ export async function fetchLiveGermanSources(archiveDir) {
     // Keep cached videos
   }
 
+  const LEGACY_PLACEHOLDER_DATES = new Set(['2026-11-15', '2026-12-01', '2026-01-01', '']);
+
+  const fetchYouTubePublishDate = async (videoId) => {
+    try {
+      const html = await fetchText(`https://www.youtube.com/watch?v=${videoId}`);
+      const m =
+        html.match(/"publishDate":"(\d{4}-\d{2}-\d{2})/) ||
+        html.match(/itemprop="datePublished"\s+content="(\d{4}-\d{2}-\d{2})/) ||
+        html.match(/"uploadDate":"(\d{4}-\d{2}-\d{2})/);
+      return m ? m[1] : null;
+    } catch {
+      return null;
+    }
+  };
+
   // 4. Official German YouTube /videos, /shorts, and top /playlists via ytInitialData
   const addYtItem = (item, fallbackDate = '2026-12-01') => {
     const prev = videosById.get(item.videoId) || {};
     const isShort = item.kind === 'Short' || /#shorts?/i.test(item.title);
+    const keepDate = prev.publishDate && !LEGACY_PLACEHOLDER_DATES.has(prev.publishDate) ? prev.publishDate : '';
     videosById.set(item.videoId, {
       ...prev,
       videoId: item.videoId,
       kind: isShort ? 'Short' : 'Video',
       title: prev.title || item.title,
-      publishDate: prev.publishDate || fallbackDate,
+      publishDate: keepDate,
+      _fallbackDate: fallbackDate,
       lengthSeconds: prev.lengthSeconds || resolveDurationSeconds(0, item.dur),
       lengthText: prev.lengthText || item.dur || '',
       viewCount: prev.viewCount || 0,
@@ -487,6 +504,25 @@ export async function fetchLiveGermanSources(archiveDir) {
     }
   } catch {
     // Ignore playlists error
+  }
+
+  // 5. Resolve exact YouTube publishDate for any video missing a real date (or carrying legacy placeholders)
+  const needsExactDate = Array.from(videosById.values()).filter(
+    (v) => !v.publishDate || LEGACY_PLACEHOLDER_DATES.has(v.publishDate)
+  );
+  const CONCURRENCY = 12;
+  for (let i = 0; i < needsExactDate.length; i += CONCURRENCY) {
+    const batch = needsExactDate.slice(i, i + CONCURRENCY);
+    await Promise.all(
+      batch.map(async (v) => {
+        const exact = await fetchYouTubePublishDate(v.videoId);
+        v.publishDate = exact || v.publishDate || v._fallbackDate || '2026-12-01';
+        delete v._fallbackDate;
+      })
+    );
+  }
+  for (const v of videosById.values()) {
+    delete v._fallbackDate;
   }
 
   const postsList = Array.from(postsById.values()).sort((a, b) => b.date.localeCompare(a.date));
