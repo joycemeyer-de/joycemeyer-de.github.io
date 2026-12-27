@@ -10,3 +10,13 @@
   - Unified accessible modal (`site-modal-backdrop`) with `Escape` closing, focus trapping, and instant YouTube iframe teardown.
   - Two-Click YouTube privacy wall (`youtube-nocookie.com`) and GDPR Cookie Consent Banner (`jmde_cookie_consent_v1`).
   - Header (`max-width: min(1400px, 100%)`, desktop nav `>= 1280px`, inline search `>= 1500px`), Mobile/Tablet Drawer with desktop-style `.mobile-search-form` + live autocomplete, footer `DE` / `EN` / `FA` language switcher, official channel buttons on video pages, `dvh` mobile-safe modal scrolling, and unified thin custom scrollbars.
+
+## Responsive CSS Rules (Desktop / Tablet / Mobile)
+- **Desktop (`>= 1280px`):** Full horizontal nav (`>= 1280px`; inline header search `>= 1500px`), 2-column `.card-actions` / `.verse-actions` (`white-space: nowrap; font-size: 0.78rem`), `.share-actions-row` single-row (`Copy` + `Share` + 7 social/QR icons), and `.cookie-toast` `max-width: min(560px, calc(100vw - 3rem))`.
+- **Landscape Tablet (`<= 1279px`):** Hamburger drawer active; `.cookie-toast` uses compact padding (`0.68rem 0.95rem`), `font-size: 0.8rem`, and `env(safe-area-inset-bottom)` offset.
+- **Portrait Tablet (`<= 960px`):** `.hero-actions`, `.source-actions`, `.card-actions`, and `.verse-actions` stack 1-column with full-width buttons (`min-height: 44px`); `.filter-bar` uses a 2-column grid (`.search-input-wrap` full-width); `.share-actions-row` stays single-row on iPad mini (`641px–960px`); `.cookie-toast` caps at `max-width: min(520px, calc(100vw - 2rem))`.
+- **Mobile (`<= 640px`):** `.filter-bar` stacks 1-column; `.share-actions-row` sets `display: contents` on direct `.share-shortlink-box` and `.share-buttons` children with `justify-content: space-between` so icon-only `Copy` & `Share` (`.share-btn-label { display: none; }`, `min-height: 0`) + 7 social/QR buttons form one equal-spaced row of circles (`clamp(1.72rem, 7.4vw, 2.3rem)`); `.share-short-url` scales via `clamp(0.66rem, 2.85vw, 0.88rem)`; `.cookie-toast` spans full width (`0.73rem` text).
+- **Cascade & Typography Rules:**
+  - Always place `@media (max-width: 640px)` share overrides *after* base `.share-*` rules so base styles never override mobile rules.
+  - Always set `font-family: inherit` on interactive `<button>` classes (`.page-link`, `.btn`) so they match `<a>` typography (`Inter`).
+  - Keep `.share-bar > .share-buttons` (Official Channels) horizontal on all viewports (`display: contents` is scoped strictly to `.share-actions-row > ...`).
