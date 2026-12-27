@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-27
 
+- `b3a8270` – Merge pull request #3 from joycemeyer-de/docs/update-agent-md
+- `27cca5a` – docs(.agent): document CI db:migrate/sync step and mobile pagination rule
 - `fae0dcd` – Merge pull request #2 from joycemeyer-de/fix/ci-db-migrate
 - `ac4d79d` – fix(ci): run db:migrate and sync before build in pull_request CI
 - `028f45f` – Merge pull request #1 from joycemeyer-de/fix/mobile-pagination-wrap
