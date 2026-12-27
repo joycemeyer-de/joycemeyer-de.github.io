@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-27
 
+- `3ffdd82` – Merge pull request #4 from joycemeyer-de/fix/dedupe-source-buttons
+- `abe2a43` – fix(ui): deduplicate source action button when devotional and external URLs match
 - `b3a8270` – Merge pull request #3 from joycemeyer-de/docs/update-agent-md
 - `27cca5a` – docs(.agent): document CI db:migrate/sync step and mobile pagination rule
 - `fae0dcd` – Merge pull request #2 from joycemeyer-de/fix/ci-db-migrate
