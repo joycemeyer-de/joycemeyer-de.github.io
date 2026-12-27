@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-27
 
+- `b900470` – style(pagination): inherit font-family and pointer cursor on .page-link buttons
 - `5cb4b6c` – feat(search): match static pagination with sliding window and prev/next buttons
 - `855dbae` – docs(.agent): document 3-tier VOTD scraping, 00:00 fallback parity, and MCP timezone
 - `7e8e4df` – fix(votd): prefer date near Verse of the Day in full HTML parsing
