@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-27
 
+- `37da85e` – fix(mcp): use Europe/Berlin date instead of UTC in get_daily_verse_and_inspiration
 - `49c3561` – feat(votd): add full HTML web-scraping layer before markdown fallback
 - `90bb1f7` – fix(votd): bypass Jina cache, verify Bible.com date, and unify fallback pool across FA/DE/EN
 - `5934f24` – style(mobile,tablet): refine toast text size and safe-area bottom spacing

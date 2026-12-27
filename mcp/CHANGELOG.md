@@ -2,6 +2,10 @@
 
 > Automatically updated from Git commits touching `mcp/` via `.github/workflows/auto-changelog.yml`.
 
+## 2026-12-27
+
+- fix(mcp): use Europe/Berlin date instead of UTC in get_daily_verse_and_inspiration (`37da85e`)
+
 ## 2026-12-26
 
 - docs: polish README and mcp/README layout, tables, and quick navigation (`d88c7ea`)
