@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-27
 
+- `b00a171` – Merge pull request #9 from joycemeyer-de/fix/responsive-404
+- `0e18213` – fix(ui): make 404 page responsive across mobile, tablet, and desktop
 - `4d6e6d3` – Merge pull request #8 from joycemeyer-de/fix/youtube-player-date
 - `0ee3689` – feat(sync): use YouTube player JSON API for exact publishDate
 - `8c3439e` – Merge pull request #7 from joycemeyer-de/fix/youtube-exact-dates
