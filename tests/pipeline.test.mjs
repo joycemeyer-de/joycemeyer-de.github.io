@@ -216,6 +216,10 @@ test('German auto-correction normalizes punctuation, spaces, and legacy daß/mu�
     autoCorrectGermanText('Gott hilft—auch heute noch'),
     'Gott hilft - auch heute noch'
   );
+  assert.equal(
+    autoCorrectGermanText('1.vJohannes 4,16: ausreichten.Abram und kannst!Fürchte sowie vgl.Philipper'),
+    '1. Johannes 4,16: ausreichten. Abram und kannst! Fürchte sowie vgl. Philipper'
+  );
 });
 
 test('ShortLink security and deterministic Base62 generation', () => {
