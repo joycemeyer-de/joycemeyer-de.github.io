@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-28
 
+- `a9ff2ab` – Merge pull request #19 from joycemeyer-de/docs/update-mcp-zod-badge
+- `d70325e` – docs(mcp): update Zod badge to 4.6.7
 - `edc6144` – Merge pull request #18 from joycemeyer-de/fix/security-and-code-hardening
 - `c5170d0` – security: harden URL sanitization, MCP auth/error handling, previewServer, and zod
 - `de58f44` – Merge pull request #16 from joycemeyer-de/docs/add-locale-autocorrect-rule
