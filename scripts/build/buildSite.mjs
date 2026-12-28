@@ -400,7 +400,7 @@ export function buildStaticSite(options = {}) {
                   <h2 style="margin:0;font-size:1.25rem;">
                     <a data-daily-title href="${escapeHtml(contentUrl(basePath, todayHighlight))}" style="color:var(--text-primary);">${escapeHtml(todayHighlight.title)}</a>
                   </h2>
-                  <p data-daily-excerpt style="margin:0;color:var(--text-secondary);">${escapeHtml(todayHighlight.description)}</p>
+                  <p class="text-justify" data-daily-excerpt style="margin:0;color:var(--text-secondary);">${escapeHtml(todayHighlight.description)}</p>
                   <div style="margin-top:auto;">
                     <a data-daily-cta class="btn btn-primary btn-sm" href="${escapeHtml(contentUrl(basePath, todayHighlight))}">${renderIcon('sparkles', 15)} Heutigen Impuls lesen</a>
                   </div>
@@ -660,7 +660,7 @@ export function buildStaticSite(options = {}) {
                       ? `<div class="yt-embed-box" data-yt-embed="${escapeHtml(item.youtube_video_id)}" data-yt-title="${escapeHtml(item.title)}" style="margin-bottom:1.35rem;"></div>`
                       : ''
                   }
-                  <div class="prose-body">
+                  <div class="prose-body text-justify">
                     ${item.body_html || `<p>${escapeHtml(item.description)}</p>`}
                   </div>
                   ${
@@ -1779,7 +1779,7 @@ export function buildStaticSite(options = {}) {
           title: p.title,
           canonicalPath: p.route,
           activeNav: p.nav,
-          bodyHtml: `<section class="section"><div class="container prose-container"><article class="prose-card prose-body">${p.body}</article></div></section>`,
+          bodyHtml: `<section class="section"><div class="container prose-container"><article class="prose-card prose-body text-justify">${p.body}</article></div></section>`,
         })
       );
     }
