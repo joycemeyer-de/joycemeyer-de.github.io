@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-28
 
+- `04530a9` – Merge pull request #15 from joycemeyer-de/fix/de-autocorrect-spacing
+- `cf25281` – fix(i18n): fix missing spaces after punctuation and 1.vJohannes typo
 - `053e8d7` – Merge pull request #13 from joycemeyer-de/feat/css-text-justify
 - `0f0a932` – feat(ui): add reusable .text-justify class for prose and daily spotlight
 - `ae07745` – Merge pull request #11 from joycemeyer-de/docs/update-votd-and-sync-docs
