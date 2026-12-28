@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-28
 
+- `de58f44` – Merge pull request #16 from joycemeyer-de/docs/add-locale-autocorrect-rule
+- `4033bc2` – docs(agent): add DE-specific content locale and autocorrect rules
 - `04530a9` – Merge pull request #15 from joycemeyer-de/fix/de-autocorrect-spacing
 - `cf25281` – fix(i18n): fix missing spaces after punctuation and 1.vJohannes typo
 - `053e8d7` – Merge pull request #13 from joycemeyer-de/feat/css-text-justify
