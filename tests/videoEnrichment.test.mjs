@@ -44,3 +44,13 @@ test('loadVideoEnrichmentMap reads de_video_enrichment.json when ENRICHMENT_SOUR
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+import { extractBibleReferences } from '../scripts/sync/bibleParser.mjs';
+
+test('extractBibleReferences parses German multi-verse dot lists (e.g. Johannes 17,11.14-16)', () => {
+  const refs = extractBibleReferences('vgl. Johannes 17,11.14-16 und Sprüche 11,1.');
+  assert.deepEqual(
+    refs.map((r) => r.displayLocal),
+    ['Johannes 17,11', 'Johannes 17,14-16', 'Sprüche 11,1']
+  );
+});

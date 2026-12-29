@@ -18,9 +18,9 @@ function escapeRegex(str) {
 }
 
 const BOOK_PATTERN = ALIAS_ENTRIES.map((e) => escapeRegex(e.alias)).join('|');
-// Matches German ("Johannes 3,16", "Psalm 68,6-7"), colon ("Philipper 4:6-7"), and chapter-only ("1. Korinther 12") citations
+// Matches German ("Johannes 3,16", "Psalm 68,6-7", "Johannes 17,11.14-16"), colon ("Philipper 4:6-7"), and chapter-only ("1. Korinther 12") citations
 const REFERENCE_REGEX = new RegExp(
-  `\\b(${BOOK_PATTERN})\\.?\\s+(\\d{1,3})(?:\\s*[,:]\\s*(\\d{1,3})(?:\\s*[-–—]\\s*(\\d{1,3}))?)?(?![\\d:/])(?!,\\d)`,
+  `\\b(${BOOK_PATTERN})\\.?\\s+(\\d{1,3})(?:\\s*[,:]\\s*(\\d{1,3}(?:\\s*[-–—]\\s*\\d{1,3})?(?:\\s*\\.\\s*\\d{1,3}(?:\\s*[-–—]\\s*\\d{1,3})?)*))?(?![\\d:/])(?!,\\d)`,
   'gi'
 );
 
@@ -68,47 +68,57 @@ export function extractBibleReferences(text) {
   REFERENCE_REGEX.lastIndex = 0;
 
   while ((match = REFERENCE_REGEX.exec(input)) !== null) {
-    const [, matchedAlias, rawChapter, rawVerseStart, rawVerseEnd] = match;
+    const [, matchedAlias, rawChapter, rawVerseList] = match;
     const book = ALIAS_MAP.get(matchedAlias.toLowerCase());
     if (!book) continue;
 
     const chapter = Number(rawChapter);
-    const verseStart = rawVerseStart ? Number(rawVerseStart) : null;
-    let verseEnd = rawVerseEnd ? Number(rawVerseEnd) : null;
-
     if (chapter < 1 || chapter > book.chapters) {
       continue;
     }
-    if (verseStart !== null && (verseStart < 1 || verseStart > 176)) {
-      continue;
-    }
-    if (verseEnd !== null && (verseStart === null || verseEnd <= verseStart || verseEnd > 176)) {
-      verseEnd = null;
-    }
 
-    const passagePath =
-      verseStart === null
-        ? `${book.usfm}.${chapter}`
-        : verseEnd
-          ? `${book.usfm}.${chapter}.${verseStart}-${verseEnd}`
-          : `${book.usfm}.${chapter}.${verseStart}`;
-    const refKey = passagePath;
+    const segments = rawVerseList
+      ? rawVerseList.split(/\s*\.\s*/).filter(Boolean)
+      : [null];
 
-    if (!results.has(refKey)) {
-      const displayLocal =
+    for (const seg of segments) {
+      let verseStart = null;
+      let verseEnd = null;
+      if (seg !== null) {
+        const rangeMatch = seg.match(/^(\d{1,3})(?:\s*[-–—]\s*(\d{1,3}))?$/);
+        if (!rangeMatch) continue;
+        verseStart = Number(rangeMatch[1]);
+        verseEnd = rangeMatch[2] ? Number(rangeMatch[2]) : null;
+        if (verseStart < 1 || verseStart > 176) continue;
+        if (verseEnd !== null && (verseEnd <= verseStart || verseEnd > 176)) {
+          verseEnd = null;
+        }
+      }
+
+      const passagePath =
         verseStart === null
-          ? `${book.nameLocal} ${chapter}`
-          : `${book.nameLocal} ${chapter},${verseEnd ? `${verseStart}-${verseEnd}` : verseStart}`;
-      results.set(refKey, {
-        refKey,
-        bookCode: book.usfm,
-        bookNameLocal: book.nameLocal,
-        chapter,
-        verseStart,
-        verseEnd,
-        displayLocal,
-        bibleComPath: passagePath,
-      });
+          ? `${book.usfm}.${chapter}`
+          : verseEnd
+            ? `${book.usfm}.${chapter}.${verseStart}-${verseEnd}`
+            : `${book.usfm}.${chapter}.${verseStart}`;
+      const refKey = passagePath;
+
+      if (!results.has(refKey)) {
+        const displayLocal =
+          verseStart === null
+            ? `${book.nameLocal} ${chapter}`
+            : `${book.nameLocal} ${chapter},${verseEnd ? `${verseStart}-${verseEnd}` : verseStart}`;
+        results.set(refKey, {
+          refKey,
+          bookCode: book.usfm,
+          bookNameLocal: book.nameLocal,
+          chapter,
+          verseStart,
+          verseEnd,
+          displayLocal,
+          bibleComPath: passagePath,
+        });
+      }
     }
   }
 
