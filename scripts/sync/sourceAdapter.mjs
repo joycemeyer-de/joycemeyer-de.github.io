@@ -905,7 +905,7 @@ export function syncFromDeArchive(db, sourceDir, options = {}) {
       const videoEnrichment = videoEnrichmentMap[video.videoId];
       const aiSummary =
         videoEnrichment?.status === 'done' && typeof videoEnrichment.summary === 'string'
-          ? videoEnrichment.summary.trim()
+          ? autoCorrectGermanText(videoEnrichment.summary.trim())
           : '';
 
       upsertVideoMeta.run(
