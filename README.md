@@ -81,8 +81,8 @@ SKIP_LIVE_FETCH=1 npm run sync && npm run build
 
 This repository is deployed automatically to **`https://joycemeyer-de.github.io/`** using the following GitHub setup:
 
-1. **Self-Contained Official Sync (No External Tokens Needed):**
-   - `joycemeyer-de.github.io` syncs directly from public official German sources (`joyce-meyer.de` and `@JoyceMeyerDeutsch`) — no separate upstream repository or `CONTENT_REPO_TOKEN` secret is required.
+1. **Self-Contained Official Sync + Optional AI Enrichment:**
+   - `joycemeyer-de.github.io` syncs directly from public official German sources (`joyce-meyer.de` and `@JoyceMeyerDeutsch`) and optionally checks out the private `amirargani/JoyceMeyerAPI` repository via `CONTENT_REPO_TOKEN` (`continue-on-error: true`) for Gemini video summaries and additional Bible references.
 2. **GitHub Organization (`joycemeyer-de`):**
    - Hosted under the GitHub Organization [`joycemeyer-de`](https://github.com/joycemeyer-de) as `joycemeyer-de.github.io` so GitHub Pages serves the site directly at `https://joycemeyer-de.github.io/` (`BASE_PATH=""`).
 3. **Pages Build and Deployment (`Source: GitHub Actions`):**
@@ -109,5 +109,5 @@ All engineering, architecture, database, copyright, testing, and deployment docs
 | [`.agent/specs/MCP_INTEGRATION.md`](./.agent/specs/MCP_INTEGRATION.md) | Model Context Protocol (MCP) architecture &amp; client matrix |
 | [`mcp/README.md`](./mcp/README.md) | Standalone 9-tool MCP server (`stdio`, Vercel, Cloudflare Workers &amp; Cloud PaaS) |
 | [`.agent/ops/AUTOMATION.md`](./.agent/ops/AUTOMATION.md) | Sync pipeline &amp; GitHub Actions workflows |
-| [`.agent/ops/TESTING.md`](./.agent/ops/TESTING.md) | Automated (`10/10` site + `4/4` MCP) &amp; manual QA guide |
+| [`.agent/ops/TESTING.md`](./.agent/ops/TESTING.md) | Automated (`13/13` site + `4/4` MCP) &amp; manual QA guide |
 | [`.agent/ops/DEPLOYMENT.md`](./.agent/ops/DEPLOYMENT.md) | GitHub Pages &amp; standalone MCP cloud deployment |
