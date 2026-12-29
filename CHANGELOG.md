@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-29
 
+- `d7824d1` – fix(bible): parse German multi-verse dot lists (e.g. Johannes 17,11.14-16)
 - `1b02567` – docs: add English JSDoc comment for loadVideoEnrichmentMap
 - `f562412` – Merge pull request #26 from joycemeyer-de/feat/video-enrichment-sync
 - `a2cc9f8` – feat: integrate JoyceMeyerAPI video summary and Bible references
