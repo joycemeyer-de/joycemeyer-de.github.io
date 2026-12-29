@@ -62,7 +62,7 @@ export function buildBibleComUrl(versionId, usfm, chapter, verseStart = null, ve
  */
 export function extractBibleReferences(text) {
   if (!text) return [];
-  const input = String(text);
+  const input = String(text).replace(/[\u00a0\u2000-\u200b\u202f\u205f]/g, ' ');
   const results = new Map();
   let match;
   REFERENCE_REGEX.lastIndex = 0;

@@ -54,3 +54,11 @@ test('extractBibleReferences parses German multi-verse dot lists (e.g. Johannes 
     ['Johannes 17,11', 'Johannes 17,14-16', 'Sprüche 11,1']
   );
 });
+
+test('extractBibleReferences normalizes Unicode thin spaces in numbered German books (e.g. 2.\\u2006Mose 22,21)', () => {
+  const refs = extractBibleReferences('Siehe 2.\u2006Mose 22,21 und 1.\u2006Petrus 5,7.');
+  assert.deepEqual(
+    refs.map((r) => r.displayLocal),
+    ['2. Mose 22,21', '1. Petrus 5,7']
+  );
+});
