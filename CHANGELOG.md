@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-29
 
+- `f97e6c1` – docs: document daily_highlights_history.json and 15/15 tests
 - `ba87b89` – Merge pull request #28 from joycemeyer-de/feat/daily-highlights-history
 - `c00d5a4` – feat: persist daily_highlights_history.json for Daily Inspiration stability
 - `e40eef7` – fix(bible): normalize Unicode thin spaces in numbered German book names
