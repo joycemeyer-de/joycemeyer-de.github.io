@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-29
 
+- `f562412` – Merge pull request #26 from joycemeyer-de/feat/video-enrichment-sync
+- `a2cc9f8` – feat: integrate JoyceMeyerAPI video summary and Bible references
 - `6933888` – Merge pull request #24 from joycemeyer-de/docs/update-votd-cron-md
 - `8a850bd` – docs: document 5-tier VOTD sync and morning cron schedule
 - `8dce628` – Merge pull request #23 from joycemeyer-de/fix/mobile-back-to-top-sticky-hover
