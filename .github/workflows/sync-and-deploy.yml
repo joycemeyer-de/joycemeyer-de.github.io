@@ -28,9 +28,19 @@ jobs:
         with:
           node-version: '24'
 
+      - name: Checkout optional AI video enrichment repository (amirargani/JoyceMeyerAPI)
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          repository: amirargani/JoyceMeyerAPI
+          path: .enrichment-source
+          token: ${{ secrets.CONTENT_REPO_TOKEN }}
+          fetch-depth: 1
+
       - name: Run SQLite migrations and sync official German sources
         env:
           CONTENT_COMMIT_SHA: ${{ github.sha }}
+          ENRICHMENT_SOURCE_DIR: ${{ github.workspace }}/.enrichment-source
         run: |
           npm run db:migrate
           npm run sync

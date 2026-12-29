@@ -19,3 +19,4 @@
 - `.github/workflows/ci.yml` runs on pull requests to `main` and executes `npm run db:migrate && npm run sync && npm test && npm run build` (plus MCP `npm test`).
 - `.github/workflows/auto-changelog.yml` updates `CHANGELOG.md` automatically on `main` pushes (`[skip ci]`).
 - `.github/workflows/cleanup-runs.yml` runs daily (`20 3 * * *`) and via `workflow_dispatch` to delete completed workflow runs older than 7 days while keeping at least 5 recent runs per workflow (`actions: write`); SQLite build artifacts use `retention-days: 7`.
+- Optional AI video enrichment: `.github/workflows/sync-and-deploy.yml` optionally checks out the private `amirargani/JoyceMeyerAPI` repo into `.enrichment-source` (`continue-on-error: true`, `CONTENT_REPO_TOKEN`) and passes `ENRICHMENT_SOURCE_DIR` to `sourceAdapter.mjs` (`loadVideoEnrichmentMap('de')`) to populate `video_metadata.ai_summary` and `content_bible_references`.

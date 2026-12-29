@@ -6,7 +6,7 @@ Uses Node.js native `node:sqlite` (`DatabaseSync`) with `PRAGMA foreign_keys = O
 - `content_sources` — Attribution records for `joycemeyer_de_web` (`joyce-meyer.de`) and `joycemeyer_de_youtube` (`@JoyceMeyerDeutsch`).
 - `copyright_permissions` — Approved reference/embed scopes (`jm_devotional_archive`, `jm_youtube_embed`).
 - `contents` — Unified table for `devotional`, `post`, `article`, `video`, `short`, and `impulse` with SHA-256 `source_hash` deduplication.
-- `video_metadata` — YouTube video ID, kind (`Video`/`Short`), duration, and channel (`Joyce Meyer Deutschland`).
+- `video_metadata` — YouTube video ID, kind (`Video`/`Short`), duration, `ai_summary` (from `002_video_ai_summary.sql`, populated via optional `JoyceMeyerAPI` enrichment), and channel (`Joyce Meyer Deutschland`).
 - `categories` & `content_categories` — 9 thematic German categories with `metadata` or `rule_based` confidence scores.
 - `bible_translations`, `bible_permissions`, `bible_references`, `content_bible_references` — Tracks `LUT2017`, `NLB`, `NGU2011`, `HFA` and extracted scripture references (`licensed_text_local` remains `NULL` unless explicitly licensed).
 - `daily_highlights` & `daily_bible_verses` — Deterministic 7-day rolling selection windows (`Europe/Berlin`).

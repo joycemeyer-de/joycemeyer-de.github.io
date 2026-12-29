@@ -6,6 +6,30 @@ import { extractBibleReferences } from './bibleParser.mjs';
 import { categorizeContent } from './categorizer.mjs';
 import { renderIcon } from '../build/icons.mjs';
 
+export function loadVideoEnrichmentMap(lang = 'de') {
+  const filename = `${lang}_video_enrichment.json`;
+  const candidates = [
+    process.env.ENRICHMENT_SOURCE_DIR
+      ? path.join(process.env.ENRICHMENT_SOURCE_DIR, 'data', filename)
+      : null,
+    new URL(`../../.enrichment-source/data/${filename}`, import.meta.url),
+    new URL(`../../../JoyceMeyerAPI/data/${filename}`, import.meta.url),
+  ].filter(Boolean);
+
+  for (const candidate of candidates) {
+    try {
+      const raw = fs.readFileSync(candidate, 'utf8');
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        return parsed;
+      }
+    } catch {
+      // Optional enrichment source; continue to next candidate
+    }
+  }
+  return {};
+}
+
 export function escapeHtml(input) {
   if (!input) return '';
   return String(input)
@@ -623,8 +647,8 @@ export function syncFromDeArchive(db, sourceDir, options = {}) {
     const upsertVideoMeta = db.prepare(`
       INSERT INTO video_metadata (
         content_id, youtube_video_id, kind, channel_name, duration_seconds,
-        duration_text, view_count, playlist_title, playlist_id, availability_status, last_checked_at
-      ) VALUES (?, ?, ?, 'Joyce Meyer Deutschland', ?, ?, ?, ?, ?, 'available', ?)
+        duration_text, view_count, playlist_title, playlist_id, ai_summary, availability_status, last_checked_at
+      ) VALUES (?, ?, ?, 'Joyce Meyer Deutschland', ?, ?, ?, ?, ?, ?, 'available', ?)
       ON CONFLICT(content_id) DO UPDATE SET
         kind = excluded.kind,
         duration_seconds = excluded.duration_seconds,
@@ -632,8 +656,11 @@ export function syncFromDeArchive(db, sourceDir, options = {}) {
         view_count = excluded.view_count,
         playlist_title = excluded.playlist_title,
         playlist_id = excluded.playlist_id,
+        ai_summary = CASE WHEN excluded.ai_summary != '' THEN excluded.ai_summary ELSE video_metadata.ai_summary END,
         last_checked_at = excluded.last_checked_at
     `);
+
+    const videoEnrichmentMap = loadVideoEnrichmentMap('de');
 
     const clearContentCats = db.prepare('DELETE FROM content_categories WHERE content_id = ?');
     const insertContentCat = db.prepare(`
@@ -870,6 +897,12 @@ export function syncFromDeArchive(db, sourceDir, options = {}) {
         }
       }
 
+      const videoEnrichment = videoEnrichmentMap[video.videoId];
+      const aiSummary =
+        videoEnrichment?.status === 'done' && typeof videoEnrichment.summary === 'string'
+          ? videoEnrichment.summary.trim()
+          : '';
+
       upsertVideoMeta.run(
         contentId,
         video.videoId,
@@ -879,6 +912,7 @@ export function syncFromDeArchive(db, sourceDir, options = {}) {
         viewCount,
         playlistTitle,
         '',
+        aiSummary,
         now
       );
 
@@ -890,7 +924,10 @@ export function syncFromDeArchive(db, sourceDir, options = {}) {
         if (row) insertContentCat.run(contentId, row.id, c.source, c.confidence);
       }
 
-      const refs = extractBibleReferences(`${title}\n${bodyText}`);
+      const enrichedRefsText = Array.isArray(videoEnrichment?.bibleRefs)
+        ? videoEnrichment.bibleRefs.join('\n')
+        : '';
+      const refs = extractBibleReferences(`${title}\n${bodyText}\n${enrichedRefsText}`);
       clearContentRefs.run(contentId);
       for (const ref of refs) {
         upsertBibleRef.run(
