@@ -112,7 +112,7 @@ export function buildStaticSite(options = {}) {
         SELECT
           c.*,
           vm.youtube_video_id, vm.kind AS video_kind, vm.duration_seconds, vm.duration_text,
-          vm.view_count, vm.playlist_title, vm.playlist_id,
+          vm.view_count, vm.playlist_title, vm.playlist_id, vm.ai_summary,
           cp.copyright_notice_local, cp.source_url AS copyright_source_url
         FROM contents c
         LEFT JOIN video_metadata vm ON vm.content_id = c.id
@@ -663,6 +663,14 @@ export function buildStaticSite(options = {}) {
                   <div class="prose-body text-justify">
                     ${item.body_html || `<p>${escapeHtml(item.description)}</p>`}
                   </div>
+                  ${
+                    isVideo && item.ai_summary
+                      ? `<div class="notice-box" style="margin:1.25rem 0;">
+                          <strong>KI-Zusammenfassung (Video):</strong>
+                          <p class="text-justify" style="margin:0.35rem 0 0;">${escapeHtml(item.ai_summary)}</p>
+                        </div>`
+                      : ''
+                  }
                   ${
                     isVideo
                       ? `
