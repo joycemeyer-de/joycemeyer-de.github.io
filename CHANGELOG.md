@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-30
 
+- `c2f7b44` – Merge pull request #130 from joycemeyer-de/fix/full-audit-and-docs-sync
+- `1e2e05b` – fix: resolve code/security audit findings and sync *.md docs
 - `9d6df1d` – Merge pull request #128 from joycemeyer-de/feat/lang-name-badge
 - `a950275` – feat(ui): display language name pill badge above code explorer blocks
 - `6e764fa` – Merge pull request #126 from joycemeyer-de/docs/sync-devicon-and-ci-docs
