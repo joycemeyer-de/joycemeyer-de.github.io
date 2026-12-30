@@ -1301,6 +1301,16 @@ export function buildStaticSite(options = {}) {
         categories: categories.length,
         bibleBooks: bibleBooks.length,
       },
+      dateRange: (() => {
+        const dates = allContents.map((c) => String(c.published_at || '').slice(0, 10)).filter(Boolean).sort();
+        return { earliest: dates[0] || null, latest: dates[dates.length - 1] || null };
+      })(),
+      limits: {
+        min: 1,
+        max: 100,
+        default: 10,
+        note: 'MCP tools enforce limit 1–100 with offset; static JSON arrays can be filtered by date and sliced client-side.',
+      },
       attribution: {
         independentProject: true,
         joyceMeyerRights: 'All original devotional and teaching rights belong to Joyce Meyer Ministries Deutschland.',
@@ -1410,6 +1420,13 @@ export function buildStaticSite(options = {}) {
                   <button id="api-copy-url-btn" type="button" class="btn btn-secondary btn-sm">${renderIcon('copy', 14)} URL kopieren</button>
                   <button id="api-copy-curl-btn" type="button" class="btn btn-secondary btn-sm">${renderIcon('code', 14)} cURL kopieren</button>
                   <button id="api-copy-json-btn" type="button" class="btn btn-secondary btn-sm">${renderIcon('copy', 14)} JSON kopieren</button>
+                </div>
+
+                <div class="filter-bar" style="margin:0.5rem 0 0;padding:0.6rem 0.75rem;gap:0.5rem;align-items:center;">
+                  <label style="font-size:0.8rem;color:var(--text-secondary);display:inline-flex;align-items:center;gap:0.35rem;">Von <input id="api-filter-from" type="date" style="padding:0.3rem 0.5rem;font-size:0.82rem;"></label>
+                  <label style="font-size:0.8rem;color:var(--text-secondary);display:inline-flex;align-items:center;gap:0.35rem;">Bis <input id="api-filter-to" type="date" style="padding:0.3rem 0.5rem;font-size:0.82rem;"></label>
+                  <label style="font-size:0.8rem;color:var(--text-secondary);display:inline-flex;align-items:center;gap:0.35rem;">Limit <input id="api-filter-limit" type="number" min="1" max="100" placeholder="1–100" style="width:88px;padding:0.3rem 0.5rem;font-size:0.82rem;"></label>
+                  <label style="font-size:0.8rem;color:var(--text-secondary);display:inline-flex;align-items:center;gap:0.35rem;">Offset <input id="api-filter-offset" type="number" min="0" placeholder="0" style="width:76px;padding:0.3rem 0.5rem;font-size:0.82rem;"></label>
                 </div>
 
                 <div class="api-url-bar">
@@ -1522,7 +1539,7 @@ export function buildStaticSite(options = {}) {
                     <h3 class="card-title" style="font-size:1rem;margin-bottom:0.45rem;">Client-Suche &amp; Filterung</h3>
                     <ul style="margin:0;padding-inline-start:1.15rem;display:grid;gap:0.3rem;font-size:0.85rem;color:var(--text-secondary);">
                       <li><strong>Einmal laden:</strong> <code>search-index.json</code> lokal im Client cachen.</li>
-                      <li><strong>Schnell filtern:</strong> Per <code>items.filter(x =&gt; x.title.includes(q))</code> oder nach <code>category</code> / <code>type</code>.</li>
+                      <li><strong>Zeitraum &amp; Limit:</strong> Per <code>x.date &gt;= from &amp;&amp; x.date &lt;= to</code> filtern und mit <code>slice(offset, offset + limit)</code> (z. B. <code>1–100</code>) begrenzen.</li>
                     </ul>
                   </div>
                   <div class="card" style="padding:1rem;">
@@ -2018,7 +2035,15 @@ export function buildStaticSite(options = {}) {
     const docMcpToolExample = JSON.stringify(
       {
         tool: 'search_content',
-        arguments: { query: 'Hoffnung', type: 'all', limit: 5 },
+        arguments: {
+          query: 'Hoffnung',
+          type: 'all',
+          from: '2026-01-01',
+          to: '2026-12-31',
+          compare: 'prev',
+          limit: 10,
+          offset: 0,
+        },
       },
       null,
       2
@@ -2159,7 +2184,7 @@ export function buildStaticSite(options = {}) {
                     <h3 class="card-title" style="font-size:1rem;margin-bottom:0.45rem;">Client-Suche &amp; Filterung</h3>
                     <ul style="margin:0;padding-inline-start:1.15rem;display:grid;gap:0.3rem;font-size:0.85rem;color:var(--text-secondary);">
                       <li><strong>Einmal laden:</strong> <code>search-index.json</code> lokal im Client cachen.</li>
-                      <li><strong>Schnell filtern:</strong> Per <code>items.filter(x =&gt; x.title.includes(q))</code> oder nach <code>category</code> / <code>type</code>.</li>
+                      <li><strong>Zeitraum &amp; Limit:</strong> Per <code>x.date &gt;= from &amp;&amp; x.date &lt;= to</code> filtern und mit <code>slice(offset, offset + limit)</code> (z. B. <code>1–100</code>) begrenzen.</li>
                     </ul>
                   </div>
                   <div class="card" style="padding:1rem;">
