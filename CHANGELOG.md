@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-30
 
+- `b43a017` – Merge pull request #134 from joycemeyer-de/fix/verify-docs-linux-swift
+- `1082eed` – fix(ci): fix Swift Linux runner and FA build step in verify-docs-examples
 - `c42eb3f` – Merge pull request #132 from joycemeyer-de/fix/csp-script-src-strict
 - `3c3a1b2` – security(csp): remove unsafe-inline from script-src using theme-init.js
 - `c2f7b44` – Merge pull request #130 from joycemeyer-de/fix/full-audit-and-docs-sync
