@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-30
 
+- `729ee97` – Merge pull request #74 from joycemeyer-de/feat/api-custom-date-picker
+- `3cdab20` – feat(de): use custom Date Range Picker UI on /api/ instead of native date inputs
 - `b660aef` – Merge pull request #72 from joycemeyer-de/feat/drp-top-right-and-close-btn
 - `ee42d17` – feat(de): move date picker to top-right bar and add popover close button
 - `0070967` – Merge pull request #70 from joycemeyer-de/feat/api-mcp-limits-and-date-docs
