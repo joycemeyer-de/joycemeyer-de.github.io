@@ -428,6 +428,7 @@
         }));
         drpPopover.querySelector('[data-drp-month]')?.addEventListener('change', (e) => { viewM = Number(e.target.value); renderPopover(); });
         drpPopover.querySelector('[data-drp-year]')?.addEventListener('change', (e) => { viewY = Number(e.target.value); renderPopover(); });
+        if (typeof window.initCustomSelects === 'function') window.initCustomSelects(drpPopover);
         drpPopover.querySelectorAll('[data-drp-day]').forEach((b) => b.addEventListener('click', () => {
           const clicked = b.dataset.drpDay;
           let { from, to } = state;
