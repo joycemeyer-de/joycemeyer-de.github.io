@@ -1389,6 +1389,27 @@ export function buildStaticSite(options = {}) {
       { path: '/api/v1/openapi.json', label: 'OpenAPI 3.1.0 Spezifikation', filters: '—' },
     ];
 
+    const renderDevPortalNav = (activeKey, crumbLabel) => `
+      <nav class="dev-breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="${withBase(basePath, '/')}">Startseite</a></li>
+          <li><a href="${withBase(basePath, '/docs/')}">Entwicklerportal</a></li>
+          <li aria-current="page">${escapeHtml(crumbLabel)}</li>
+        </ol>
+      </nav>
+      <div class="dev-portal-tabs" role="navigation" aria-label="Entwicklerportal">
+        <div class="dev-portal-tab-group">
+          <a class="dev-portal-tab${activeKey === 'api' ? ' is-active' : ''}" href="${withBase(basePath, '/api/')}"${activeKey === 'api' ? ' aria-current="page"' : ''}>${renderIcon('code', 15)} API v1</a>
+          <a class="dev-portal-tab${activeKey === 'mcp' ? ' is-active' : ''}" href="${withBase(basePath, '/mcp/')}"${activeKey === 'mcp' ? ' aria-current="page"' : ''}>${renderIcon('mcp', 15)} MCP</a>
+          <a class="dev-portal-tab${activeKey === 'docs' ? ' is-active' : ''}" href="${withBase(basePath, '/docs/')}"${activeKey === 'docs' ? ' aria-current="page"' : ''}>${renderIcon('book-open', 15)} Docs</a>
+        </div>
+        <div class="dev-portal-tab-group">
+          <a class="btn btn-secondary btn-sm" href="${withBase(basePath, '/api/v1/openapi.json')}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} OpenAPI 3.1 JSON</a>
+          <a class="btn btn-secondary btn-sm" href="${withBase(basePath, '/mcp/manifest.json')}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} MCP Manifest JSON</a>
+        </div>
+      </div>
+    `;
+
     writePage(
       '/api/',
       renderLayout({
@@ -1400,16 +1421,12 @@ export function buildStaticSite(options = {}) {
         bodyHtml: `
           <section class="section">
             <div class="container">
+              ${renderDevPortalNav('api', 'API v1')}
               <div class="section-header">
                 <div>
                   <span class="badge">REST JSON API · v1.0.0</span>
                   <h1 class="section-title" style="margin-top:0.5rem;">Öffentliche JSON-API (v1) &amp; Live-Tester</h1>
                   <p class="section-subtitle">Kostenlose, schreibgeschützte (Read-Only) Endpunkte ohne API-Key über GitHub Pages CDN</p>
-                </div>
-                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-                  <a class="btn btn-secondary btn-sm" href="${withBase(basePath, '/api/v1/openapi.json')}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} OpenAPI 3.1 JSON</a>
-                  <a class="btn btn-secondary btn-sm" href="${withBase(basePath, '/mcp/')}">${renderIcon('mcp', 14)} MCP</a>
-                  <a class="btn btn-secondary btn-sm" href="${withBase(basePath, '/docs/')}">${renderIcon('book-open', 14)} Docs</a>
                 </div>
               </div>
 
@@ -1469,7 +1486,7 @@ export function buildStaticSite(options = {}) {
 
                 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;">
                   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;">
-                    <span id="api-status-badge" class="badge badge-neutral">Ready</span>
+                    <span id="api-status-badge" class="badge badge-neutral" aria-live="polite">Ready</span>
                     <span id="api-response-meta" style="font-size:0.82rem;color:var(--text-muted);"></span>
                   </div>
 
@@ -1514,6 +1531,28 @@ export function buildStaticSite(options = {}) {
                       .join('')}
                   </tbody>
                 </table>
+              </div>
+
+              <div class="prose-card" style="margin-bottom:2rem;">
+                <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">Authentifizierung, Caching &amp; Versionierung</h2>
+                <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
+                  <div class="card" style="padding:0.95rem;">
+                    <div class="card-meta"><span class="badge">Auth &amp; Rechte</span></div>
+                    <p class="card-excerpt" style="font-size:0.85rem;margin:0;"><strong>Read-Only ohne API-Key:</strong> Alle <code>/api/v1/*.json</code>-Endpunkte sind öffentlich per <code>GET</code> abrufbar (<code>CORS: *</code>).</p>
+                  </div>
+                  <div class="card" style="padding:0.95rem;">
+                    <div class="card-meta"><span class="badge">Rate Limits &amp; Cache</span></div>
+                    <p class="card-excerpt" style="font-size:0.85rem;margin:0;">Auslieferung über GitHub Pages CDN mit <code>ETag</code>/<code>304</code>-Caching. Große Dateien lokal puffern.</p>
+                  </div>
+                  <div class="card" style="padding:0.95rem;">
+                    <div class="card-meta"><span class="badge">Versionierung</span></div>
+                    <p class="card-excerpt" style="font-size:0.85rem;margin:0;">Stabile Version <code>v1</code> (<code>1.0.0</code>) nach OpenAPI 3.1.0; neue Felder werden abwärtskompatibel ergänzt.</p>
+                  </div>
+                  <div class="card" style="padding:0.95rem;">
+                    <div class="card-meta"><span class="badge">Statuscodes</span></div>
+                    <p class="card-excerpt" style="font-size:0.85rem;margin:0;"><code>200 OK</code> bei gültigem JSON, <code>404</code> bei unbekanntem Pfad; der Live-Tester meldet Netzwerkfehler als <code>Connection error</code>.</p>
+                  </div>
+                </div>
               </div>
 
               ${renderMultiLangExplorer({
@@ -2002,16 +2041,12 @@ export function buildStaticSite(options = {}) {
         bodyHtml: `
           <section class="section">
             <div class="container">
+              ${renderDevPortalNav('mcp', 'MCP')}
               <div class="section-header">
                 <div>
                   <span class="badge">MCP · Model Context Protocol</span>
                   <h1 class="section-title" style="margin-top:0.5rem;">KI-Agenten per MCP verbinden</h1>
                   <p class="section-subtitle">Fertige Konfigurationen für Antigravity, Claude Code, VS Code / Copilot, Cursor, Gemini CLI und Codex CLI</p>
-                </div>
-                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-                  <a class="btn btn-secondary btn-sm" href="${withBase(basePath, '/mcp/manifest.json')}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} MCP Manifest JSON</a>
-                  <a class="btn btn-secondary btn-sm" href="${withBase(basePath, '/api/')}">${renderIcon('code', 14)} API v1</a>
-                  <a class="btn btn-secondary btn-sm" href="${withBase(basePath, '/docs/')}">${renderIcon('book-open', 14)} Docs</a>
                 </div>
               </div>
 
@@ -2039,9 +2074,19 @@ export function buildStaticSite(options = {}) {
                 <div class="notice-box" style="margin:1rem 0 0;">
                   <strong>Datum, Limit &amp; Offset im MCP-Server:</strong>
                   <code>search_content</code>, <code>get_latest_items</code> und <code>list_categories_and_filter</code> unterstützen <code>limit</code> (<code>1–500</code>) sowie <code>offset</code> (<code>0+</code> für Paginierung).
-                  <code>search_content</code> akzeptiert zusätzlich Datums-Presets (<code>today</code>, <code>last_7_days</code>, <code>last_30_days</code>, <code>this_month</code>, …), benutzerdefinierte Grenzen (<code>from</code>/<code>to</code> als <code>YYYY-MM-DD</code>) und <code>compare</code> (<code>previous_period</code> | <code>year_over_year</code>).
+                  <code>search_content</code> akzeptiert zusätzlich Datums-Presets (<code>today</code>, <code>yesterday</code>, <code>last7</code>, <code>last30</code>, <code>last90</code>, <code>lastMonth</code>, <code>lastYear</code>, <code>weekToDate</code>, <code>monthToDate</code>, <code>yearToDate</code>, <code>allTime</code>), benutzerdefinierte Grenzen (<code>from</code>/<code>to</code> als <code>YYYY-MM-DD</code>) und <code>compare</code> (<code>none</code> | <code>prev</code> | <code>yoy</code>).
                   <code>get_daily_verse_and_inspiration</code> nutzt ohne <code>date</code> automatisch das aktuelle Datum in <code>Europe/Berlin</code>.
                   Im HTTP-/Vercel-/Worker-Modus steht zudem <code>GET /api/v1/search?q=&amp;from=&amp;to=&amp;limit=1..500&amp;offset=0+</code> bereit (<a href="${withBase(basePath, '/docs/#date-limit-offset')}">Details in den Docs</a>).
+                </div>
+                <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:1rem;">
+                  <div class="card" style="padding:0.95rem;">
+                    <div class="card-meta"><span class="badge">Protokoll &amp; Umfang</span></div>
+                    <p class="card-excerpt" style="font-size:0.84rem;margin:0;">Implementiert ausschließlich <strong>9 Read-Only Tools</strong> mit Zod-Validierung (keine MCP Resources oder Prompts). Nutzt <code>@modelcontextprotocol/sdk</code> über <code>stdio</code> und zustandsloses <code>Streamable HTTP</code>.</p>
+                  </div>
+                  <div class="card" style="padding:0.95rem;">
+                    <div class="card-meta"><span class="badge">Sicherheit &amp; Fehler</span></div>
+                    <p class="card-excerpt" style="font-size:0.84rem;margin:0;">Bei HTTP optionales <code>MCP_BEARER_TOKEN</code> (<code>401 Unauthorized</code> bei ungültigem Token). Ungültige Tool-Parameter liefern <code>isError: true</code>; im <code>stdio</code>-Modus niemals auf <code>stdout</code> loggen.</p>
+                  </div>
                 </div>
               </div>
 
@@ -2120,32 +2165,38 @@ export function buildStaticSite(options = {}) {
         bodyHtml: `
           <section class="section">
             <div class="container">
+              ${renderDevPortalNav('docs', 'Docs')}
               <div class="section-header">
                 <div>
                   <span class="badge">Docs · API v1 &amp; MCP</span>
                   <h1 class="section-title" style="margin-top:0.5rem;">Dokumentation für API &amp; MCP</h1>
                   <p class="section-subtitle">Schritt-für-Schritt-Anleitung, Code-Beispiele in 14 Sprachen (Web, Mobile iOS/Android &amp; Desktop) und KI-Workflows mit joycemeyer-de-mcp</p>
                 </div>
-                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-                  <a class="btn btn-secondary btn-sm" href="${withBase(basePath, '/api/')}">${renderIcon('code', 14)} API v1</a>
-                  <a class="btn btn-secondary btn-sm" href="${withBase(basePath, '/mcp/')}">${renderIcon('mcp', 14)} MCP</a>
-                  <a class="btn btn-secondary btn-sm" href="${withBase(basePath, '/api/v1/openapi.json')}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} OpenAPI 3.1 JSON</a>
-                  <a class="btn btn-secondary btn-sm" href="${withBase(basePath, '/mcp/manifest.json')}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} MCP Manifest JSON</a>
-                </div>
               </div>
 
-              <div class="filter-bar" style="margin-bottom:1.5rem;padding:0.65rem 0.85rem;gap:0.45rem;flex-wrap:wrap;">
-                <a class="btn btn-secondary btn-sm" href="#api-quickstart">1. API Schnellstart</a>
-                <a class="btn btn-secondary btn-sm" href="#date-limit-offset">2. Datum, Limit &amp; Offset</a>
-                <a class="btn btn-secondary btn-sm" href="#code-examples">3. 14 Sprachen</a>
-                <a class="btn btn-secondary btn-sm" href="#batch-parallel">4. Batch &amp; Parallel</a>
-                <a class="btn btn-secondary btn-sm" href="#mcp-usage">5. MCP-Server</a>
-                <a class="btn btn-secondary btn-sm" href="#schemas-caching">6. Schemas &amp; Caching</a>
-                <a class="btn btn-secondary btn-sm" href="#mcp-tools-tests">7. MCP-Tools &amp; Tests</a>
-                <a class="btn btn-secondary btn-sm" href="#dev-notes">8. Entwicklerhinweise</a>
-              </div>
+              <div class="docs-layout" data-docs-portal>
+                <aside class="docs-sidebar" aria-label="Dokumentations-Navigation">
+                  <div class="docs-search-box">
+                    <label class="sr-only" for="docs-search-input">Dokumentation durchsuchen</label>
+                    <input id="docs-search-input" type="search" placeholder="Docs durchsuchen..." data-count-label="{n} von {total} Kapiteln">
+                    <div id="docs-search-status" class="docs-search-status" aria-live="polite"></div>
+                  </div>
+                  <nav aria-label="Inhaltsverzeichnis">
+                    <ul class="docs-toc-list">
+                      <li><a class="docs-toc-link" data-docs-toc-link href="#api-quickstart">1. API Schnellstart</a></li>
+                      <li><a class="docs-toc-link" data-docs-toc-link href="#date-limit-offset">2. Datum, Limit &amp; Offset</a></li>
+                      <li><a class="docs-toc-link" data-docs-toc-link href="#code-examples">3. 14 Sprachen</a></li>
+                      <li><a class="docs-toc-link" data-docs-toc-link href="#batch-parallel">4. Batch &amp; Parallel</a></li>
+                      <li><a class="docs-toc-link" data-docs-toc-link href="#mcp-usage">5. MCP-Server</a></li>
+                      <li><a class="docs-toc-link" data-docs-toc-link href="#schemas-caching">6. Schemas &amp; Caching</a></li>
+                      <li><a class="docs-toc-link" data-docs-toc-link href="#mcp-tools-tests">7. MCP-Tools &amp; Tests</a></li>
+                      <li><a class="docs-toc-link" data-docs-toc-link href="#dev-notes">8. Architektur, Sicherheit &amp; FAQ</a></li>
+                    </ul>
+                  </nav>
+                </aside>
+                <div class="docs-main">
 
-              <div id="api-quickstart" class="prose-card" style="margin-bottom:1.75rem;">
+              <div id="api-quickstart" data-docs-section data-docs-title="1. Schnellstart mit der REST JSON API v1" class="prose-card" style="margin-bottom:1.75rem;">
                 <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">1. Schnellstart mit der REST JSON API v1</h2>
                 <div class="api-url-bar" style="margin-bottom:0.85rem;justify-content:space-between;">
                   <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
@@ -2178,7 +2229,7 @@ export function buildStaticSite(options = {}) {
                 </div>
               </div>
 
-              <div id="date-limit-offset" class="prose-card" style="margin-bottom:1.75rem;">
+              <div id="date-limit-offset" data-docs-section data-docs-title="2. Datum, Limit & Offset (Filter & Paginierung)" class="prose-card" style="margin-bottom:1.75rem;">
                 <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">2. Datum, Limit &amp; Offset (Filter &amp; Paginierung)</h2>
                 <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:1rem;">
                   <div class="card" style="padding:1rem;">
@@ -2186,8 +2237,8 @@ export function buildStaticSite(options = {}) {
                     <h3 class="card-title" style="font-size:1rem;margin-bottom:0.45rem;">Datumsfilter &amp; Vergleichsmodus</h3>
                     <ul style="margin:0;padding-inline-start:1.15rem;display:grid;gap:0.35rem;font-size:0.85rem;color:var(--text-secondary);">
                       <li><strong>Format:</strong> ISO-Datum <code>YYYY-MM-DD</code> (z. B. <code>2026-01-01</code> bis <code>2026-12-31</code>).</li>
-                      <li><strong>11 Presets:</strong> <code>today</code>, <code>yesterday</code>, <code>last_7_days</code>, <code>last_30_days</code>, <code>last_90_days</code>, <code>last_month</code>, <code>last_year</code>, <code>this_week</code>, <code>this_month</code>, <code>this_year</code>, <code>all_time</code>.</li>
-                      <li><strong>Vergleich (<code>compare</code>):</strong> <code>previous_period</code> oder <code>year_over_year</code> (im <code>/search/</code>-UI &amp; MCP <code>search_content</code>).</li>
+                      <li><strong>11 Presets (MCP &amp; REST):</strong> <code>today</code>, <code>yesterday</code>, <code>last7</code>, <code>last30</code>, <code>last90</code>, <code>lastMonth</code>, <code>lastYear</code>, <code>weekToDate</code>, <code>monthToDate</code>, <code>yearToDate</code>, <code>allTime</code>.</li>
+                      <li><strong>Vergleich (<code>compare</code>):</strong> <code>none</code>, <code>prev</code> (vorheriger Zeitraum) oder <code>yoy</code> (Vorjahreszeitraum) im <code>/search/</code>-UI &amp; MCP <code>search_content</code>.</li>
                       <li><strong>Grenzen (<code>meta.json</code>):</strong> <code>dateRange.earliest</code> und <code>dateRange.latest</code> liefern den verfügbaren Zeitraum.</li>
                     </ul>
                   </div>
@@ -2223,20 +2274,19 @@ export function buildStaticSite(options = {}) {
                 </div>
               </div>
 
-              <div id="code-examples">
+              <div id="code-examples" data-docs-section data-docs-title="3. Code-Beispiele in 14 Sprachen">
               ${renderMultiLangExplorer({
-                title: 'Code-Beispiele in 14 Top-Sprachen (Web, Mobile iOS/Android & Desktop)',
+                title: '3. Code-Beispiele in 14 Top-Sprachen (Web, Mobile iOS/Android & Desktop)',
                 subtitle: 'Wähle eine Sprache aus und kopiere den fertigen Code mit Syntax-Highlighting',
                 copyLabel: 'Code kopieren',
                 copyMsg: 'Code-Beispiel in die Zwischenablage kopiert.',
                 copyErr: 'Code konnte nicht kopiert werden.',
                 examples: docExamples,
               })}
+              ${renderMcpBlock('cURL - Beispiele für alle API-Endpunkte', 'meta · daily · devotionals · posts · videos · search · resources · shortlinks · bible', 'code', buildMultiEndpointCurlExamples('https://joycemeyer-de.github.io'), 'bash')}
               </div>
 
-              ${renderMcpBlock('cURL - Beispiele für alle API-Endpunkte', 'meta · daily · devotionals · posts · videos · search · resources · shortlinks · bible', 'code', buildMultiEndpointCurlExamples('https://joycemeyer-de.github.io'), 'bash')}
-
-              <div id="batch-parallel" class="prose-card" style="margin-bottom:1.5rem;">
+              <div id="batch-parallel" data-docs-section data-docs-title="4. Mehrere Items & Endpunkte parallel" class="prose-card" style="margin-bottom:1.5rem;">
                 <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">Mehrere Items oder mehrere Endpunkte parallel abrufen</h2>
                 <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:1rem;">
                   <div class="card" style="padding:1rem;">
@@ -2305,7 +2355,7 @@ export function buildStaticSite(options = {}) {
                 </div>
               </div>
 
-              <div id="mcp-usage" class="prose-card" style="margin-bottom:1.5rem;">
+              <div id="mcp-usage" data-docs-section data-docs-title="5. Nutzung des MCP-Servers (joycemeyer-de-mcp)" class="prose-card" style="margin-bottom:1.5rem;">
                 <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">5. Nutzung des MCP-Servers (<code>joycemeyer-de-mcp</code>)</h2>
                 <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:1rem;">
                   <div class="card" style="padding:1rem;">
@@ -2321,13 +2371,11 @@ export function buildStaticSite(options = {}) {
                     <h3 class="card-title" style="font-size:1rem;margin-bottom:0.45rem;">Remote-Server mit Bearer-Token</h3>
                     <ul style="margin:0;padding-inline-start:1.15rem;display:grid;gap:0.3rem;font-size:0.85rem;color:var(--text-secondary);">
                       <li><strong>Sicherheit:</strong> <code>MCP_BEARER_TOKEN</code> hinter HTTPS setzen.</li>
-                      <li><strong>Endpunkt:</strong> <code>/mcp</code> für Server &amp; Container.</li>
+                      <li><strong>Endpunkt:</strong> <code>/mcp</code> &amp; <code>/health</code> (9 Tools, 0 Resources/Prompts).</li>
                     </ul>
                   </div>
                 </div>
-                <div class="notice-box" style="margin:0;"><strong>Beispiel-Prompt für KI-Agenten:</strong> „Hole mit <code>get_daily_verse_and_inspiration</code> den heutigen deutschen Bibelvers und suche mit <code>search_content</code> drei passende Andachten zum Thema Frieden.“</div>
-              </div>
-
+                <div class="notice-box" style="margin:0 0 1rem;"><strong>Beispiel-Prompt für KI-Agenten:</strong> „Hole mit <code>get_daily_verse_and_inspiration</code> den heutigen deutschen Bibelvers und suche mit <code>search_content</code> drei passende Andachten zum Thema Frieden.“</div>
               ${renderMcpBlock('MCP Quickstart - Klonen, installieren & lokal testen', 'cd mcp && npm install && npm test', ['antigravity', 'claude', 'cursor', 'gemini'], '# Clone repository, install MCP dependencies, run tests, and start server\ngit clone https://github.com/joycemeyer-de/joycemeyer-de.github.io.git\ncd joycemeyer-de.github.io/mcp\nnpm install\nnpm test\nnpm start', 'bash')}
               ${renderMcpBlock('Client-Setup · Antigravity · Claude Code · Cursor · Gemini CLI · T3 Code', 'mcp_config.json / .mcp.json / .cursor/mcp.json / settings.json', ['antigravity', 'claude', 'cursor', 'gemini', 't3code'], mcpStdioConfig)}
               ${renderMcpBlock('Client-Setup · OpenCode (opencode.ai)', 'opencode.json', 'opencode', mcpOpenCodeConfig)}
@@ -2335,8 +2383,9 @@ export function buildStaticSite(options = {}) {
               ${renderMcpBlock('MCP Tool-Aufruf - Beispiel-Payload', 'search_content', ['antigravity', 'claude', 'cursor', 'gemini'], docMcpToolExample, 'json')}
               ${renderMcpBlock('Streamable HTTP - Remote-Betrieb mit Bearer-Token', 'mcp/src/transports/http.mjs', 'openai', docMcpHttpExample, 'bash')}
               ${renderMcpBlock('REST Query-Endpunkt (MCP HTTP / Vercel / Cloudflare Workers)', 'GET /api/v1/search?from=YYYY-MM-DD&to=YYYY-MM-DD&limit=50&offset=0', 'code', 'curl -s "http://127.0.0.1:8787/api/v1/search?q=Hoffnung&from=2026-01-01&to=2026-12-31&limit=50&offset=0" | jq \'.\'\n# Paginierung (Seite 2: offset=50, limit=50):\ncurl -s "http://127.0.0.1:8787/api/v1/search?from=2026-01-01&to=2026-12-31&limit=50&offset=50" | jq \'.\'\n# Statisches JSON (GitHub Pages) mit jq filtern & blättern:\ncurl -s "https://joycemeyer-de.github.io/api/v1/search-index.json" | jq \'[.[] | select(.date >= "2026-01-01" and .date <= "2026-12-31")][0:50]\'', 'bash')}
+              </div>
 
-              <div id="schemas-caching" class="prose-card" style="margin-bottom:1.5rem;overflow-x:auto;">
+              <div id="schemas-caching" data-docs-section data-docs-title="6. Schemas, Caching & Fehlerbehandlung" class="prose-card" style="margin-bottom:1.5rem;overflow-x:auto;">
                 <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">6. Datenmodelle (Schemas), Caching &amp; Fehlerbehandlung</h2>
                 <table class="api-endpoint-table" style="margin-bottom:1rem;">
                   <thead>
@@ -2369,7 +2418,7 @@ export function buildStaticSite(options = {}) {
 
               ${renderMcpBlock('Response-Schema - Beispiel für daily.json', '/api/v1/daily.json', 'code', '{\n  "verses": {\n    "_fallback": {\n      "refKey": "JHN.3.16",\n      "displayLocal": "Johannes 3,16",\n      "bibleUrl": "https://www.bible.com/de/bible/..."\n    }\n  }\n}', 'json')}
 
-              <div id="mcp-tools-tests" class="prose-card" style="margin-bottom:1.5rem;overflow-x:auto;">
+              <div id="mcp-tools-tests" data-docs-section data-docs-title="7. MCP-Tools & Automatisierte Tests" class="prose-card" style="margin-bottom:1.5rem;overflow-x:auto;">
                 <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">7. MCP-Tools &amp; Automatisierte Tests</h2>
                 <table class="api-endpoint-table">
                   <thead>
@@ -2383,35 +2432,47 @@ export function buildStaticSite(options = {}) {
                     ${mcpManifest.tools.map((t) => `<tr><td><code>${escapeHtml(t.name)}</code></td><td><code>${escapeHtml(mcpToolParams[t.name] || '—')}</code></td><td>${escapeHtml(t.description)}</td></tr>`).join('')}
                   </tbody>
                 </table>
+              ${renderMcpBlock('Tests & Build - 14-Sprachen-Beispiele & MCP-Server prüfen', 'npm test && npm run test:docs-real', 'code', '# Run full test suite including 126 code examples (14 languages x 9 scenarios)\nnpm test\n\n# Execute docs examples in real locally installed runtimes\nnpm run test:docs-real\n\n# Test MCP server and rebuild static site\ncd mcp && npm test && cd .. && npm run build', 'bash')}
               </div>
 
-              ${renderMcpBlock('Tests & Build - 14-Sprachen-Beispiele & MCP-Server prüfen', 'npm test', 'code', '# Run full test suite including 126 code examples (14 languages x 9 scenarios)\nnpm test\n\n# Run only the docs examples test\nnode --test tests/docsExamples.test.mjs\n\n# Test MCP server and rebuild static site\ncd mcp && npm test && cd .. && npm run build', 'bash')}
-
-              <div id="dev-notes" class="prose-card" style="margin-bottom:1.25rem;">
-                <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">8. Wichtige Hinweise für Entwickler</h2>
-                <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+              <div id="dev-notes" data-docs-section data-docs-title="8. Architektur, Sicherheit & FAQ" class="prose-card" style="margin-bottom:1.25rem;">
+                <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">8. Architektur, Sicherheit, Fehlerbehebung &amp; Mitwirken</h2>
+                <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:1rem;">
                   <div class="card" style="padding:1rem;">
-                    <h3 class="card-title" style="font-size:0.98rem;margin-bottom:0.3rem;">Node.js &gt;= 22 &amp; Setup</h3>
-                    <p class="card-excerpt" style="font-size:0.85rem;margin:0;">Vor dem Start im Ordner <code>mcp/</code> einmal <code>npm install &amp;&amp; npm test</code> ausführen.</p>
+                    <h3 class="card-title" style="font-size:0.98rem;margin-bottom:0.3rem;">Node.js &gt;= 22 &amp; Architektur</h3>
+                    <p class="card-excerpt" style="font-size:0.85rem;margin:0;">Zero-Dependency Static Site Generator mit Build-Time SQLite (<code>node:sqlite</code> + FTS5) für DE, EN &amp; FA. Im Ordner <code>mcp/</code> einmal <code>npm install &amp;&amp; npm test</code> ausführen.</p>
                   </div>
                   <div class="card" style="padding:1rem;">
-                    <h3 class="card-title" style="font-size:0.98rem;margin-bottom:0.3rem;">Local-first Datenquelle</h3>
-                    <p class="card-excerpt" style="font-size:0.85rem;margin:0;">Liest zuerst <code>dist/api/v1/*.json</code> lokal und fällt sonst automatisch auf das CDN mit 5-Minuten-Cache zurück.</p>
+                    <h3 class="card-title" style="font-size:0.98rem;margin-bottom:0.3rem;">Local-first &amp; Deployment</h3>
+                    <p class="card-excerpt" style="font-size:0.85rem;margin:0;">Liest zuerst <code>dist/api/v1/*.json</code> lokal und fällt sonst auf GitHub Pages CDN (5-Minuten-Cache) zurück. MCP lässt sich auf Vercel, Cloudflare Workers oder PaaS deployen.</p>
                   </div>
                   <div class="card" style="padding:1rem;">
                     <h3 class="card-title" style="font-size:0.98rem;margin-bottom:0.3rem;"><code>stdio</code> &amp; HTTP-Sicherheit</h3>
-                    <p class="card-excerpt" style="font-size:0.85rem;margin:0;">Im <code>stdio</code>-Modus niemals nach <code>stdout</code> loggen (<code>console.error</code>). Bei HTTP immer <code>MCP_BEARER_TOKEN</code> setzen.</p>
+                    <p class="card-excerpt" style="font-size:0.85rem;margin:0;">Im <code>stdio</code>-Modus niemals nach <code>stdout</code> loggen (<code>console.error</code>). Bei HTTP immer <code>MCP_BEARER_TOKEN</code> setzen (<code>401</code> bei Fehlschlag).</p>
                   </div>
                   <div class="card" style="padding:1rem;">
-                    <h3 class="card-title" style="font-size:0.98rem;margin-bottom:0.3rem;">Read-Only &amp; Urheberrecht</h3>
-                    <p class="card-excerpt" style="font-size:0.85rem;margin:0;">Keine unlizenzierten Bibel-Volltexte (Links führen zu Bible.com); Inhaltsrechte liegen bei Joyce Meyer Ministries.</p>
+                    <h3 class="card-title" style="font-size:0.98rem;margin-bottom:0.3rem;">FAQ, Changelog &amp; Mitwirken</h3>
+                    <p class="card-excerpt" style="font-size:0.85rem;margin:0;">Keine unlizenzierten Bibel-Volltexte (Links zu Bible.com); Inhaltsrechte liegen bei Joyce Meyer Ministries. Änderungen über Feature-Branch, <code>npm test</code> &amp; Pull Request auf GitHub einreichen.</p>
                   </div>
                 </div>
               </div>
 
-              <div class="notice-box">
-                <strong>Rechte &amp; Hinweise:</strong>
-                Dieses Archiv ist unabhängig. Es werden keine unlizenzierten Bibel-Volltexte ausgeliefert (Verweise führen zu Bible.com); alle Originalrechte liegen bei Joyce Meyer Ministries.
+              <div id="docs-search-empty" class="notice-box" hidden>
+                Keine passenden Kapitel für diesen Suchbegriff gefunden. Mit <code>Escape</code> zurücksetzen.
+              </div>
+
+              <nav class="docs-prev-next" aria-label="Kapitelnavigation">
+                <a id="docs-prev-link" href="#api-quickstart" hidden>
+                  <span class="docs-prev-next-label">← Vorheriges Kapitel</span>
+                  <span class="docs-prev-next-title"></span>
+                </a>
+                <a id="docs-next-link" href="#date-limit-offset" hidden>
+                  <span class="docs-prev-next-label">Nächstes Kapitel →</span>
+                  <span class="docs-prev-next-title"></span>
+                </a>
+              </nav>
+
+                </div>
               </div>
             </div>
           </section>
