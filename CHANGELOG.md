@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-30
 
+- `ffd1e7c` – docs(de): document Date Range Picker in README and MCP search_content params
 - `4f9f9fc` – Merge pull request #66 from joycemeyer-de/fix/compare-banner-hidden
 - `0da713d` – fix(de): hide .search-compare-banner when [hidden] is set
 - `905a3a8` – Merge pull request #64 from joycemeyer-de/feat/mcp-search-date-range
