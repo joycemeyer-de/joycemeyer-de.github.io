@@ -370,8 +370,8 @@ export async function fetchLiveGermanSources(archiveDir) {
   const postsById = new Map(existingPosts.map((p) => [p.postId, p]));
   const videosById = new Map(existingVideos.map((v) => [v.videoId, v]));
 
-  // 1. Official German Daily Devotionals (joyce-meyer.de WP REST API, pages 1..3 = up to 300)
-  for (let page = 1; page <= 3; page += 1) {
+  // 1. Official German Daily Devotionals (joyce-meyer.de WP REST API, all available pages)
+  for (let page = 1; page <= 15; page += 1) {
     try {
       const raw = await fetchText(
         `https://www.joyce-meyer.de/wp-json/wp/v2/joyce_andacht?per_page=100&page=${page}`
@@ -540,7 +540,7 @@ export async function fetchLiveGermanSources(archiveDir) {
 
   try {
     const plHtml = await fetchText('https://www.youtube.com/@JoyceMeyerDeutsch/playlists');
-    const plIds = Array.from(new Set([...plHtml.matchAll(/"playlistId":"(PL[^"]+)"/g)].map((m) => m[1]))).slice(0, 6);
+    const plIds = Array.from(new Set([...plHtml.matchAll(/"playlistId":"(PL[^"]+)"/g)].map((m) => m[1])));
     for (const plId of plIds) {
       try {
         const html = await fetchText(`https://www.youtube.com/playlist?list=${plId}`);
