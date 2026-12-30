@@ -1262,10 +1262,11 @@ export function buildStaticSite(options = {}) {
                     ${renderIcon('calendar', 16)}
                     <span class="drp-trigger-text">
                       <span class="drp-trigger-preset" id="drp-preset-label">Gesamter Zeitraum</span>
-                      <span class="drp-trigger-range" id="drp-range-label">Alle Daten</span>
+                      <span class="drp-trigger-range" id="drp-range-label" hidden></span>
                     </span>
-                    ${renderIcon('chevron-down', 14)}
+                    <span class="drp-trigger-chevron" aria-hidden="true">${renderIcon('chevronDown', 14)}</span>
                   </button>
+                  <button type="button" id="drp-clear" class="drp-clear" aria-label="Datumsfilter löschen" title="Datumsfilter löschen" hidden>${renderIcon('x', 14)}</button>
                   <div id="drp-popover" class="drp-popover" role="dialog" aria-label="Zeitraum auswählen" hidden></div>
                 </div>
                 <button type="submit" class="btn btn-primary">${renderIcon('search', 16)} Suchen</button>
