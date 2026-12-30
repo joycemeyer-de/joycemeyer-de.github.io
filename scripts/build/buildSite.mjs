@@ -1496,12 +1496,19 @@ export function buildStaticSite(options = {}) {
                 <pre id="api-response-output" class="api-output-pre">Loading...</pre>
               </div>
 
-              <div class="notice-box" style="margin-bottom:1.75rem;">
-                <strong>Hinweis zu Datum, Limit &amp; Offset:</strong>
-                <strong>Datum</strong> (<code>from</code>–<code>to</code> im Format <code>YYYY-MM-DD</code> bzw. Presets) filtert <code>search-index.json</code>, <code>devotionals.json</code>, <code>posts.json</code> und <code>videos.json</code>.
-                <strong>Limit</strong> (<code>1–500</code>) begrenzt die Trefferzahl pro Abruf; <strong>Offset</strong> (<code>0+</code>) überspringt so viele Einträge (z. B. Seite 1: <code>limit=50, offset=0</code> · Seite 2: <code>limit=50, offset=50</code>).
-                Da GitHub Pages statische JSON-Dateien ausliefert, filtert der Live-Tester im Browser (und erzeugt den passenden <code>jq</code>-Befehl); direkte URL-Parameter wie <code>?from=...&amp;to=...&amp;limit=50&amp;offset=0</code> bietet der MCP-HTTP-Endpunkt <code>GET /api/v1/search</code>.
-                Siehe <a href="${withBase(basePath, '/docs/#date-limit-offset')}">Dokumentation zu Datum, Limit &amp; Offset</a>.
+              <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-bottom:1.75rem;">
+                <div class="card" style="padding:0.95rem;">
+                  <div class="card-meta"><span class="badge">Datum · from / to</span></div>
+                  <p class="card-excerpt" style="font-size:0.84rem;margin:0;">Filtert <code>search-index.json</code>, <code>devotionals.json</code>, <code>posts.json</code> &amp; <code>videos.json</code> nach <code>YYYY-MM-DD</code>.</p>
+                </div>
+                <div class="card" style="padding:0.95rem;">
+                  <div class="card-meta"><span class="badge">Limit (1–500) &amp; Offset (0+)</span></div>
+                  <p class="card-excerpt" style="font-size:0.84rem;margin:0;"><strong>Limit</strong> begrenzt Treffer, <strong>Offset</strong> blättert weiter (z. B. Seite 2: <code>limit=50, offset=50</code>).</p>
+                </div>
+                <div class="card" style="padding:0.95rem;">
+                  <div class="card-meta"><span class="badge">Statisch vs. REST</span></div>
+                  <p class="card-excerpt" style="font-size:0.84rem;margin:0;">Live-Tester filtert im Browser &amp; baut <code>jq</code>-cURL; URL-Query bietet <code>GET /api/v1/search</code> (<a href="${withBase(basePath, '/docs/#date-limit-offset')}">Docs</a>).</p>
+                </div>
               </div>
 
               <div class="prose-card" style="margin-bottom:2rem;overflow-x:auto;">
@@ -2072,16 +2079,17 @@ export function buildStaticSite(options = {}) {
                     ${mcpManifest.tools.map((t) => `<tr><td><code>${escapeHtml(t.name)}</code></td><td><code>${escapeHtml(mcpToolParams[t.name] || '—')}</code></td><td>${escapeHtml(t.description)}</td></tr>`).join('')}
                   </tbody>
                 </table>
-                <div class="notice-box" style="margin:1rem 0 0;">
-                  <strong>Datum, Limit &amp; Offset im MCP-Server:</strong>
-                  <code>search_content</code>, <code>get_latest_items</code> und <code>list_categories_and_filter</code> unterstützen <code>limit</code> (<code>1–500</code>) sowie <code>offset</code> (<code>0+</code> für Paginierung).
-                  <code>search_content</code> akzeptiert zusätzlich Datums-Presets (<code>today</code>, <code>yesterday</code>, <code>last7</code>, <code>last30</code>, <code>last90</code>, <code>lastMonth</code>, <code>lastYear</code>, <code>weekToDate</code>, <code>monthToDate</code>, <code>yearToDate</code>, <code>allTime</code>), benutzerdefinierte Grenzen (<code>from</code>/<code>to</code> als <code>YYYY-MM-DD</code>) und <code>compare</code> (<code>none</code> | <code>prev</code> | <code>yoy</code>).
-                  <code>get_daily_verse_and_inspiration</code> nutzt ohne <code>date</code> automatisch das aktuelle Datum in <code>Europe/Berlin</code>.
-                  Im HTTP-/Vercel-/Worker-Modus steht zudem <code>GET /api/v1/search?q=&amp;from=&amp;to=&amp;limit=1..500&amp;offset=0+</code> bereit (<a href="${withBase(basePath, '/docs/#date-limit-offset')}">Details in den Docs</a>).
-                </div>
                 <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:1rem;">
                   <div class="card" style="padding:0.95rem;">
-                    <div class="card-meta"><span class="badge">Protokoll &amp; Umfang</span></div>
+                    <div class="card-meta"><span class="badge">Datum &amp; Compare</span></div>
+                    <p class="card-excerpt" style="font-size:0.84rem;margin:0;"><code>search_content</code> nutzt <code>from</code>/<code>to</code> (<code>YYYY-MM-DD</code>), Presets (<code>today</code>, <code>last7</code>, <code>last30</code>, …) &amp; <code>compare</code> (<code>none</code> | <code>prev</code> | <code>yoy</code>). Tagesvers-Default: <code>Europe/Berlin</code>.</p>
+                  </div>
+                  <div class="card" style="padding:0.95rem;">
+                    <div class="card-meta"><span class="badge">Limit (1–500) &amp; Offset</span></div>
+                    <p class="card-excerpt" style="font-size:0.84rem;margin:0;"><code>search_content</code>, <code>get_latest_items</code> &amp; <code>list_categories_and_filter</code> unterstützen <code>limit</code> (<code>1–500</code>) &amp; <code>offset</code> (<code>0+</code>), ebenso REST <code>GET /api/v1/search</code> (<a href="${withBase(basePath, '/docs/#date-limit-offset')}">Docs</a>).</p>
+                  </div>
+                  <div class="card" style="padding:0.95rem;">
+                    <div class="card-meta"><span class="badge">Protokoll &amp; Scope</span></div>
                     <p class="card-excerpt" style="font-size:0.84rem;margin:0;">Implementiert ausschließlich <strong>9 Read-Only Tools</strong> mit Zod-Validierung (keine MCP Resources oder Prompts). Nutzt <code>@modelcontextprotocol/sdk</code> über <code>stdio</code> und zustandsloses <code>Streamable HTTP</code>.</p>
                   </div>
                   <div class="card" style="padding:0.95rem;">
