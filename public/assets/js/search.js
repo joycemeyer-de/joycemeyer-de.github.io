@@ -414,7 +414,10 @@
         <div class="drp-main">
           <div class="drp-main-head">
             <div class="drp-section-title">Benutzerdefinierter Zeitraum</div>
-            <button type="button" class="drp-clear-inline" data-drp-clear ${!hasRange ? 'hidden' : ''}>Datum löschen</button>
+            <div class="drp-main-actions">
+              <button type="button" class="drp-clear-inline" data-drp-clear ${!hasRange ? 'hidden' : ''}>Datum löschen</button>
+              <button type="button" class="drp-close-btn" data-drp-close aria-label="Schließen" title="Schließen">✕</button>
+            </div>
           </div>
           <div class="drp-range-inputs">
             <button type="button" class="drp-date-pill ${activeEndpoint === 'from' ? 'is-active' : ''}" data-drp-endpoint="from">${escapeHtml(currentState.from ? formatDisplayDate(currentState.from) : 'Startdatum')}</button>
@@ -473,6 +476,14 @@
 
       drpPopover.querySelectorAll('[data-drp-clear]').forEach((btn) => {
         btn.addEventListener('click', clearDateFilter);
+      });
+
+      drpPopover.querySelectorAll('[data-drp-close]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          drpPopover.hidden = true;
+          drpTrigger.setAttribute('aria-expanded', 'false');
+          drpTrigger.focus();
+        });
       });
 
       drpPopover.querySelectorAll('[data-drp-endpoint]').forEach((btn) => {

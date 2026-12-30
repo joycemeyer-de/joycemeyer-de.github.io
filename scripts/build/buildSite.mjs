@@ -1235,6 +1235,20 @@ export function buildStaticSite(options = {}) {
                   <p class="section-subtitle">Durchsuche alle deutschsprachigen Andachten, Videos, Beiträge und Bibelstellen</p>
                 </div>
               </div>
+              <div class="search-date-bar">
+                <div id="date-range-picker" class="drp-wrap">
+                  <button type="button" id="drp-trigger" class="drp-trigger" aria-haspopup="dialog" aria-expanded="false">
+                    ${renderIcon('calendar', 16)}
+                    <span class="drp-trigger-text">
+                      <span class="drp-trigger-preset" id="drp-preset-label">Gesamter Zeitraum</span>
+                      <span class="drp-trigger-range" id="drp-range-label" hidden></span>
+                    </span>
+                    <span class="drp-trigger-chevron" aria-hidden="true">${renderIcon('chevronDown', 14)}</span>
+                  </button>
+                  <button type="button" id="drp-clear" class="drp-clear" aria-label="Datumsfilter löschen" title="Datumsfilter löschen" hidden>${renderIcon('x', 14)}</button>
+                  <div id="drp-popover" class="drp-popover" role="dialog" aria-label="Zeitraum auswählen" hidden></div>
+                </div>
+              </div>
               <form id="global-search-form" class="filter-bar" role="search">
                 <label class="sr-only" for="search-q">Suchbegriff</label>
                 <div class="search-input-wrap">
@@ -1257,18 +1271,6 @@ export function buildStaticSite(options = {}) {
                   <option value="date_desc">Neueste zuerst</option>
                   <option value="date_asc">Älteste zuerst</option>
                 </select>
-                <div id="date-range-picker" class="drp-wrap">
-                  <button type="button" id="drp-trigger" class="drp-trigger" aria-haspopup="dialog" aria-expanded="false">
-                    ${renderIcon('calendar', 16)}
-                    <span class="drp-trigger-text">
-                      <span class="drp-trigger-preset" id="drp-preset-label">Gesamter Zeitraum</span>
-                      <span class="drp-trigger-range" id="drp-range-label" hidden></span>
-                    </span>
-                    <span class="drp-trigger-chevron" aria-hidden="true">${renderIcon('chevronDown', 14)}</span>
-                  </button>
-                  <button type="button" id="drp-clear" class="drp-clear" aria-label="Datumsfilter löschen" title="Datumsfilter löschen" hidden>${renderIcon('x', 14)}</button>
-                  <div id="drp-popover" class="drp-popover" role="dialog" aria-label="Zeitraum auswählen" hidden></div>
-                </div>
                 <button type="submit" class="btn btn-primary">${renderIcon('search', 16)} Suchen</button>
               </form>
               <p id="search-summary" style="color:var(--text-secondary);margin-bottom:1rem;font-weight:600;"></p>
