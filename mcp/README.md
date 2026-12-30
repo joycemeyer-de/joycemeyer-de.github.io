@@ -94,14 +94,14 @@ Der `mcp/`-Ordner kann für jedes Projekt getrennt ausgerollt werden:
 
 | Tool | Zweck | Wichtige Parameter |
 | :--- | :--- | :--- |
-| `search_content` | Volltext- & Datumssuche über Andachten, Beiträge und Videos | `query?`, `type?`, `preset?`, `from?`, `to?`, `compare?`, `limit?` (`1–100`), `offset?` |
+| `search_content` | Volltext- & Datumssuche über Andachten, Beiträge und Videos | `query?`, `type?`, `preset?`, `from?`, `to?`, `compare?`, `limit?` (`1–500`), `offset?` |
 | `get_daily_verse_and_inspiration` | Heutiger (`Europe/Berlin`) oder datumsbezogener Bibelvers & Tagesandacht | `date?` (`YYYY-MM-DD`) |
-| `get_latest_items` | Neueste Andachten, Beiträge oder Videos | `kind`, `limit?` (`1–100`), `offset?` |
+| `get_latest_items` | Neueste Andachten, Beiträge oder Videos | `kind`, `limit?` (`1–500`), `offset?` |
 | `get_resources` | Bücher, Hörbücher, Podcasts, Studienführer und Sendeplan | `category?` |
 | `lookup_shortlink` | `/s/<code>/`-Kurzlinks auflösen | `code` |
 | `list_bible_books` | 66 Bibelbücher mit offiziellen Bible.com-Links | `—` |
 | `get_archive_stats` | Archiv-Zähler, API-Version und letzter Sync-Zeitstempel | `—` |
-| `list_categories_and_filter` | Kategorien auflisten oder Inhalte nach Kategorie-Slug filtern | `category?`, `limit?` (`1–100`), `offset?` |
+| `list_categories_and_filter` | Kategorien auflisten oder Inhalte nach Kategorie-Slug filtern | `category?`, `limit?` (`1–500`), `offset?` |
 | `get_share_and_qr_links` | Kanonische/Kurz-URLs, Telegram-/WhatsApp-/X-Teilen-Links und QR-PNG-URL | `input` |
 
 ---
