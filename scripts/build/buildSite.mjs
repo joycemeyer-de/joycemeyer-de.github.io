@@ -176,7 +176,9 @@ export function buildStaticSite(options = {}) {
       : devotionals[0] || allContents[0];
 
     const todayVerseRow =
-      dailyVersesRows.find((r) => r.verse_date === todayIso) || dailyVersesRows[0] || null;
+      dailyVersesRows.find((r) => r.verse_date === todayIso) ||
+      dailyVersesRows[dailyVersesRows.length - 1] ||
+      null;
 
     const bibleBooks = JSON.parse(fs.readFileSync(path.join(CONFIG_DIR, 'bible-books.json'), 'utf8'));
     const allRefs = db.prepare('SELECT * FROM bible_references ORDER BY book_code ASC, chapter ASC').all();
