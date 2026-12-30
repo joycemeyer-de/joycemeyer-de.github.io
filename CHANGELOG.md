@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-30
 
+- `38d7ceb` – Merge pull request #140 from joycemeyer-de/fix/swift-tuple-return
+- `d83a4ca` – fix(ci): return (Data, Int) from Linux Swift syncFetch instead of URLResponse()
 - `c147aa7` – Merge pull request #138 from joycemeyer-de/fix/swift-sendable-box
 - `8ffdb1e` – fix(ci): use Sendable SyncBox and global URLSession replacement for Linux Swift 6
 - `7755077` – Merge pull request #136 from joycemeyer-de/fix/verify-docs-swift-dart
