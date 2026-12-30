@@ -184,6 +184,194 @@
       if (el) el.addEventListener('change', executeRequest);
     });
 
+    (function initApiDatePicker() {
+      const drpTrigger = document.getElementById('api-drp-trigger');
+      const drpClear = document.getElementById('api-drp-clear');
+      const drpPopover = document.getElementById('api-drp-popover');
+      const drpPresetLabel = document.getElementById('api-drp-preset-label');
+      const drpRangeLabel = document.getElementById('api-drp-range-label');
+      if (!drpTrigger || !drpPopover) return;
+
+      const MONTHS_DE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+      const MONTHS_SHORT = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+      const DOW_DE = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+      const PRESETS = [
+        { id: 'today', label: 'Heute' },
+        { id: 'yesterday', label: 'Gestern' },
+        { id: 'last7', label: 'Letzte 7 Tage' },
+        { id: 'last30', label: 'Letzte 30 Tage' },
+        { id: 'last90', label: 'Letzte 90 Tage' },
+        { id: 'lastMonth', label: 'Letzter Monat' },
+        { id: 'lastYear', label: 'Letztes Jahr' },
+        { id: 'weekToDate', label: 'Aktuelle Woche' },
+        { id: 'monthToDate', label: 'Aktueller Monat' },
+        { id: 'yearToDate', label: 'Aktuelles Jahr' },
+        { id: 'allTime', label: 'Gesamter Zeitraum' },
+      ];
+      const pad = (n) => String(n).padStart(2, '0');
+      const toIso = (y, m, d) => `${y}-${pad(m)}-${pad(d)}`;
+      const parseIso = (s) => {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+        return m ? { y: Number(m[1]), m: Number(m[2]), d: Number(m[3]) } : null;
+      };
+      const addDays = (iso, delta) => {
+        const p = parseIso(iso);
+        if (!p) return '';
+        const dt = new Date(Date.UTC(p.y, p.m - 1, p.d + delta));
+        return toIso(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+      };
+      const daysInMonth = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+      const todayIso = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      const todayP = parseIso(todayIso);
+
+      let state = { preset: 'allTime', from: '', to: '' };
+      let viewY = todayP.y;
+      let viewM = todayP.m;
+      let activeEndpoint = 'from';
+
+      function resolvePreset(id) {
+        const { y, m } = todayP;
+        switch (id) {
+          case 'today': return { from: todayIso, to: todayIso };
+          case 'yesterday': { const yd = addDays(todayIso, -1); return { from: yd, to: yd }; }
+          case 'last7': return { from: addDays(todayIso, -6), to: todayIso };
+          case 'last30': return { from: addDays(todayIso, -29), to: todayIso };
+          case 'last90': return { from: addDays(todayIso, -89), to: todayIso };
+          case 'lastMonth': { const pm = m === 1 ? 12 : m - 1; const py = m === 1 ? y - 1 : y; return { from: toIso(py, pm, 1), to: toIso(py, pm, daysInMonth(py, pm)) }; }
+          case 'lastYear': return { from: toIso(y - 1, 1, 1), to: toIso(y - 1, 12, 31) };
+          case 'weekToDate': { const dow = (new Date(Date.UTC(y, m - 1, todayP.d)).getUTCDay() + 6) % 7; return { from: addDays(todayIso, -dow), to: todayIso }; }
+          case 'monthToDate': return { from: toIso(y, m, 1), to: todayIso };
+          case 'yearToDate': return { from: toIso(y, 1, 1), to: todayIso };
+          default: return { from: '', to: '' };
+        }
+      }
+      function fmtShort(iso) {
+        const p = parseIso(iso);
+        return p ? `${p.d}. ${MONTHS_SHORT[p.m - 1]} ${p.y}` : '';
+      }
+      function syncState() {
+        if (fromInput) fromInput.value = state.from;
+        if (toInput) toInput.value = state.to;
+        const pObj = PRESETS.find((p) => p.id === state.preset);
+        const has = Boolean(state.from && state.to);
+        if (drpPresetLabel) drpPresetLabel.textContent = pObj ? pObj.label : 'Benutzerdefiniert';
+        if (drpRangeLabel) {
+          drpRangeLabel.textContent = has ? (state.from === state.to ? fmtShort(state.from) : `${fmtShort(state.from)} – ${fmtShort(state.to)}`) : '';
+          drpRangeLabel.hidden = !has;
+        }
+        drpTrigger.classList.toggle('is-filtered', has);
+        if (drpClear) drpClear.hidden = !has;
+        executeRequest();
+      }
+      function clearAll() {
+        activeEndpoint = 'from';
+        state = { preset: 'allTime', from: '', to: '' };
+        syncState();
+        if (!drpPopover.hidden) renderPopover();
+      }
+      function renderMonth(y, m) {
+        const firstDow = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
+        const total = daysInMonth(y, m);
+        const pm = m === 1 ? 12 : m - 1;
+        const py = m === 1 ? y - 1 : y;
+        const prevDays = daysInMonth(py, pm);
+        const cells = [];
+        for (let i = firstDow - 1; i >= 0; i -= 1) cells.push({ iso: toIso(py, pm, prevDays - i), d: prevDays - i, out: true });
+        for (let d = 1; d <= total; d += 1) cells.push({ iso: toIso(y, m, d), d, out: false });
+        const nm = m === 12 ? 1 : m + 1;
+        const ny = m === 12 ? y + 1 : y;
+        for (let d = 1; cells.length < 42; d += 1) cells.push({ iso: toIso(ny, nm, d), d, out: true });
+        return `<div><div class="drp-cal-title">${MONTHS_DE[m - 1]} ${y}</div><div class="drp-cal-grid">${DOW_DE.map((w) => `<span class="drp-dow">${w}</span>`).join('')}${cells.map((c) => {
+          const isStart = state.from === c.iso;
+          const isEnd = state.to === c.iso;
+          const inR = Boolean(state.from && state.to && c.iso > state.from && c.iso < state.to);
+          const isToday = c.iso === todayIso;
+          return `<button type="button" class="drp-day${c.out ? ' is-outside' : ''}${inR ? ' is-in-range' : ''}${isStart ? ' is-start' : ''}${isEnd ? ' is-end' : ''}${isToday ? ' is-today' : ''}" data-drp-day="${c.iso}">${c.d}</button>`;
+        }).join('')}</div></div>`;
+      }
+      function renderPopover() {
+        const nm = viewM === 12 ? 1 : viewM + 1;
+        const ny = viewM === 12 ? viewY + 1 : viewY;
+        const has = Boolean(state.from && state.to);
+        const years = [];
+        for (let y = todayP.y; y >= 2010; y -= 1) years.push(`<option value="${y}" ${y === viewY ? 'selected' : ''}>${y}</option>`);
+        drpPopover.innerHTML = `
+          <div class="drp-sidebar">
+            <div class="drp-sidebar-title">Schnellfilter</div>
+            ${PRESETS.map((pr) => `<button type="button" class="drp-preset-btn ${state.preset === pr.id ? 'is-active' : ''}" data-drp-preset="${pr.id}">${pr.label}</button>`).join('')}
+          </div>
+          <div class="drp-main">
+            <div class="drp-main-head">
+              <div class="drp-section-title">Benutzerdefinierter Zeitraum</div>
+              <div class="drp-main-actions">
+                <button type="button" class="drp-clear-inline" data-drp-clear ${!has ? 'hidden' : ''}>Datum löschen</button>
+                <button type="button" class="drp-close-btn" data-drp-close aria-label="Schließen" title="Schließen">✕</button>
+              </div>
+            </div>
+            <div class="drp-range-inputs">
+              <button type="button" class="drp-date-pill ${activeEndpoint === 'from' ? 'is-active' : ''}" data-drp-endpoint="from">${state.from ? fmtShort(state.from) : 'Startdatum'}</button>
+              <button type="button" class="drp-date-pill ${activeEndpoint === 'to' ? 'is-active' : ''}" data-drp-endpoint="to">${state.to ? fmtShort(state.to) : 'Enddatum'}</button>
+            </div>
+            <div class="drp-cal-nav">
+              <button type="button" class="drp-nav-btn" data-drp-nav="-1" aria-label="Vorheriger Monat">◀</button>
+              <div class="drp-nav-selects">
+                <select data-drp-month aria-label="Monat">${MONTHS_DE.map((mn, i) => `<option value="${i + 1}" ${i + 1 === viewM ? 'selected' : ''}>${mn}</option>`).join('')}</select>
+                <select data-drp-year aria-label="Jahr">${years.join('')}</select>
+              </div>
+              <button type="button" class="drp-nav-btn" data-drp-nav="1" aria-label="Nächster Monat">▶</button>
+            </div>
+            <div class="drp-calendars">${renderMonth(viewY, viewM)}${renderMonth(ny, nm)}</div>
+          </div>`;
+        drpPopover.querySelectorAll('[data-drp-preset]').forEach((b) => b.addEventListener('click', () => {
+          const r = resolvePreset(b.dataset.drpPreset);
+          state = { preset: b.dataset.drpPreset, from: r.from, to: r.to };
+          if (r.from) { const p = parseIso(r.from); viewY = p.y; viewM = p.m; }
+          syncState(); renderPopover();
+        }));
+        drpPopover.querySelectorAll('[data-drp-clear]').forEach((b) => b.addEventListener('click', clearAll));
+        drpPopover.querySelectorAll('[data-drp-close]').forEach((b) => b.addEventListener('click', () => {
+          drpPopover.hidden = true; drpTrigger.setAttribute('aria-expanded', 'false'); drpTrigger.focus();
+        }));
+        drpPopover.querySelectorAll('[data-drp-endpoint]').forEach((b) => b.addEventListener('click', () => { activeEndpoint = b.dataset.drpEndpoint; renderPopover(); }));
+        drpPopover.querySelectorAll('[data-drp-nav]').forEach((b) => b.addEventListener('click', () => {
+          viewM += Number(b.dataset.drpNav);
+          if (viewM < 1) { viewM = 12; viewY -= 1; } else if (viewM > 12) { viewM = 1; viewY += 1; }
+          renderPopover();
+        }));
+        drpPopover.querySelector('[data-drp-month]')?.addEventListener('change', (e) => { viewM = Number(e.target.value); renderPopover(); });
+        drpPopover.querySelector('[data-drp-year]')?.addEventListener('change', (e) => { viewY = Number(e.target.value); renderPopover(); });
+        drpPopover.querySelectorAll('[data-drp-day]').forEach((b) => b.addEventListener('click', () => {
+          const clicked = b.dataset.drpDay;
+          let { from, to } = state;
+          if (activeEndpoint === 'from' || !from || (from && to && clicked < from)) {
+            from = clicked; to = clicked; activeEndpoint = 'to';
+          } else {
+            to = clicked; if (to < from) { const t = from; from = to; to = t; } activeEndpoint = 'from';
+          }
+          state = { preset: 'custom', from, to };
+          syncState(); renderPopover();
+        }));
+      }
+      drpPopover.addEventListener('click', (e) => e.stopPropagation());
+      drpClear?.addEventListener('click', (e) => { e.stopPropagation(); clearAll(); });
+      drpTrigger.addEventListener('click', () => {
+        const opening = drpPopover.hidden;
+        drpPopover.hidden = !opening;
+        drpTrigger.setAttribute('aria-expanded', String(opening));
+        if (opening) renderPopover();
+      });
+      document.addEventListener('click', (e) => {
+        if (!drpPopover.hidden && e.target.isConnected && !e.target.closest('#api-drp')) {
+          drpPopover.hidden = true; drpTrigger.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !drpPopover.hidden) {
+          drpPopover.hidden = true; drpTrigger.setAttribute('aria-expanded', 'false'); drpTrigger.focus();
+        }
+      });
+    })();
+
     updatePreview();
     executeRequest();
   }
