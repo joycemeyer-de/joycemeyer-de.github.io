@@ -47,7 +47,20 @@ function makeLangExamples({ dailyUrl, searchUrl, devUrl, booksUrl }) {
     {
       caseId: 'search',
       caseLabel: '2. Suchindex (search-index.json · Zeitraum & Limit)',
-      examples: buildSet(searchUrl, `[.[] | select(.date >= "2026-01-01" and .date <= "2026-12-31")][:10] | map({title, date, type})`, `const items = await res.json();\nconst filtered = items.filter((x) => x.date >= '2026-01-01' && x.date <= '2026-12-31');\nconsole.log(filtered.slice(0, 10));`, `filtered = [x for x in data if "2026-01-01" <= x.get("date", "") <= "2026-12-31"]\nprint(f"Treffer: {len(filtered[:10])} / {len(filtered)}")`, `print(String(data: data, encoding: .utf8)?.prefix(200) ?? "")`, `println(raw.take(200))`, `print(data.length);`, `println!("{}", data);`, `Console.WriteLine(doc.RootElement);`, `print_r(array_slice($data, 0, 3));`, `puts data.size`, `std::cout << data.dump(2).substr(0, 200) << std::endl;`),
+      examples: buildSet(
+        searchUrl,
+        `[.[] | select(.date >= "2026-01-01" and .date <= "2026-12-31")][0:10] | map({title, date, type})`,
+        `const items = await res.json();\nconst filtered = items.filter((x) => x.date >= '2026-01-01' && x.date <= '2026-12-31');\nconsole.log(filtered.slice(0, 10));`,
+        `filtered = [x for x in data if "2026-01-01" <= x.get("date", "") <= "2026-12-31"]\nprint(f"Treffer: {len(filtered[:10])} / {len(filtered)}")`,
+        `let arr = (try? JSONSerialization.jsonObject(with: data) as? [[String: Any]]) ?? []\nlet filtered = arr.filter { ($0["date"] as? String ?? "") >= "2026-01-01" && ($0["date"] as? String ?? "") <= "2026-12-31" }\nprint(Array(filtered.prefix(10)))`,
+        `val arr = JSONArray(raw)\n    val filtered = (0 until arr.length()).map { arr.getJSONObject(it) }.filter { it.optString("date") in "2026-01-01".."2026-12-31" }\n    println(filtered.take(10))`,
+        `final filtered = (data as List).where((x) => x['date'].compareTo('2026-01-01') >= 0 && x['date'].compareTo('2026-12-31') <= 0).take(10).toList();\n  print(filtered.length);`,
+        `let filtered: Vec<&Value> = data.as_array().unwrap().iter().filter(|x| { let d = x["date"].as_str().unwrap_or(""); d >= "2026-01-01" && d <= "2026-12-31" }).take(10).collect();\n    println!("Treffer: {}", filtered.len());`,
+        `var filtered = doc.RootElement.EnumerateArray().Where(x => string.Compare(x.GetProperty("date").GetString(), "2026-01-01") >= 0 && string.Compare(x.GetProperty("date").GetString(), "2026-12-31") <= 0).Take(10);\nConsole.WriteLine(filtered.Count());`,
+        `$filtered = array_filter($data, fn($x) => ($x['date'] ?? '') >= '2026-01-01' && ($x['date'] ?? '') <= '2026-12-31');\nprint_r(array_slice($filtered, 0, 10));`,
+        `filtered = data.select { |x| x['date'].to_s.between?('2026-01-01', '2026-12-31') }.first(10)\nputs filtered.size`,
+        `int count = 0; for (auto& x : data) { std::string d = x.value("date", ""); if (d >= "2026-01-01" && d <= "2026-12-31" && count < 10) count++; }\n    std::cout << count << std::endl;`
+      ),
     },
     {
       caseId: 'devotionals',
