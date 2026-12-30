@@ -2826,6 +2826,11 @@ main {
   justify-content: flex-start;
 }
 
+.api-console .drp-popover {
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+}
+
 .drp-wrap {
   position: relative;
   display: inline-flex;
