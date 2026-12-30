@@ -1368,6 +1368,7 @@ export function buildStaticSite(options = {}) {
         '/api/v1/videos.json': { get: { summary: 'Liste der YouTube-Videos' } },
         '/api/v1/categories.json': { get: { summary: '9 Themenbereiche' } },
         '/api/v1/resources.json': { get: { summary: 'Offizielle deutsche Ressourcen' } },
+        '/api/v1/shortlinks.json': { get: { summary: 'ShortLink-Verzeichnis' } },
         '/api/v1/bible/translations.json': { get: { summary: 'Deutsche Bibelübersetzungen' } },
         '/api/v1/bible/books.json': { get: { summary: '66 Bücher der Bibel' } },
         '/api/v1/search-index.json': { get: { summary: 'Vollständiger Suchindex' } },
@@ -2397,13 +2398,13 @@ export function buildStaticSite(options = {}) {
                   </thead>
                   <tbody>
                     <tr><td><code>/api/v1/meta.json</code></td><td>Metadaten-Objekt</td><td><code>version</code>, <code>language</code>, <code>generatedAt</code>, <code>counts</code>, <code>dateRange</code></td></tr>
-                    <tr><td><code>/api/v1/daily.json</code></td><td><code>verses[YYYY-MM-DD]</code>, <code>_fallback</code></td><td><code>refKey</code>, <code>displayLocal</code>, <code>bibleUrl</code></td></tr>
-                    <tr><td><code>/api/v1/devotionals.json</code></td><td>Array von Objekten</td><td><code>id</code>, <code>title</code>, <code>date</code>, <code>category</code>, <code>url</code>, <code>shortUrl</code></td></tr>
-                    <tr><td><code>/api/v1/posts.json</code> &amp; <code>videos.json</code></td><td>Array von Objekten</td><td><code>id</code>, <code>title</code>, <code>date</code>, <code>category</code>, <code>youtubeVideoId</code>, <code>shortUrl</code></td></tr>
-                    <tr><td><code>/api/v1/search-index.json</code></td><td>Array (DE/EN) · <code>items[]</code> (FA)</td><td><code>id</code>, <code>type</code>, <code>title</code>, <code>date</code>, <code>category</code>, <code>url</code></td></tr>
-                    <tr><td><code>/api/v1/categories.json</code> &amp; <code>resources.json</code></td><td>Array / Objekt</td><td><code>slug</code>, <code>title</code>, <code>count</code>, <code>url</code></td></tr>
+                    <tr><td><code>/api/v1/daily.json</code></td><td><code>verses[YYYY-MM-DD]</code>, <code>_fallback</code></td><td><code>refKey</code>, <code>displayLocal</code>, <code>bibleComPath</code>, <code>bibleComUrl</code></td></tr>
+                    <tr><td><code>/api/v1/devotionals.json</code></td><td>Array von Objekten</td><td><code>id</code>, <code>title</code>, <code>date</code>, <code>url</code>, <code>shortUrl</code></td></tr>
+                    <tr><td><code>/api/v1/posts.json</code> &amp; <code>videos.json</code></td><td>Array von Objekten</td><td><code>id</code>, <code>title</code>, <code>date</code>, <code>youtubeVideoId</code>, <code>shortUrl</code></td></tr>
+                    <tr><td><code>/api/v1/search-index.json</code></td><td>Array (DE/EN) · <code>items[]</code> (FA)</td><td><code>id</code>, <code>type</code>, <code>title</code>, <code>date</code>, <code>categories</code>, <code>url</code></td></tr>
+                    <tr><td><code>/api/v1/categories.json</code> &amp; <code>resources.json</code></td><td>Array / Objekt</td><td><code>slug</code>, <code>name_local</code>, <code>item_count</code>, <code>shortUrl</code></td></tr>
                     <tr><td><code>/api/v1/shortlinks.json</code></td><td><code>items[]</code></td><td><code>code</code>, <code>shortUrl</code>, <code>targetUrl</code></td></tr>
-                    <tr><td><code>/api/v1/bible/books.json</code> &amp; <code>translations.json</code></td><td>Array von Objekten</td><td><code>usfm</code>, <code>name</code>, <code>chapters</code>, <code>bibleUrl</code>, <code>licenseStatus</code></td></tr>
+                    <tr><td><code>/api/v1/bible/books.json</code> &amp; <code>translations.json</code></td><td>Array von Objekten</td><td><code>usfm</code>, <code>nameLocal</code>, <code>chapters</code>, <code>status</code>, <code>bible_com_url</code></td></tr>
                     <tr><td>QR PNG Helper (<code>api.qrserver.com</code>)</td><td>Binäres PNG (<code>512×512</code>)</td><td><code>qzone=2</code>, <code>color=0b1324</code>, <code>bgcolor=ffffff</code> (nicht als JSON parsen)</td></tr>
                   </tbody>
                 </table>
@@ -2416,7 +2417,7 @@ export function buildStaticSite(options = {}) {
                 </div>
               </div>
 
-              ${renderMcpBlock('Response-Schema - Beispiel für daily.json', '/api/v1/daily.json', 'code', '{\n  "verses": {\n    "_fallback": {\n      "refKey": "JHN.3.16",\n      "displayLocal": "Johannes 3,16",\n      "bibleUrl": "https://www.bible.com/de/bible/..."\n    }\n  }\n}', 'json')}
+              ${renderMcpBlock('Response-Schema - Beispiel für daily.json', '/api/v1/daily.json', 'code', '{\n  "verses": {\n    "_fallback": {\n      "refKey": "JHN.3.16",\n      "displayLocal": "Johannes 3,16",\n      "bibleComUrl": "https://www.bible.com/de/bible/..."\n    }\n  }\n}', 'json')}
 
               <div id="mcp-tools-tests" data-docs-section data-docs-title="7. MCP-Tools & Automatisierte Tests" class="prose-card" style="margin-bottom:1.5rem;overflow-x:auto;">
                 <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">7. MCP-Tools &amp; Automatisierte Tests</h2>

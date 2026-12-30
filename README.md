@@ -35,7 +35,7 @@ All content is synchronized directly from official German Joyce Meyer Ministries
 | **Unified Thematic Categories** | **9** |
 | **German Bible Books Indexed** | **66** (`LUT2017`, `NLB`, `NGU2011`, `HFA` via Bible.com) |
 | **Client Search Index Entries** | **626** |
-| **Public API Endpoints (`v1`)** | **11** (`/api/v1/*.json` + OpenAPI 3.1 + Live Tester at `/api/`) |
+| **Public API Endpoints (`v1`)** | **12** (`/api/v1/*.json` + OpenAPI 3.1 + Live Tester at `/api/`) |
 | **Runtime npm Dependencies** | **0** (Node.js 22.5+/24/26 native `node:sqlite` & `node:test`) |
 <!-- AUTO-README-SNAPSHOT-END -->
 
@@ -95,7 +95,7 @@ This repository is deployed automatically to **`https://joycemeyer-de.github.io/
 
 ## SEO & Search Engine Configuration
 
-- **Metadata & Social Previews:** Every generated HTML page outputs localized `<title>`, `<meta name="description">`, `canonical` URLs, Open Graph (`og:*`), Twitter Cards, `favicon.ico` (`48×48`), and Schema.org JSON-LD (`WebSite`, `Article`, `VideoObject`, `BreadcrumbList`). See [`.agent/specs/SEO_AND_PERFORMANCE.md`](./.agent/specs/SEO_AND_PERFORMANCE.md).
+- **Metadata & Social Previews:** Every generated HTML page outputs localized `<title>`, `<meta name="description">`, `canonical` URLs, Open Graph (`og:*`), Twitter Cards, `favicon.ico` (`48×48`), and Schema.org JSON-LD (`WebSite`, `Article`, `VideoObject`). See [`.agent/specs/SEO_AND_PERFORMANCE.md`](./.agent/specs/SEO_AND_PERFORMANCE.md).
 - **Sitemaps & Crawling:** `dist/sitemap.xml` and `dist/robots.txt` are generated automatically on every build (`https://joycemeyer-de.github.io/sitemap.xml`).
 - **Google Search Console:** Property `https://joycemeyer-de.github.io/` is configured with `sitemap.xml` submitted and homepage indexing requested. After major metadata updates, check **URL Inspection → View Crawled Page** and click **Request Indexing / Request Again** if Google still caches an older crawl.
 - **LanguageTool Quality Audit (Quarterly Self-Hosted Docker + Manual Opt-In):** `.github/workflows/quarterly-languagetool.yml` runs every 3 months (`0 4 1 */3 *`) using a self-hosted [LanguageTool](https://github.com/languagetool-org/languagetool) (`erikvl87/languagetool`) Docker container (`http://127.0.0.1:8010/v2/check`, zero public API rate-limit issues) via `scripts/ops/quarterlyLanguageToolAudit.mjs` to audit the last 95 days of content and persist safe fixes in `data/archive/languagetool_cache.json`. Manual `https://api.languagetool.org/v2/check` checks remain opt-in (`ENABLE_LANGUATOOL_CHECK=1`, disabled in scheduled syncs); `config/languagetool-ignore.json` protects Bible translations and proper names.
@@ -122,7 +122,7 @@ All engineering, architecture, database, copyright, testing, and deployment docs
 | [`mcp/README.md`](./mcp/README.md) | Standalone 9-tool MCP server (`stdio`, Vercel, Cloudflare Workers &amp; Cloud PaaS) |
 | [`mcp/CHANGELOG.md`](./mcp/CHANGELOG.md) | Standalone MCP server release/commit history |
 | [`.agent/ops/AUTOMATION.md`](./.agent/ops/AUTOMATION.md) | Sync pipeline &amp; GitHub Actions workflows |
-| [`.agent/ops/TESTING.md`](./.agent/ops/TESTING.md) | Automated (`18/18` site + `4/4` MCP) &amp; manual QA guide |
+| [`.agent/ops/TESTING.md`](./.agent/ops/TESTING.md) | Automated (`19/19` site + `4/4` MCP) &amp; manual QA guide |
 | [`.agent/ops/DEPLOYMENT.md`](./.agent/ops/DEPLOYMENT.md) | GitHub Pages &amp; standalone MCP cloud deployment |
 | [`.agent/rules/content-locale-and-autocorrect.md`](./.agent/rules/content-locale-and-autocorrect.md) | German locale &amp; autocorrect rules |
 | [`.agent/rules/security-and-code-quality.md`](./.agent/rules/security-and-code-quality.md) | Security, privacy &amp; code quality rules |

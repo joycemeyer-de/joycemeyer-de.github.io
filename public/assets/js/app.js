@@ -1070,7 +1070,7 @@
         const itemsHtml = top
           .map(
             ({ item }) => `
-            <a class="live-search-item" href="${escapeHtml(`${BASE_PATH}${item.url}`)}" role="option">
+            <a class="live-search-item" href="${escapeHtml(sanitizeUrl(`${BASE_PATH}${item.url}`))}" role="option">
               <div class="live-search-item-head">
                 <span class="badge" style="font-size:0.72rem;">${escapeHtml(LIVE_TYPE_LABELS[item.type] || item.type)}</span>
                 <span style="font-size:0.74rem;color:var(--text-muted);">${escapeHtml(item.dateDisplay || item.date)}</span>
