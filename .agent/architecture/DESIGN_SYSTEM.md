@@ -10,7 +10,7 @@
   - Unified accessible modal (`site-modal-backdrop`) with `Escape` closing, focus trapping, and instant YouTube iframe teardown.
   - Two-Click YouTube privacy wall (`youtube-nocookie.com`) and GDPR Cookie Consent Banner (`jmde_cookie_consent_v1`).
   - Header (`max-width: min(1400px, 100%)`, desktop nav `>= 1280px`, inline search `>= 1500px`), Mobile/Tablet Drawer with desktop-style `.mobile-search-form` + live autocomplete, footer `DE` / `EN` / `FA` language switcher, official channel buttons on video pages, `dvh` mobile-safe modal scrolling, and unified thin custom scrollbars.
-  - Unified Developer Portal (`/api/`, `/mcp/`, `/docs/`): shared `.dev-breadcrumbs`, `.dev-portal-tabs`, `.docs-layout` with sticky `.docs-sidebar`, live `#docs-search-input` (`font-family: inherit`), and full-width (`grid-template-columns: 1fr`) portal cards.
+  - Unified Developer Portal (`/api/`, `/mcp/`, `/docs/`): shared `.dev-breadcrumbs`, `.dev-portal-tabs`, `.docs-layout` with sticky `.docs-sidebar`, live `#docs-search-input` (`font-family: inherit`), full-width (`grid-template-columns: 1fr`) portal cards, compact icon-only `.code-tabs` (`2.35rem × 2.35rem`, `aria-label`/`title`/`.sr-only`) using flat monochrome [Devicon](https://devicon.dev/) SVGs (`DEVICON_PATHS`, `128×128`, `currentColor` at `20px`, plus `lang-curl`) in `scripts/build/icons.mjs`, and floating icon-only `.code-copy-btn` inside `.code-block-wrap`.
   - Search Date Range Picker (`/search/`): `.drp-nav-selects .custom-select*` month/year dropdowns matching the site `.custom-select` component (light/dark/focus states).
 
 ## Responsive CSS Rules (Desktop / Tablet / Mobile)
