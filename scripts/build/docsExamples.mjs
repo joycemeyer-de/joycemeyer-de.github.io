@@ -46,8 +46,8 @@ function makeLangExamples({ dailyUrl, searchUrl, devUrl, booksUrl }) {
     },
     {
       caseId: 'search',
-      caseLabel: '2. Suchindex (search-index.json)',
-      examples: buildSet(searchUrl, `length`, searchJs, `print(f"Einträge: {len(data)}")`, `print(String(data: data, encoding: .utf8)?.prefix(200) ?? "")`, `println(raw.take(200))`, `print(data.length);`, `println!("{}", data);`, `Console.WriteLine(doc.RootElement);`, `print_r(array_slice($data, 0, 3));`, `puts data.size`, `std::cout << data.dump(2).substr(0, 200) << std::endl;`),
+      caseLabel: '2. Suchindex (search-index.json · Zeitraum & Limit)',
+      examples: buildSet(searchUrl, `[.[] | select(.date >= "2026-01-01" and .date <= "2026-12-31")][:10] | map({title, date, type})`, `const items = await res.json();\nconst filtered = items.filter((x) => x.date >= '2026-01-01' && x.date <= '2026-12-31');\nconsole.log(filtered.slice(0, 10));`, `filtered = [x for x in data if "2026-01-01" <= x.get("date", "") <= "2026-12-31"]\nprint(f"Treffer: {len(filtered[:10])} / {len(filtered)}")`, `print(String(data: data, encoding: .utf8)?.prefix(200) ?? "")`, `println(raw.take(200))`, `print(data.length);`, `println!("{}", data);`, `Console.WriteLine(doc.RootElement);`, `print_r(array_slice($data, 0, 3));`, `puts data.size`, `std::cout << data.dump(2).substr(0, 200) << std::endl;`),
     },
     {
       caseId: 'devotionals',
