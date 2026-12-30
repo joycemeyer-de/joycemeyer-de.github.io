@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openDatabase, runMigrations } from '../../db/database.mjs';
 import { fetchLiveGermanSources, syncFromDeArchive } from './sourceAdapter.mjs';
+import { checkAndFixWithLanguageTool } from './languageToolChecker.mjs';
 import {
   updateDailyHighlights,
   updateDailyBibleVerses,
@@ -23,6 +24,15 @@ const archiveDir = process.env.CONTENT_SOURCE_DIR
 
 if (!process.env.SKIP_LIVE_FETCH) {
   await fetchLiveGermanSources(archiveDir);
+  try {
+    const posts = JSON.parse(fs.readFileSync(path.join(archiveDir, 'posts_archive.json'), 'utf8')) || [];
+    for (const entry of posts.slice(0, 5)) {
+      const txt = entry.body_text || entry.text || '';
+      if (txt) await checkAndFixWithLanguageTool(txt, { lang: 'de-DE' });
+    }
+  } catch {
+    // Non-fatal LanguageTool precheck
+  }
 }
 
 const db = openDatabase();

@@ -108,3 +108,17 @@ import { autoCorrectGermanText } from '../scripts/sync/textNormalizer.mjs';
 test('autoCorrectGermanText applies whole-word fixes from config/autocorrect-words.json', () => {
   assert.equal(autoCorrectGermanText('Bitte Addresse und Standart prüfen.'), 'Bitte Adresse und Standard prüfen.');
 });
+
+import { applyLanguageToolMatches } from '../scripts/sync/languageToolChecker.mjs';
+
+test('applyLanguageToolMatches protects Bible translations and proper names (LUT, NeÜ, Raniero, Welby)', () => {
+  const sample = 'LUT NeÜ Raniero Welby Addresse';
+  const matches = [
+    { offset: 0, length: 3, replacements: [{ value: 'LAT' }], rule: { id: 'GERMAN_SPELLER_RULE', issueType: 'misspelling' } },
+    { offset: 4, length: 3, replacements: [{ value: 'New' }], rule: { id: 'GERMAN_SPELLER_RULE', issueType: 'misspelling' } },
+    { offset: 8, length: 7, replacements: [{ value: 'Saniert' }], rule: { id: 'GERMAN_SPELLER_RULE', issueType: 'misspelling' } },
+    { offset: 16, length: 5, replacements: [{ value: 'Welpe' }], rule: { id: 'GERMAN_SPELLER_RULE', issueType: 'misspelling' } },
+    { offset: 22, length: 8, replacements: [{ value: 'Adresse' }], rule: { id: 'GERMAN_SPELLER_RULE', issueType: 'misspelling' } },
+  ];
+  assert.equal(applyLanguageToolMatches(sample, matches), 'LUT NeÜ Raniero Welby Adresse');
+});
