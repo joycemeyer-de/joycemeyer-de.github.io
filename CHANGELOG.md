@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-30
 
+- `0f9eb53` – Merge pull request #98 from joycemeyer-de/ci/verify-docs-examples-real-languages
+- `7331b18` – ci: add real-language docs verification runner and GitHub Actions workflow
 - `a216059` – Merge pull request #96 from joycemeyer-de/docs/clarify-date-limit-offset-pages
 - `9089056` – docs: clarify date, limit, and offset on /api/, /mcp/, and /docs/ and expand /docs/ reference
 - `91d0cd7` – Merge pull request #94 from joycemeyer-de/docs/sync-api-mcp-testing-specs
