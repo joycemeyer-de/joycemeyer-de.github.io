@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-30
 
+- `ca954d8` – Merge pull request #122 from joycemeyer-de/fix/ci-verify-docs-ubuntu-24
+- `1980352` – ci: pin ubuntu-24.04 for verify-docs-examples (setup-swift compatibility)
 - `425508c` – Merge pull request #120 from joycemeyer-de/feat/icon-only-copy-buttons
 - `177fbe2` – feat(ui): place icon-only copy button inside code blocks
 - `4169277` – Merge pull request #118 from joycemeyer-de/feat/icon-only-lang-tabs
