@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-30
 
+- `89a84ff` – Merge pull request #144 from joycemeyer-de/fix/hero-video-button-no-count
+- `9ea2d04` – ui: remove video count from hero Watch Videos button
 - `089b0cf` – Merge pull request #142 from joycemeyer-de/fix/verify-docs-max-buffer
 - `d730ab4` – fix(ci): raise execFileAsync maxBuffer to 32MB for large search-index output
 - `38d7ceb` – Merge pull request #140 from joycemeyer-de/fix/swift-tuple-return
