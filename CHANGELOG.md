@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-30
 
+- `98f30fb` – Merge pull request #54 from joycemeyer-de/fix/votd-no-future-fallback
+- `9de3fec` – fix(de): stop pre-calculating future VOTD and fix 2026-12-19 to ISA.7.14
 - `ceef7f3` – Merge pull request #52 from joycemeyer-de/docs/agent-lt-updates
 - `973f3fc` – docs(de): document Bible-book LT protection and audit logging in .agent
 - `eaa374f` – Merge pull request #50 from joycemeyer-de/chore/lt-ignore-bible-names
