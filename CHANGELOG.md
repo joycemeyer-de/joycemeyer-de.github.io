@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-30
 
+- `f07aea2` – Merge pull request #84 from joycemeyer-de/style/api-console-two-row-actions
+- `6a36f66` – style(de): place /api/ action buttons on second row alongside filters
 - `b2b5d55` – Merge pull request #82 from joycemeyer-de/fix/scope-api-filters-by-endpoint
 - `44dac85` – fix(de): scope /api/ date and limit/offset filters to supporting endpoints, update docs & MCP
 - `11b14de` – Merge pull request #80 from joycemeyer-de/fix/jq-slice-stepper-limit-500
