@@ -1375,18 +1375,18 @@ export function buildStaticSite(options = {}) {
     });
 
     const apiEndpoints = [
-      { path: '/api/v1/meta.json', label: 'API-Metadaten & Zähler' },
-      { path: '/api/v1/daily.json', label: 'Impuls & Bibelvers des Tages (7-Tage-Fenster)' },
-      { path: '/api/v1/devotionals.json', label: 'Alle täglichen Andachten' },
-      { path: '/api/v1/posts.json', label: 'Beiträge & Lesepläne' },
-      { path: '/api/v1/videos.json', label: 'YouTube-Videos & Shorts (@JoyceMeyerDeutsch)' },
-      { path: '/api/v1/categories.json', label: '9 Themenbereiche' },
-      { path: '/api/v1/resources.json', label: 'Offizielle deutsche Ressourcen' },
-      { path: '/api/v1/shortlinks.json', label: `ShortLink-Verzeichnis (/s/...) (${shortLinksAll.length})` },
-      { path: '/api/v1/bible/translations.json', label: 'Deutsche Bibelübersetzungen & Lizenzstatus' },
-      { path: '/api/v1/bible/books.json', label: '66 Bücher der Bibel' },
-      { path: '/api/v1/search-index.json', label: 'Vollständiger Suchindex' },
-      { path: '/api/v1/openapi.json', label: 'OpenAPI 3.1.0 Spezifikation' },
+      { path: '/api/v1/meta.json', label: 'API-Metadaten & Zähler', filters: '—' },
+      { path: '/api/v1/daily.json', label: 'Impuls & Bibelvers des Tages (7-Tage-Fenster)', filters: '—' },
+      { path: '/api/v1/devotionals.json', label: 'Alle täglichen Andachten', filters: 'Datum + Limit/Offset' },
+      { path: '/api/v1/posts.json', label: 'Beiträge & Lesepläne', filters: 'Datum + Limit/Offset' },
+      { path: '/api/v1/videos.json', label: 'YouTube-Videos & Shorts (@JoyceMeyerDeutsch)', filters: 'Datum + Limit/Offset' },
+      { path: '/api/v1/categories.json', label: '9 Themenbereiche', filters: 'Limit/Offset' },
+      { path: '/api/v1/resources.json', label: 'Offizielle deutsche Ressourcen', filters: '—' },
+      { path: '/api/v1/shortlinks.json', label: `ShortLink-Verzeichnis (/s/...) (${shortLinksAll.length})`, filters: 'Limit/Offset' },
+      { path: '/api/v1/bible/translations.json', label: 'Deutsche Bibelübersetzungen & Lizenzstatus', filters: '—' },
+      { path: '/api/v1/bible/books.json', label: '66 Bücher der Bibel', filters: 'Limit/Offset' },
+      { path: '/api/v1/search-index.json', label: 'Vollständiger Suchindex', filters: 'Datum + Limit/Offset' },
+      { path: '/api/v1/openapi.json', label: 'OpenAPI 3.1.0 Spezifikation', filters: '—' },
     ];
 
     writePage(
@@ -1478,6 +1478,14 @@ export function buildStaticSite(options = {}) {
                 <pre id="api-response-output" class="api-output-pre">Loading...</pre>
               </div>
 
+              <div class="notice-box" style="margin-bottom:1.75rem;">
+                <strong>Hinweis zu Datum, Limit &amp; Offset:</strong>
+                <strong>Datum</strong> (<code>from</code>–<code>to</code> im Format <code>YYYY-MM-DD</code> bzw. Presets) filtert <code>search-index.json</code>, <code>devotionals.json</code>, <code>posts.json</code> und <code>videos.json</code>.
+                <strong>Limit</strong> (<code>1–500</code>) begrenzt die Trefferzahl pro Abruf; <strong>Offset</strong> (<code>0+</code>) überspringt so viele Einträge (z. B. Seite 1: <code>limit=50, offset=0</code> · Seite 2: <code>limit=50, offset=50</code>).
+                Da GitHub Pages statische JSON-Dateien ausliefert, filtert der Live-Tester im Browser (und erzeugt den passenden <code>jq</code>-Befehl); direkte URL-Parameter wie <code>?from=...&amp;to=...&amp;limit=50&amp;offset=0</code> bietet der MCP-HTTP-Endpunkt <code>GET /api/v1/search</code>.
+                Siehe <a href="${withBase(basePath, '/docs/#date-limit-offset')}">Dokumentation zu Datum, Limit &amp; Offset</a>.
+              </div>
+
               <div class="prose-card" style="margin-bottom:2rem;overflow-x:auto;">
                 <h2 style="margin:0 0 1rem;font-size:1.2rem;">Endpunkte der Version v1</h2>
                 <table class="api-endpoint-table">
@@ -1486,6 +1494,7 @@ export function buildStaticSite(options = {}) {
                       <th>Methode</th>
                       <th>Pfad (Endpoint)</th>
                       <th>Beschreibung</th>
+                      <th>Filter</th>
                       <th>Test</th>
                     </tr>
                   </thead>
@@ -1497,6 +1506,7 @@ export function buildStaticSite(options = {}) {
                         <td><span class="api-method-pill">GET</span></td>
                         <td><code>${escapeHtml(e.path)}</code></td>
                         <td>${escapeHtml(e.label)}</td>
+                        <td><span class="badge badge-neutral" style="white-space:nowrap;">${escapeHtml(e.filters)}</span></td>
                         <td><button type="button" class="btn btn-secondary btn-sm" data-api-quick-endpoint="${escapeHtml(e.path)}" aria-label="Live testen">${renderIcon('play', 13)} <span class="api-quick-label">Live testen</span></button></td>
                       </tr>
                     `
@@ -1904,6 +1914,17 @@ export function buildStaticSite(options = {}) {
     };
     writeJson('/mcp/manifest.json', mcpManifest);
 
+    const mcpToolParams = {
+      search_content: 'query?, type?, preset?, from?, to?, compare?, limit? (1–500), offset? (0+)',
+      get_daily_verse_and_inspiration: 'date? (YYYY-MM-DD, Europe/Berlin)',
+      get_latest_items: 'kind, limit? (1–500), offset? (0+)',
+      get_resources: 'category?',
+      lookup_shortlink: 'code',
+      list_bible_books: '—',
+      get_archive_stats: '—',
+      list_categories_and_filter: 'category?, limit? (1–500), offset? (0+)',
+      get_share_and_qr_links: 'input',
+    };
     const mcpStdioConfig = JSON.stringify(
       { mcpServers: { 'joycemeyer-de': { command: 'node', args: ['/path/to/joycemeyer-de.github.io/mcp/src/transports/stdio.mjs'] } } },
       null,
@@ -2010,11 +2031,18 @@ export function buildStaticSite(options = {}) {
               <div class="prose-card" style="margin-bottom:1.75rem;overflow-x:auto;">
                 <h2 style="margin:0 0 1rem;font-size:1.15rem;">Verfügbare MCP-Tools</h2>
                 <table class="api-endpoint-table">
-                  <thead><tr><th>Tool</th><th>Beschreibung</th></tr></thead>
+                  <thead><tr><th>Tool</th><th>Parameter</th><th>Beschreibung</th></tr></thead>
                   <tbody>
-                    ${mcpManifest.tools.map((t) => `<tr><td><code>${escapeHtml(t.name)}</code></td><td>${escapeHtml(t.description)}</td></tr>`).join('')}
+                    ${mcpManifest.tools.map((t) => `<tr><td><code>${escapeHtml(t.name)}</code></td><td><code>${escapeHtml(mcpToolParams[t.name] || '—')}</code></td><td>${escapeHtml(t.description)}</td></tr>`).join('')}
                   </tbody>
                 </table>
+                <div class="notice-box" style="margin:1rem 0 0;">
+                  <strong>Datum, Limit &amp; Offset im MCP-Server:</strong>
+                  <code>search_content</code>, <code>get_latest_items</code> und <code>list_categories_and_filter</code> unterstützen <code>limit</code> (<code>1–500</code>) sowie <code>offset</code> (<code>0+</code> für Paginierung).
+                  <code>search_content</code> akzeptiert zusätzlich Datums-Presets (<code>today</code>, <code>last_7_days</code>, <code>last_30_days</code>, <code>this_month</code>, …), benutzerdefinierte Grenzen (<code>from</code>/<code>to</code> als <code>YYYY-MM-DD</code>) und <code>compare</code> (<code>previous_period</code> | <code>year_over_year</code>).
+                  <code>get_daily_verse_and_inspiration</code> nutzt ohne <code>date</code> automatisch das aktuelle Datum in <code>Europe/Berlin</code>.
+                  Im HTTP-/Vercel-/Worker-Modus steht zudem <code>GET /api/v1/search?q=&amp;from=&amp;to=&amp;limit=1..500&amp;offset=0+</code> bereit (<a href="${withBase(basePath, '/docs/#date-limit-offset')}">Details in den Docs</a>).
+                </div>
               </div>
 
               ${renderMcpBlock('Antigravity · Claude Code · Cursor · Gemini CLI · T3 Code', 'mcp_config.json / .mcp.json / .cursor/mcp.json / .gemini/settings.json / settings.json', ['antigravity', 'claude', 'cursor', 'gemini', 't3code'], mcpStdioConfig)}
@@ -2108,12 +2136,13 @@ export function buildStaticSite(options = {}) {
 
               <div class="filter-bar" style="margin-bottom:1.5rem;padding:0.65rem 0.85rem;gap:0.45rem;flex-wrap:wrap;">
                 <a class="btn btn-secondary btn-sm" href="#api-quickstart">1. API Schnellstart</a>
-                <a class="btn btn-secondary btn-sm" href="#code-examples">2. 14 Sprachen</a>
-                <a class="btn btn-secondary btn-sm" href="#batch-parallel">3. Batch &amp; Parallel</a>
-                <a class="btn btn-secondary btn-sm" href="#mcp-usage">4. MCP-Server</a>
-                <a class="btn btn-secondary btn-sm" href="#schemas-caching">5. Schemas &amp; Caching</a>
-                <a class="btn btn-secondary btn-sm" href="#mcp-tools-tests">6. MCP-Tools &amp; Tests</a>
-                <a class="btn btn-secondary btn-sm" href="#dev-notes">7. Entwicklerhinweise</a>
+                <a class="btn btn-secondary btn-sm" href="#date-limit-offset">2. Datum, Limit &amp; Offset</a>
+                <a class="btn btn-secondary btn-sm" href="#code-examples">3. 14 Sprachen</a>
+                <a class="btn btn-secondary btn-sm" href="#batch-parallel">4. Batch &amp; Parallel</a>
+                <a class="btn btn-secondary btn-sm" href="#mcp-usage">5. MCP-Server</a>
+                <a class="btn btn-secondary btn-sm" href="#schemas-caching">6. Schemas &amp; Caching</a>
+                <a class="btn btn-secondary btn-sm" href="#mcp-tools-tests">7. MCP-Tools &amp; Tests</a>
+                <a class="btn btn-secondary btn-sm" href="#dev-notes">8. Entwicklerhinweise</a>
               </div>
 
               <div id="api-quickstart" class="prose-card" style="margin-bottom:1.75rem;">
@@ -2146,6 +2175,51 @@ export function buildStaticSite(options = {}) {
                     <div class="card-meta"><span class="badge">resources · shortlinks · bible</span></div>
                     <p class="card-excerpt" style="font-size:0.85rem;margin:0;">Bücher, Podcasts, Lesepläne, ShortLinks &amp; 66 Bibelbücher.</p>
                   </div>
+                </div>
+              </div>
+
+              <div id="date-limit-offset" class="prose-card" style="margin-bottom:1.75rem;">
+                <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">2. Datum, Limit &amp; Offset (Filter &amp; Paginierung)</h2>
+                <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:1rem;">
+                  <div class="card" style="padding:1rem;">
+                    <div class="card-meta"><span class="badge">Datum · from / to / preset</span></div>
+                    <h3 class="card-title" style="font-size:1rem;margin-bottom:0.45rem;">Datumsfilter &amp; Vergleichsmodus</h3>
+                    <ul style="margin:0;padding-inline-start:1.15rem;display:grid;gap:0.35rem;font-size:0.85rem;color:var(--text-secondary);">
+                      <li><strong>Format:</strong> ISO-Datum <code>YYYY-MM-DD</code> (z. B. <code>2026-01-01</code> bis <code>2026-12-31</code>).</li>
+                      <li><strong>11 Presets:</strong> <code>today</code>, <code>yesterday</code>, <code>last_7_days</code>, <code>last_30_days</code>, <code>last_90_days</code>, <code>last_month</code>, <code>last_year</code>, <code>this_week</code>, <code>this_month</code>, <code>this_year</code>, <code>all_time</code>.</li>
+                      <li><strong>Vergleich (<code>compare</code>):</strong> <code>previous_period</code> oder <code>year_over_year</code> (im <code>/search/</code>-UI &amp; MCP <code>search_content</code>).</li>
+                      <li><strong>Grenzen (<code>meta.json</code>):</strong> <code>dateRange.earliest</code> und <code>dateRange.latest</code> liefern den verfügbaren Zeitraum.</li>
+                    </ul>
+                  </div>
+                  <div class="card" style="padding:1rem;">
+                    <div class="card-meta"><span class="badge">Paginierung · limit &amp; offset</span></div>
+                    <h3 class="card-title" style="font-size:1rem;margin-bottom:0.45rem;">Limit (<code>1–500</code>) &amp; Offset (<code>0+</code>)</h3>
+                    <ul style="margin:0;padding-inline-start:1.15rem;display:grid;gap:0.35rem;font-size:0.85rem;color:var(--text-secondary);">
+                      <li><strong><code>limit</code> (1–500):</strong> Maximale Anzahl Datensätze pro Antwort.</li>
+                      <li><strong><code>offset</code> (0+):</strong> Anzahl übersprungener Einträge ab Listenanfang.</li>
+                      <li><strong>Seitenformel:</strong> <code>offset = (Seite - 1) × limit</code> (Seite 1: <code>limit=50, offset=0</code>; Seite 2: <code>limit=50, offset=50</code>).</li>
+                      <li><strong>Statisches JSON vs. REST:</strong> GitHub Pages liefert statische JSONs (Filterung im Client / <code>jq</code>); der MCP-HTTP-Server bietet <code>GET /api/v1/search</code> mit echten URL-Parametern.</li>
+                    </ul>
+                  </div>
+                </div>
+                <div style="overflow-x:auto;">
+                  <table class="api-endpoint-table">
+                    <thead>
+                      <tr>
+                        <th>Bereich / Endpunkt</th>
+                        <th>Datum (<code>preset</code>, <code>from</code>, <code>to</code>)</th>
+                        <th><code>limit</code> (<code>1–500</code>) &amp; <code>offset</code> (<code>0+</code>)</th>
+                        <th>Hinweis</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><code>search-index.json</code>, <code>devotionals.json</code>, <code>posts.json</code>, <code>videos.json</code></td><td>Ja</td><td>Ja</td><td>Im <code>/api/</code>-Tester &amp; per <code>jq</code> / Client filter- und blätterbar</td></tr>
+                      <tr><td><code>shortlinks.json</code>, <code>categories.json</code>, <code>bible/books.json</code></td><td>Nein</td><td>Ja</td><td>Nur Paginierung über <code>limit</code> &amp; <code>offset</code> (ohne Datumsfeld)</td></tr>
+                      <tr><td><code>meta.json</code>, <code>daily.json</code>, <code>resources.json</code>, <code>bible/translations.json</code></td><td>Nein</td><td>Nein</td><td>Einzel-/Metadaten-Objekte ohne Listen-Paginierung</td></tr>
+                      <tr><td>MCP: <code>search_content</code> &amp; <code>GET /api/v1/search</code></td><td>Ja (+ <code>compare</code>)</td><td>Ja</td><td>Serverseitige Filterung &amp; Paginierung in MCP / HTTP / Vercel / Worker</td></tr>
+                      <tr><td>MCP: <code>get_latest_items</code> &amp; <code>list_categories_and_filter</code></td><td>Nein</td><td>Ja</td><td>Direkte Begrenzung per <code>limit</code> &amp; <code>offset</code></td></tr>
+                    </tbody>
+                  </table>
                 </div>
               </div>
 
@@ -2232,7 +2306,7 @@ export function buildStaticSite(options = {}) {
               </div>
 
               <div id="mcp-usage" class="prose-card" style="margin-bottom:1.5rem;">
-                <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">2. Nutzung des MCP-Servers (<code>joycemeyer-de-mcp</code>)</h2>
+                <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">5. Nutzung des MCP-Servers (<code>joycemeyer-de-mcp</code>)</h2>
                 <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:1rem;">
                   <div class="card" style="padding:1rem;">
                     <div class="card-meta"><span class="badge">Lokal · stdio</span></div>
@@ -2263,7 +2337,7 @@ export function buildStaticSite(options = {}) {
               ${renderMcpBlock('REST Query-Endpunkt (MCP HTTP / Vercel / Cloudflare Workers)', 'GET /api/v1/search?from=YYYY-MM-DD&to=YYYY-MM-DD&limit=50&offset=0', 'code', 'curl -s "http://127.0.0.1:8787/api/v1/search?q=Hoffnung&from=2026-01-01&to=2026-12-31&limit=50&offset=0" | jq \'.\'\n# Paginierung (Seite 2: offset=50, limit=50):\ncurl -s "http://127.0.0.1:8787/api/v1/search?from=2026-01-01&to=2026-12-31&limit=50&offset=50" | jq \'.\'\n# Statisches JSON (GitHub Pages) mit jq filtern & blättern:\ncurl -s "https://joycemeyer-de.github.io/api/v1/search-index.json" | jq \'[.[] | select(.date >= "2026-01-01" and .date <= "2026-12-31")][0:50]\'', 'bash')}
 
               <div id="schemas-caching" class="prose-card" style="margin-bottom:1.5rem;overflow-x:auto;">
-                <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">3. Datenmodelle (Schemas), Caching &amp; Fehlerbehandlung</h2>
+                <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">6. Datenmodelle (Schemas), Caching &amp; Fehlerbehandlung</h2>
                 <table class="api-endpoint-table" style="margin-bottom:1rem;">
                   <thead>
                     <tr>
@@ -2273,15 +2347,21 @@ export function buildStaticSite(options = {}) {
                     </tr>
                   </thead>
                   <tbody>
+                    <tr><td><code>/api/v1/meta.json</code></td><td>Metadaten-Objekt</td><td><code>version</code>, <code>language</code>, <code>generatedAt</code>, <code>counts</code>, <code>dateRange</code></td></tr>
                     <tr><td><code>/api/v1/daily.json</code></td><td><code>verses[YYYY-MM-DD]</code>, <code>_fallback</code></td><td><code>refKey</code>, <code>displayLocal</code>, <code>bibleUrl</code></td></tr>
                     <tr><td><code>/api/v1/devotionals.json</code></td><td>Array von Objekten</td><td><code>id</code>, <code>title</code>, <code>date</code>, <code>category</code>, <code>url</code>, <code>shortUrl</code></td></tr>
+                    <tr><td><code>/api/v1/posts.json</code> &amp; <code>videos.json</code></td><td>Array von Objekten</td><td><code>id</code>, <code>title</code>, <code>date</code>, <code>category</code>, <code>youtubeVideoId</code>, <code>shortUrl</code></td></tr>
+                    <tr><td><code>/api/v1/search-index.json</code></td><td>Array (DE/EN) · <code>items[]</code> (FA)</td><td><code>id</code>, <code>type</code>, <code>title</code>, <code>date</code>, <code>category</code>, <code>url</code></td></tr>
+                    <tr><td><code>/api/v1/categories.json</code> &amp; <code>resources.json</code></td><td>Array / Objekt</td><td><code>slug</code>, <code>title</code>, <code>count</code>, <code>url</code></td></tr>
                     <tr><td><code>/api/v1/shortlinks.json</code></td><td><code>items[]</code></td><td><code>code</code>, <code>shortUrl</code>, <code>targetUrl</code></td></tr>
-                    <tr><td><code>/api/v1/meta.json</code></td><td>Metadaten-Objekt</td><td><code>version</code>, <code>generatedAt</code>, <code>counts</code></td></tr>
+                    <tr><td><code>/api/v1/bible/books.json</code> &amp; <code>translations.json</code></td><td>Array von Objekten</td><td><code>usfm</code>, <code>name</code>, <code>chapters</code>, <code>bibleUrl</code>, <code>licenseStatus</code></td></tr>
+                    <tr><td>QR PNG Helper (<code>api.qrserver.com</code>)</td><td>Binäres PNG (<code>512×512</code>)</td><td><code>qzone=2</code>, <code>color=0b1324</code>, <code>bgcolor=ffffff</code> (nicht als JSON parsen)</td></tr>
                   </tbody>
                 </table>
                 <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
                   <span class="badge">200 OK · Gültige Antwort</span>
-                  <span class="badge badge-neutral">304 / ETag · Cache 5–15 Min</span>
+                  <span class="badge badge-neutral">304 / ETag · CDN-Cache 5–15 Min</span>
+                  <span class="badge badge-neutral">Keine API-Keys · Kostenloses CDN</span>
                   <span class="badge badge-neutral">404 Not Found · Unbekannter Pfad</span>
                   <span class="badge badge-accent">401 Unauthorized · Ungültiger MCP_BEARER_TOKEN</span>
                 </div>
@@ -2290,24 +2370,17 @@ export function buildStaticSite(options = {}) {
               ${renderMcpBlock('Response-Schema - Beispiel für daily.json', '/api/v1/daily.json', 'code', '{\n  "verses": {\n    "_fallback": {\n      "refKey": "JHN.3.16",\n      "displayLocal": "Johannes 3,16",\n      "bibleUrl": "https://www.bible.com/de/bible/..."\n    }\n  }\n}', 'json')}
 
               <div id="mcp-tools-tests" class="prose-card" style="margin-bottom:1.5rem;overflow-x:auto;">
-                <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">4. MCP-Tools &amp; Automatisierte Tests</h2>
+                <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">7. MCP-Tools &amp; Automatisierte Tests</h2>
                 <table class="api-endpoint-table">
                   <thead>
                     <tr>
                       <th>Tool-Name</th>
+                      <th>Parameter</th>
                       <th>Beschreibung</th>
                     </tr>
                   </thead>
                   <tbody>
-                    <tr><td><code>search_content</code></td><td>Durchsucht deutsche Andachten, Beiträge und Videos</td></tr>
-                    <tr><td><code>get_daily_verse_and_inspiration</code></td><td>Liefert Bibelvers des Tages (Bible.com) &amp; Tagesimpuls</td></tr>
-                    <tr><td><code>get_latest_items</code></td><td>Listet aktuelle Andachten, Beiträge oder Videos auf</td></tr>
-                    <tr><td><code>get_resources</code></td><td>Listet Bücher, Podcasts, Lesepläne &amp; Sendezeiten auf</td></tr>
-                    <tr><td><code>lookup_shortlink</code></td><td>Löst einen <code>/s/&lt;code&gt;/</code> ShortLink auf</td></tr>
-                    <tr><td><code>list_bible_books</code></td><td>Listet alle 66 Bibelbücher mit Bible.com-Links auf</td></tr>
-                    <tr><td><code>get_archive_stats</code></td><td>Liefert Gesamtzahlen für Andachten, Beiträge, Videos &amp; Kategorien</td></tr>
-                    <tr><td><code>list_categories_and_filter</code></td><td>Listet alle Themen auf und filtert Inhalte nach Kategorie</td></tr>
-                    <tr><td><code>get_share_and_qr_links</code></td><td>Erzeugt alle Social-Share-Links &amp; die QR-PNG-URL</td></tr>
+                    ${mcpManifest.tools.map((t) => `<tr><td><code>${escapeHtml(t.name)}</code></td><td><code>${escapeHtml(mcpToolParams[t.name] || '—')}</code></td><td>${escapeHtml(t.description)}</td></tr>`).join('')}
                   </tbody>
                 </table>
               </div>
@@ -2315,7 +2388,7 @@ export function buildStaticSite(options = {}) {
               ${renderMcpBlock('Tests & Build - 14-Sprachen-Beispiele & MCP-Server prüfen', 'npm test', 'code', '# Run full test suite including 126 code examples (14 languages x 9 scenarios)\nnpm test\n\n# Run only the docs examples test\nnode --test tests/docsExamples.test.mjs\n\n# Test MCP server and rebuild static site\ncd mcp && npm test && cd .. && npm run build', 'bash')}
 
               <div id="dev-notes" class="prose-card" style="margin-bottom:1.25rem;">
-                <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">Wichtige Hinweise für Entwickler</h2>
+                <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">8. Wichtige Hinweise für Entwickler</h2>
                 <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
                   <div class="card" style="padding:1rem;">
                     <h3 class="card-title" style="font-size:0.98rem;margin-bottom:0.3rem;">Node.js &gt;= 22 &amp; Setup</h3>
