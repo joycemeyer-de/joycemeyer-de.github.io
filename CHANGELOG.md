@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-30
 
+- `7a20ab7` – Merge pull request #78 from joycemeyer-de/style/api-number-inputs
+- `7e3aa24` – style(de): hide native number spinners and polish focus ring on /api/ inputs
 - `59fa75a` – Merge pull request #76 from joycemeyer-de/feat/rest-search-url-and-14-lang-docs
 - `350d527` – feat(de): add GET /api/v1/search URL query endpoint, filtered cURL/URL in explorer, and 14-lang date/limit docs
 - `729ee97` – Merge pull request #74 from joycemeyer-de/feat/api-custom-date-picker
