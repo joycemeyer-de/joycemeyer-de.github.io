@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-30
 
+- `b4b0326` – Merge pull request #86 from joycemeyer-de/style/api-controls-36px-inline-labels
+- `a0c43fd` – style(de): match 36px height across /api/ controls and embed Limit/Offset labels
 - `f07aea2` – Merge pull request #84 from joycemeyer-de/style/api-console-two-row-actions
 - `6a36f66` – style(de): place /api/ action buttons on second row alongside filters
 - `b2b5d55` – Merge pull request #82 from joycemeyer-de/fix/scope-api-filters-by-endpoint
