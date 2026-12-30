@@ -102,3 +102,9 @@ test('updateDailyHighlights pins selection in daily_highlights_history.json even
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+import { autoCorrectGermanText } from '../scripts/sync/textNormalizer.mjs';
+
+test('autoCorrectGermanText applies whole-word fixes from config/autocorrect-words.json', () => {
+  assert.equal(autoCorrectGermanText('Bitte Addresse und Standart prüfen.'), 'Bitte Adresse und Standard prüfen.');
+});
