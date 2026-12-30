@@ -122,3 +122,10 @@ test('applyLanguageToolMatches protects Bible translations and proper names (LUT
   ];
   assert.equal(applyLanguageToolMatches(sample, matches), 'LUT NeÜ Raniero Welby Adresse');
 });
+
+import { resolveLanguageToolApiUrl } from '../scripts/sync/languageToolChecker.mjs';
+
+test('resolveLanguageToolApiUrl allows only official public API or local Docker endpoint', () => {
+  assert.equal(resolveLanguageToolApiUrl('http://127.0.0.1:8010/v2/check'), 'http://127.0.0.1:8010/v2/check');
+  assert.equal(resolveLanguageToolApiUrl('https://evil.example.com/v2/check'), 'https://api.languagetool.org/v2/check');
+});
