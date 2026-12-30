@@ -1309,9 +1309,10 @@ export function buildStaticSite(options = {}) {
       })(),
       limits: {
         min: 1,
-        max: 100,
+        max: 500,
         default: 10,
-        note: 'MCP tools enforce limit 1–100 with offset; static JSON arrays can be filtered by date and sliced client-side.',
+        offsetMin: 0,
+        note: 'MCP tools and /api/v1/search enforce limit 1–500 with offset (0+); static JSON arrays can be filtered by date and sliced client-side.',
       },
       attribution: {
         independentProject: true,
@@ -1439,8 +1440,24 @@ export function buildStaticSite(options = {}) {
                     <button type="button" id="api-drp-clear" class="drp-clear" aria-label="Datumsfilter löschen" title="Datumsfilter löschen" hidden>${renderIcon('x', 14)}</button>
                     <div id="api-drp-popover" class="drp-popover" role="dialog" aria-label="Zeitraum auswählen" hidden></div>
                   </div>
-                  <label style="font-size:0.8rem;color:var(--text-secondary);display:inline-flex;align-items:center;gap:0.35rem;">Limit <input id="api-filter-limit" type="number" min="1" max="100" placeholder="1–100" style="width:88px;padding:0.3rem 0.5rem;font-size:0.82rem;"></label>
-                  <label style="font-size:0.8rem;color:var(--text-secondary);display:inline-flex;align-items:center;gap:0.35rem;">Offset <input id="api-filter-offset" type="number" min="0" placeholder="0" style="width:76px;padding:0.3rem 0.5rem;font-size:0.82rem;"></label>
+                  <label style="font-size:0.8rem;color:var(--text-secondary);display:inline-flex;align-items:center;gap:0.35rem;">Limit
+                    <span class="api-stepper">
+                      <input id="api-filter-limit" type="number" min="1" max="500" placeholder="1–500" style="width:74px;">
+                      <span class="api-stepper-btns">
+                        <button type="button" class="api-step-btn" data-step-target="api-filter-limit" data-step-delta="1" aria-label="Limit erhöhen">▲</button>
+                        <button type="button" class="api-step-btn" data-step-target="api-filter-limit" data-step-delta="-1" aria-label="Limit verringern">▼</button>
+                      </span>
+                    </span>
+                  </label>
+                  <label style="font-size:0.8rem;color:var(--text-secondary);display:inline-flex;align-items:center;gap:0.35rem;">Offset
+                    <span class="api-stepper">
+                      <input id="api-filter-offset" type="number" min="0" placeholder="0" style="width:66px;">
+                      <span class="api-stepper-btns">
+                        <button type="button" class="api-step-btn" data-step-target="api-filter-offset" data-step-delta="10" aria-label="Offset +10">▲</button>
+                        <button type="button" class="api-step-btn" data-step-target="api-filter-offset" data-step-delta="-10" aria-label="Offset -10">▼</button>
+                      </span>
+                    </span>
+                  </label>
                 </div>
 
                 <div class="api-url-bar">
@@ -1553,7 +1570,7 @@ export function buildStaticSite(options = {}) {
                     <h3 class="card-title" style="font-size:1rem;margin-bottom:0.45rem;">Client-Suche &amp; Filterung</h3>
                     <ul style="margin:0;padding-inline-start:1.15rem;display:grid;gap:0.3rem;font-size:0.85rem;color:var(--text-secondary);">
                       <li><strong>Einmal laden:</strong> <code>search-index.json</code> lokal im Client cachen.</li>
-                      <li><strong>Zeitraum &amp; Limit:</strong> Per <code>x.date &gt;= from &amp;&amp; x.date &lt;= to</code> filtern und mit <code>slice(offset, offset + limit)</code> (z. B. <code>1–100</code>) begrenzen.</li>
+                      <li><strong>Zeitraum &amp; Limit:</strong> Per <code>x.date &gt;= from &amp;&amp; x.date &lt;= to</code> filtern und mit <code>slice(offset, offset + limit)</code> (z. B. <code>1–500</code>) begrenzen.</li>
                     </ul>
                   </div>
                   <div class="card" style="padding:1rem;">
@@ -2198,7 +2215,7 @@ export function buildStaticSite(options = {}) {
                     <h3 class="card-title" style="font-size:1rem;margin-bottom:0.45rem;">Client-Suche &amp; Filterung</h3>
                     <ul style="margin:0;padding-inline-start:1.15rem;display:grid;gap:0.3rem;font-size:0.85rem;color:var(--text-secondary);">
                       <li><strong>Einmal laden:</strong> <code>search-index.json</code> lokal im Client cachen.</li>
-                      <li><strong>Zeitraum &amp; Limit:</strong> Per <code>x.date &gt;= from &amp;&amp; x.date &lt;= to</code> filtern und mit <code>slice(offset, offset + limit)</code> (z. B. <code>1–100</code>) begrenzen.</li>
+                      <li><strong>Zeitraum &amp; Limit:</strong> Per <code>x.date &gt;= from &amp;&amp; x.date &lt;= to</code> filtern und mit <code>slice(offset, offset + limit)</code> (z. B. <code>1–500</code>) begrenzen.</li>
                     </ul>
                   </div>
                   <div class="card" style="padding:1rem;">
@@ -2241,7 +2258,7 @@ export function buildStaticSite(options = {}) {
               ${renderMcpBlock('Client-Setup · VS Code & GitHub Copilot', '.vscode/mcp.json', 'vscode', mcpVsCodeConfig)}
               ${renderMcpBlock('MCP Tool-Aufruf - Beispiel-Payload', 'search_content', ['antigravity', 'claude', 'cursor', 'gemini'], docMcpToolExample, 'json')}
               ${renderMcpBlock('Streamable HTTP - Remote-Betrieb mit Bearer-Token', 'mcp/src/transports/http.mjs', 'openai', docMcpHttpExample, 'bash')}
-              ${renderMcpBlock('REST Query-Endpunkt (MCP HTTP / Vercel / Cloudflare Workers)', 'GET /api/v1/search?from=YYYY-MM-DD&to=YYYY-MM-DD&limit=10&offset=0', 'code', 'curl -s "http://127.0.0.1:8787/api/v1/search?q=Hoffnung&from=2026-01-01&to=2026-12-31&limit=10&offset=0" | jq \'.\'\n# Hinweis: *.github.io liefert statische JSON-Dateien; Query-Parameter laufen über den MCP-HTTP-Host.', 'bash')}
+              ${renderMcpBlock('REST Query-Endpunkt (MCP HTTP / Vercel / Cloudflare Workers)', 'GET /api/v1/search?from=YYYY-MM-DD&to=YYYY-MM-DD&limit=50&offset=0', 'code', 'curl -s "http://127.0.0.1:8787/api/v1/search?q=Hoffnung&from=2026-01-01&to=2026-12-31&limit=50&offset=0" | jq \'.\'\n# Paginierung (Seite 2: offset=50, limit=50):\ncurl -s "http://127.0.0.1:8787/api/v1/search?from=2026-01-01&to=2026-12-31&limit=50&offset=50" | jq \'.\'\n# Statisches JSON (GitHub Pages) mit jq filtern & blättern:\ncurl -s "https://joycemeyer-de.github.io/api/v1/search-index.json" | jq \'[.[] | select(.date >= "2026-01-01" and .date <= "2026-12-31")][0:50]\'', 'bash')}
 
               <div id="schemas-caching" class="prose-card" style="margin-bottom:1.5rem;overflow-x:auto;">
                 <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">3. Datenmodelle (Schemas), Caching &amp; Fehlerbehandlung</h2>

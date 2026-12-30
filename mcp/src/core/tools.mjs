@@ -99,7 +99,7 @@ export async function executeSearchContent({
   limit = 10,
   offset = 0,
 } = {}) {
-  const safeLimit = Math.min(100, Math.max(1, Number.isFinite(Number(limit)) ? Math.trunc(Number(limit)) : 10));
+  const safeLimit = Math.min(500, Math.max(1, Number.isFinite(Number(limit)) ? Math.trunc(Number(limit)) : 10));
   const safeOffset = Math.max(0, Number.isFinite(Number(offset)) ? Math.trunc(Number(offset)) : 0);
   const safeType = ['all', 'devotional', 'post', 'video', 'short'].includes(type) ? type : 'all';
   const safeCompare = ['none', 'prev', 'yoy'].includes(compare) ? compare : 'none';
@@ -148,7 +148,7 @@ export async function executeSearchContent({
     count: matches.length,
     offset: safeOffset,
     limit: safeLimit,
-    limits: { min: 1, max: 100, default: 10 },
+    limits: { min: 1, max: 500, default: 10 },
     comparison,
     results: matches,
   };
@@ -168,7 +168,7 @@ export function registerJoyceMeyerTools(server) {
       from: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe('Optionales Startdatum YYYY-MM-DD'),
       to: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe('Optionales Enddatum YYYY-MM-DD'),
       compare: z.enum(['none', 'prev', 'yoy']).optional().default('none').describe('Optionaler Vergleichsmodus'),
-      limit: z.number().int().min(1).max(100).optional().default(10).describe('Maximale Trefferanzahl (min: 1, max: 100, Standard: 10)'),
+      limit: z.number().int().min(1).max(500).optional().default(10).describe('Maximale Trefferanzahl (min: 1, max: 500, Standard: 10)'),
       offset: z.number().int().min(0).optional().default(0).describe('Start-Offset für Paginierung (min: 0)'),
     },
     async ({ query, type, preset, from, to, compare, limit, offset }) => {
@@ -216,7 +216,7 @@ export function registerJoyceMeyerTools(server) {
     'Listet aktuelle deutsche Andachten, Beiträge oder Videos auf.',
     {
       kind: z.enum(['devotionals', 'posts', 'videos']),
-      limit: z.number().int().min(1).max(100).optional().default(10).describe('Maximale Anzahl (min: 1, max: 100, Standard: 10)'),
+      limit: z.number().int().min(1).max(500).optional().default(10).describe('Maximale Anzahl (min: 1, max: 500, Standard: 10)'),
       offset: z.number().int().min(0).optional().default(0).describe('Start-Offset für Paginierung (min: 0)'),
     },
     async ({ kind, limit, offset }) => {
@@ -314,7 +314,7 @@ export function registerJoyceMeyerTools(server) {
     'Listet alle Themen/Kategorien mit Anzahl auf und filtert Inhalte optional nach Kategorie.',
     {
       category: z.string().optional().describe('Optionaler Kategoriename zum Filtern'),
-      limit: z.number().int().min(1).max(100).optional().default(10).describe('Maximale Trefferanzahl (min: 1, max: 100, Standard: 10)'),
+      limit: z.number().int().min(1).max(500).optional().default(10).describe('Maximale Trefferanzahl (min: 1, max: 500, Standard: 10)'),
       offset: z.number().int().min(0).optional().default(0).describe('Start-Offset für Paginierung (min: 0)'),
     },
     async ({ category, limit = 10, offset = 0 }) => {
