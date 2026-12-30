@@ -15,15 +15,15 @@ dist/  (Static HTML, CSS, JS, /data/*.json, /api/v1/*.json, sitemap.xml)
 ```
 
 ## Directory Structure
-- `.github/workflows/` — `sync-and-deploy.yml`, `ci.yml`, `auto-changelog.yml`, `cleanup-runs.yml`.
-- `config/` — Site metadata (`site.json`), 9 German categories (`categories.json`), 66 German Bible books (`bible-books.json`), and Bible publisher permissions (`bible-permissions.json`).
-- `db/` — `001_initial.sql` schema and `database.mjs` migration/seeding runner.
-- `scripts/sync/` — Live fetcher + cached archive adapter (`sourceAdapter.mjs`), `resourcesSync.mjs`, `bibleParser.mjs`, `categorizer.mjs`, `dailySelector.mjs`, `textNormalizer.mjs`, `runSync.mjs`.
+- `.github/workflows/` — `sync-and-deploy.yml`, `ci.yml`, `auto-changelog.yml`, `cleanup-runs.yml`, `quarterly-languagetool.yml`, `verify-docs-examples.yml`.
+- `config/` — Site metadata (`site.json`), 9 German categories (`categories.json`), 66 German Bible books (`bible-books.json`), Bible publisher permissions (`bible-permissions.json`), `autocorrect-words.json`, and `languagetool-ignore.json`.
+- `db/` — `001_initial.sql`, `002_video_ai_summary.sql` migrations, and `database.mjs` migration/seeding runner.
+- `scripts/sync/` — Live fetcher + cached archive adapter (`sourceAdapter.mjs`), `resourcesSync.mjs`, `bibleParser.mjs`, `categorizer.mjs`, `dailySelector.mjs`, `textNormalizer.mjs`, `languageToolChecker.mjs`, `runSync.mjs`.
 - `scripts/build/` — `templates.mjs`, `icons.mjs`, `shortLinks.mjs` (Base62 `/s/<code>/` + OG/Twitter cards), `docsExamples.mjs`, `syntaxHighlight.mjs`, and `buildSite.mjs`.
-- `scripts/ops/` — `updateReadme.mjs`, `updateChangelog.mjs`.
+- `scripts/ops/` — `updateReadme.mjs`, `updateChangelog.mjs`, `quarterlyLanguageToolAudit.mjs`, `verifyDocsExamplesReal.mjs`.
 - `public/` — Static CSS, client-side JS (`app.js`, `search.js`, `apiExplorer.js`), and image assets.
 - `mcp/` — Standalone 9-tool MCP server (`joycemeyer-de-mcp`: `stdio`, Vercel `api/mcp.mjs`, Cloudflare Workers `worker.mjs`, and PaaS `http.mjs` + `Procfile`).
-- `tests/` — End-to-end `node:test` suite (`pipeline.test.mjs`, `docsExamples.test.mjs`).
+- `tests/` — End-to-end `node:test` suite (`pipeline.test.mjs`, `docsExamples.test.mjs`, `videoEnrichment.test.mjs`).
 
 ## Categorization, Bible Parsing & Series Tagging
 - **Weighted Categorizer (`scripts/sync/categorizer.mjs`):** Scores `title` (`+3`), `playlistTitle` (`+2`), and `description` (`+2`) or `body` (`+1`, no excerpt/body double-counting). Secondary tags use `Math.max(3, Math.min(6, topScore * 0.5))` for consistent multi-part series tagging.

@@ -1,7 +1,7 @@
 # Security & Privacy Specification — `joycemeyer-de.github.io`
 
 ## Content Security Policy (CSP)
-Every HTML page includes a strict `<meta http-equiv="Content-Security-Policy">` header restricting `default-src 'self'`, `font-src 'self'`, `img-src 'self' data:`, `frame-src https://www.youtube-nocookie.com`, `connect-src 'self'`, `base-uri 'self'`, and `form-action 'self'`.
+Every layout-rendered HTML page includes a strict `<meta http-equiv="Content-Security-Policy">` header restricting `default-src 'self'`, `font-src 'self'`, `img-src 'self' data:`, `frame-src https://www.youtube-nocookie.com`, `connect-src 'self'`, `base-uri 'self'`, and `form-action 'self'` (minimal `/s/<code>/` ShortLink redirect stubs render only static meta-refresh HTML).
 
 ## XSS & SQL Injection Protection
 - All dynamic text is escaped via `escapeHtml()` before HTML rendering.

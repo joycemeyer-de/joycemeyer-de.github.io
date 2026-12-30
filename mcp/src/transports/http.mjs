@@ -7,7 +7,6 @@ const HOST = process.env.HOST || '0.0.0.0';
 const handler = createMcpHttpHandler({
   serverName: 'joycemeyer-de-mcp',
   version: '1.0.0',
-  stateless: false,
 });
 
 const httpServer = http.createServer(handler);
