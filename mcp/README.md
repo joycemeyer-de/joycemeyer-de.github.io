@@ -104,6 +104,8 @@ Der `mcp/`-Ordner kann für jedes Projekt getrennt ausgerollt werden:
 | `list_categories_and_filter` | Kategorien auflisten oder Inhalte nach Kategorie-Slug filtern | `category?`, `limit?` (`1–500`), `offset?` |
 | `get_share_and_qr_links` | Kanonische/Kurz-URLs, Telegram-/WhatsApp-/X-Teilen-Links und QR-PNG-URL | `input` |
 
+> **REST-Query-Endpunkt (`GET /api/v1/search`):** Im HTTP-/Vercel-/Worker-Modus unterstützt `/api/v1/search` URL-Parameter (`?q=&type=&preset=&from=&to=&compare=&limit=1..500&offset=0+`). Auf `/api/` gelten Zeitraum + `limit`/`offset` nur für `search-index.json`, `devotionals.json`, `posts.json`, `videos.json` und `limit`/`offset` für `shortlinks.json`, `categories.json`, `bible/books.json`.
+
 ---
 
 ## Hinweise für Entwickler
