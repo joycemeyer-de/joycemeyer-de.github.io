@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-30
 
+- `eaa374f` – Merge pull request #50 from joycemeyer-de/chore/lt-ignore-bible-names
+- `1314f72` – chore(de): add Bible translations and biblical names to LT ignore list
 - `3aaaaa7` – Merge pull request #48 from joycemeyer-de/fix/lt-ignore-and-cache-cleanup
 - `86e2d78` – fix(de): protect Rimland, Batseba, gottinspirierte, Reel and clean LT cache
 - `2e684c1` – Merge pull request #46 from joycemeyer-de/feat/lt-bible-ignore-and-audit-log
