@@ -10,6 +10,8 @@
   - Unified accessible modal (`site-modal-backdrop`) with `Escape` closing, focus trapping, and instant YouTube iframe teardown.
   - Two-Click YouTube privacy wall (`youtube-nocookie.com`) and GDPR Cookie Consent Banner (`jmde_cookie_consent_v1`).
   - Header (`max-width: min(1400px, 100%)`, desktop nav `>= 1280px`, inline search `>= 1500px`), Mobile/Tablet Drawer with desktop-style `.mobile-search-form` + live autocomplete, footer `DE` / `EN` / `FA` language switcher, official channel buttons on video pages, `dvh` mobile-safe modal scrolling, and unified thin custom scrollbars.
+  - Unified Developer Portal (`/api/`, `/mcp/`, `/docs/`): shared `.dev-breadcrumbs`, `.dev-portal-tabs`, `.docs-layout` with sticky `.docs-sidebar`, live `#docs-search-input` (`font-family: inherit`), and full-width (`grid-template-columns: 1fr`) portal cards.
+  - Search Date Range Picker (`/search/`): `.drp-nav-selects .custom-select*` month/year dropdowns matching the site `.custom-select` component (light/dark/focus states).
 
 ## Responsive CSS Rules (Desktop / Tablet / Mobile)
 - **Desktop (`>= 1280px`):** Full horizontal nav (`>= 1280px`; inline header search `>= 1500px`), 2-column `.card-actions` / `.verse-actions` (`white-space: nowrap; font-size: 0.78rem`), `.share-actions-row` single-row (`Copy` + `Share` + 7 social/QR icons), and `.cookie-toast` `max-width: min(560px, calc(100vw - 3rem))`.
