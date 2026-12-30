@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-30
 
+- `fee1caa` – Merge pull request #36 from joycemeyer-de/feat/quarterly-languagetool-docker
+- `a3a33a1` – feat(de): add quarterly self-hosted LanguageTool Docker audit workflow
 - `b99192a` – Merge pull request #34 from joycemeyer-de/fix/languagetool-manual-opt-in
 - `172f7a6` – fix(de): gate LanguageTool behind ENABLE_LANGUATOOL_CHECK=1 and update README Key Features
 - `2107fc0` – docs(ops): document LanguageTool free-tier API endpoint and rate limits
