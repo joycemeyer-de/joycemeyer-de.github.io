@@ -708,11 +708,11 @@ export function syncFromDeArchive(db, sourceDir, options = {}) {
       const hasVerifiedDevotional = Boolean(entry.devotionalUrl && entry.devotionalStatus === 'ok');
       const contentType = entry.type === 'Andacht' || hasVerifiedDevotional ? 'devotional' : 'post';
       const title = autoCorrectGermanText(decodeBasicEntities(entry.title).replace(/\s+/g, ' ').trim());
-      const bodyText = autoCorrectGermanText(
+      let bodyText = autoCorrectGermanText(
         cleanPostBoilerplate(decodeBasicEntities(entry.contentText || '').trim())
       );
       const description = buildExcerpt(bodyText, 190);
-      const bodyHtml = sanitizeTextToHtml(bodyText);
+      let bodyHtml = sanitizeTextToHtml(bodyText);
       const publishedAt = String(entry.date || '2026-01-01').trim();
       const slug = buildSafeSlug(contentType === 'devotional' ? 'd' : 'p', publishedAt, entry.postId);
       const isFeatured = idx < 6 && contentType === 'devotional' ? 1 : 0;
@@ -836,7 +836,7 @@ export function syncFromDeArchive(db, sourceDir, options = {}) {
       const primaryCategoryName = preCat.categories[0]
         ? catBySlug.get(preCat.categories[0].slug)?.name_local || ''
         : '';
-      const bodyText = autoCorrectGermanText(
+      let bodyText = autoCorrectGermanText(
         cleanVideoDescription(video.shortDescription || '', title, {
           rawTitle: video.title,
           isShort,
@@ -846,7 +846,7 @@ export function syncFromDeArchive(db, sourceDir, options = {}) {
         })
       );
       const description = buildExcerpt(bodyText || title, 190);
-      const bodyHtml = sanitizeTextToHtml(bodyText);
+      let bodyHtml = sanitizeTextToHtml(bodyText);
       const viewCount = Number(video.viewCount || 0);
       const isFeatured = !isShort && idx < 4 ? 1 : 0;
 
