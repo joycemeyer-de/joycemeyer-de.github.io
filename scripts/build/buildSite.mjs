@@ -2032,9 +2032,11 @@ export function buildStaticSite(options = {}) {
               <code style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(fileLabel)}</code>
             </div>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm" data-copy-shortlink="${escapeHtml(copyText)}" data-copy-message="Konfiguration in die Zwischenablage kopiert." data-copy-error="Konfiguration konnte nicht kopiert werden.">${renderIcon('copy', 14)} Kopieren</button>
         </div>
-        <pre class="api-output-pre"><code>${highlightCode(codeText, lang)}</code></pre>
+        <div class="code-block-wrap" dir="ltr">
+          <button type="button" class="code-copy-btn" data-copy-shortlink="${escapeHtml(copyText)}" data-copy-message="Konfiguration in die Zwischenablage kopiert." data-copy-error="Konfiguration konnte nicht kopiert werden." aria-label="Kopieren" title="Kopieren">${renderIcon('copy', 15)}</button>
+          <pre class="api-output-pre"><code>${highlightCode(codeText, lang)}</code></pre>
+        </div>
       </div>
     `;
     };
