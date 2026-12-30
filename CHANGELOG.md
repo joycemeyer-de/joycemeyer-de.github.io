@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-30
 
+- `23ca4cf` – Merge pull request #56 from joycemeyer-de/docs/votd-automation-update
+- `eb6e891` – docs(de): update AUTOMATION.md for VOTD no-future-fallback
 - `98f30fb` – Merge pull request #54 from joycemeyer-de/fix/votd-no-future-fallback
 - `9de3fec` – fix(de): stop pre-calculating future VOTD and fix 2026-12-19 to ISA.7.14
 - `ceef7f3` – Merge pull request #52 from joycemeyer-de/docs/agent-lt-updates
