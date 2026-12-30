@@ -1425,7 +1425,7 @@ export function buildStaticSite(options = {}) {
                   <button id="api-copy-json-btn" type="button" class="btn btn-secondary btn-sm">${renderIcon('copy', 14)} JSON kopieren</button>
                 </div>
 
-                <div class="filter-bar" style="margin:0.5rem 0 0;padding:0.6rem 0.75rem;gap:0.5rem;align-items:center;">
+                <div id="api-filter-bar" class="filter-bar" style="margin:0.5rem 0 0;padding:0.6rem 0.75rem;gap:0.5rem;align-items:center;">
                   <input id="api-filter-from" type="hidden">
                   <input id="api-filter-to" type="hidden">
                   <div id="api-drp" class="drp-wrap">
@@ -1570,7 +1570,7 @@ export function buildStaticSite(options = {}) {
                     <h3 class="card-title" style="font-size:1rem;margin-bottom:0.45rem;">Client-Suche &amp; Filterung</h3>
                     <ul style="margin:0;padding-inline-start:1.15rem;display:grid;gap:0.3rem;font-size:0.85rem;color:var(--text-secondary);">
                       <li><strong>Einmal laden:</strong> <code>search-index.json</code> lokal im Client cachen.</li>
-                      <li><strong>Zeitraum &amp; Limit:</strong> Per <code>x.date &gt;= from &amp;&amp; x.date &lt;= to</code> filtern und mit <code>slice(offset, offset + limit)</code> (z. B. <code>1–500</code>) begrenzen.</li>
+                      <li><strong>Endpunkt-Filter:</strong> Zeitraum (<code>from</code>–<code>to</code>) + <code>limit</code>/<code>offset</code> gelten für <code>search-index.json</code>, <code>devotionals.json</code>, <code>posts.json</code>, <code>videos.json</code>; nur <code>limit</code>/<code>offset</code> für <code>shortlinks.json</code>, <code>categories.json</code>, <code>bible/books.json</code>.</li>
                     </ul>
                   </div>
                   <div class="card" style="padding:1rem;">
@@ -2215,7 +2215,7 @@ export function buildStaticSite(options = {}) {
                     <h3 class="card-title" style="font-size:1rem;margin-bottom:0.45rem;">Client-Suche &amp; Filterung</h3>
                     <ul style="margin:0;padding-inline-start:1.15rem;display:grid;gap:0.3rem;font-size:0.85rem;color:var(--text-secondary);">
                       <li><strong>Einmal laden:</strong> <code>search-index.json</code> lokal im Client cachen.</li>
-                      <li><strong>Zeitraum &amp; Limit:</strong> Per <code>x.date &gt;= from &amp;&amp; x.date &lt;= to</code> filtern und mit <code>slice(offset, offset + limit)</code> (z. B. <code>1–500</code>) begrenzen.</li>
+                      <li><strong>Endpunkt-Filter:</strong> Zeitraum (<code>from</code>–<code>to</code>) + <code>limit</code>/<code>offset</code> gelten für <code>search-index.json</code>, <code>devotionals.json</code>, <code>posts.json</code>, <code>videos.json</code>; nur <code>limit</code>/<code>offset</code> für <code>shortlinks.json</code>, <code>categories.json</code>, <code>bible/books.json</code>.</li>
                     </ul>
                   </div>
                   <div class="card" style="padding:1rem;">
