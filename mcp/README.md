@@ -94,7 +94,7 @@ Der `mcp/`-Ordner kann für jedes Projekt getrennt ausgerollt werden:
 
 | Tool | Zweck | Wichtige Parameter |
 | :--- | :--- | :--- |
-| `search_content` | Volltextsuche über Andachten, Beiträge und Videos | `query`, `type?`, `limit?` |
+| `search_content` | Volltext- & Datumssuche über Andachten, Beiträge und Videos | `query?`, `type?`, `preset?`, `from?`, `to?`, `compare?`, `limit?` |
 | `get_daily_verse_and_inspiration` | Heutiger (`Europe/Berlin`) oder datumsbezogener Bibelvers & Tagesandacht | `date?` (`YYYY-MM-DD`) |
 | `get_latest_items` | Neueste Andachten, Beiträge oder Videos | `kind`, `limit?` |
 | `get_resources` | Bücher, Hörbücher, Podcasts, Studienführer und Sendeplan | `category?` |
