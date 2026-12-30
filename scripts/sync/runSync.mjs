@@ -28,7 +28,7 @@ if (!process.env.SKIP_LIVE_FETCH) {
     try {
       const posts = JSON.parse(fs.readFileSync(path.join(archiveDir, 'posts_archive.json'), 'utf8')) || [];
       for (const entry of posts.slice(0, 5)) {
-        const txt = entry.body_text || entry.text || '';
+        const txt = entry.contentText || entry.body_text || entry.text || '';
         if (txt) await checkAndFixWithLanguageTool(txt, { lang: 'de-DE' });
       }
     } catch {
@@ -48,7 +48,9 @@ try {
   const votd = !process.env.SKIP_LIVE_FETCH
     ? await syncBibleComVerseOfTheDay(db, SITE_CONFIG.timezone)
     : null;
-  const resourcesResult = await syncDeResources();
+  const resourcesResult = !process.env.SKIP_LIVE_FETCH
+    ? await syncDeResources()
+    : { status: 'skipped' };
 
   console.log('German sync completed successfully:', {
     archiveDir,
