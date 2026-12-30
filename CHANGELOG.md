@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-30
 
+- `4169277` – Merge pull request #118 from joycemeyer-de/feat/icon-only-lang-tabs
+- `ac29a93` – feat(ui): switch language tabs to compact icon-only buttons with tooltips
 - `82342a0` – Merge pull request #116 from joycemeyer-de/feat/flat-lang-tab-icons
 - `9852e7c` – feat(ui): add flat monochrome SVG logos to the 14 language tabs
 - `76e787c` – Merge pull request #114 from joycemeyer-de/docs/sync-design-system-portal-ui
