@@ -4,6 +4,7 @@
 
 ## 2026-12-30
 
+- feat(de): add date range, preset, and compare mode to MCP search_content (`90af8ee`)
 - fix(security): harden workflows, MCP tools, modal URLs, and sync (`3524fdf`)
 
 ## 2026-12-28

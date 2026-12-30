@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-30
 
+- `905a3a8` – Merge pull request #64 from joycemeyer-de/feat/mcp-search-date-range
+- `90af8ee` – feat(de): add date range, preset, and compare mode to MCP search_content
 - `9eeccb7` – Merge pull request #62 from joycemeyer-de/feat/search-date-range-picker
 - `08434f2` – feat(de): add Date Range Picker with Quick Select and Compare Mode to /search/
 - `177ec4a` – Merge pull request #60 from joycemeyer-de/style/no-justify-headings
