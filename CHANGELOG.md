@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-30
 
+- `b2b5d55` – Merge pull request #82 from joycemeyer-de/fix/scope-api-filters-by-endpoint
+- `44dac85` – fix(de): scope /api/ date and limit/offset filters to supporting endpoints, update docs & MCP
 - `11b14de` – Merge pull request #80 from joycemeyer-de/fix/jq-slice-stepper-limit-500
 - `58f43a8` – fix(de): fix jq slice on object endpoints, add stepper arrows, raise limit to 1-500, update docs
 - `7a20ab7` – Merge pull request #78 from joycemeyer-de/style/api-number-inputs
