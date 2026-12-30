@@ -1,11 +1,18 @@
 /**
- * Client-side German global search controller for /search/.
- * 1:1 parity with joycemeyer-fa.github.io/public/assets/js/search.js.
+ * Client-side German global search controller for /search/ with Date Range Picker.
+ * Supports 11 Quick Select presets, dual side-by-side calendars, custom range selection,
+ * and optional Compare Mode (Previous period / Year over year).
  */
 
 (function () {
   const BASE_PATH = document.documentElement.dataset.basePath || '';
   const PAGE_SIZE = 12;
+  const TIMEZONE = 'Europe/Berlin';
+  const MONTHS_DE = [
+    'Januar', 'Februar', 'März', 'April', 'Mai', 'Juni',
+    'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember',
+  ];
+  const DOW_DE = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
 
   function normalizeGerman(input) {
     return String(input || '')
@@ -41,6 +48,135 @@
       .replace(/'/g, '&#39;');
   }
 
+  function getTodayIso() {
+    return new Intl.DateTimeFormat('en-CA', {
+      timeZone: TIMEZONE,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).format(new Date());
+  }
+
+  function parseIso(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!m) return null;
+    return { y: Number(m[1]), m: Number(m[2]), d: Number(m[3]) };
+  }
+
+  function toIso(y, m, d) {
+    return `${String(y).padStart(4, '0')}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  }
+
+  function addDays(iso, delta) {
+    const p = parseIso(iso);
+    if (!p) return iso;
+    const dt = new Date(Date.UTC(p.y, p.m - 1, p.d + delta));
+    return toIso(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+  }
+
+  function diffDays(fromIso, toIsoStr) {
+    const a = parseIso(fromIso);
+    const b = parseIso(toIsoStr);
+    if (!a || !b) return 0;
+    const msA = Date.UTC(a.y, a.m - 1, a.d);
+    const msB = Date.UTC(b.y, b.m - 1, b.d);
+    return Math.round((msB - msA) / 86_400_000);
+  }
+
+  function daysInMonth(y, m) {
+    return new Date(Date.UTC(y, m, 0)).getUTCDate();
+  }
+
+  function shiftYear(iso, deltaYears) {
+    const p = parseIso(iso);
+    if (!p) return iso;
+    const targetY = p.y + deltaYears;
+    const maxD = daysInMonth(targetY, p.m);
+    return toIso(targetY, p.m, Math.min(p.d, maxD));
+  }
+
+  function formatDisplayDate(iso) {
+    const p = parseIso(iso);
+    if (!p) return '—';
+    return `${p.d}. ${MONTHS_DE[p.m - 1]} ${p.y}`;
+  }
+
+  function formatShortRange(fromIso, toIsoStr) {
+    if (!fromIso || !toIsoStr) return 'Alle Daten';
+    if (fromIso === toIsoStr) return formatDisplayDate(fromIso);
+    const a = parseIso(fromIso);
+    const b = parseIso(toIsoStr);
+    if (a && b && a.y === b.y) {
+      return `${a.d}. ${MONTHS_DE[a.m - 1]} – ${b.d}. ${MONTHS_DE[b.m - 1]} ${b.y}`;
+    }
+    return `${formatDisplayDate(fromIso)} – ${formatDisplayDate(toIsoStr)}`;
+  }
+
+  const PRESETS = [
+    { id: 'today', label: 'Heute' },
+    { id: 'yesterday', label: 'Gestern' },
+    { id: 'last7', label: 'Letzte 7 Tage' },
+    { id: 'last30', label: 'Letzte 30 Tage' },
+    { id: 'last90', label: 'Letzte 90 Tage' },
+    { id: 'lastMonth', label: 'Letzter Monat' },
+    { id: 'lastYear', label: 'Letztes Jahr' },
+    { id: 'weekToDate', label: 'Aktuelle Woche' },
+    { id: 'monthToDate', label: 'Aktueller Monat' },
+    { id: 'yearToDate', label: 'Aktuelles Jahr' },
+    { id: 'allTime', label: 'Gesamter Zeitraum' },
+  ];
+
+  function resolvePresetRange(presetId, todayIso) {
+    const p = parseIso(todayIso);
+    if (!p) return { from: '', to: '' };
+    switch (presetId) {
+      case 'today':
+        return { from: todayIso, to: todayIso };
+      case 'yesterday': {
+        const y = addDays(todayIso, -1);
+        return { from: y, to: y };
+      }
+      case 'last7':
+        return { from: addDays(todayIso, -6), to: todayIso };
+      case 'last30':
+        return { from: addDays(todayIso, -29), to: todayIso };
+      case 'last90':
+        return { from: addDays(todayIso, -89), to: todayIso };
+      case 'lastMonth': {
+        const prevM = p.m === 1 ? 12 : p.m - 1;
+        const prevY = p.m === 1 ? p.y - 1 : p.y;
+        return { from: toIso(prevY, prevM, 1), to: toIso(prevY, prevM, daysInMonth(prevY, prevM)) };
+      }
+      case 'lastYear':
+        return { from: toIso(p.y - 1, 1, 1), to: toIso(p.y - 1, 12, 31) };
+      case 'weekToDate': {
+        const dow = (new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay() + 6) % 7;
+        return { from: addDays(todayIso, -dow), to: todayIso };
+      }
+      case 'monthToDate':
+        return { from: toIso(p.y, p.m, 1), to: todayIso };
+      case 'yearToDate':
+        return { from: toIso(p.y, 1, 1), to: todayIso };
+      case 'allTime':
+      default:
+        return { from: '', to: '' };
+    }
+  }
+
+  function resolveCompareRange(fromIso, toIsoStr, mode) {
+    if (!fromIso || !toIsoStr || !mode || mode === 'none') return null;
+    if (mode === 'prev') {
+      const span = diffDays(fromIso, toIsoStr) + 1;
+      const compTo = addDays(fromIso, -1);
+      const compFrom = addDays(compTo, -(span - 1));
+      return { from: compFrom, to: compTo };
+    }
+    if (mode === 'yoy') {
+      return { from: shiftYear(fromIso, -1), to: shiftYear(toIsoStr, -1) };
+    }
+    return null;
+  }
+
   const TYPE_LABELS = {
     devotional: 'Tägliche Andacht',
     post: 'Beitrag',
@@ -53,12 +189,18 @@
     const resultsEl = document.getElementById('search-results');
     const summaryEl = document.getElementById('search-summary');
     const paginationEl = document.getElementById('search-pagination');
+    const compareBannerEl = document.getElementById('search-compare-banner');
     if (!form || !resultsEl) return;
 
     const queryInput = document.getElementById('search-q');
     const typeSelect = document.getElementById('search-type');
     const categorySelect = document.getElementById('search-category');
     const sortSelect = document.getElementById('search-sort');
+
+    const drpTrigger = document.getElementById('drp-trigger');
+    const drpPopover = document.getElementById('drp-popover');
+    const drpPresetLabel = document.getElementById('drp-preset-label');
+    const drpRangeLabel = document.getElementById('drp-range-label');
 
     let index = [];
     try {
@@ -71,14 +213,33 @@
       return;
     }
 
+    const contentDates = new Set(index.map((it) => it.date).filter(Boolean));
+    const minYear = Math.min(...index.map((it) => Number((it.date || '2026').slice(0, 4))).filter(Boolean), 2022);
+    const todayIso = getTodayIso();
+    const todayParsed = parseIso(todayIso);
+
     function readParams() {
       const params = new URLSearchParams(window.location.search);
       const parsedPage = Number.parseInt(params.get('page') || '1', 10);
+      const preset = params.get('preset') || (params.get('from') || params.get('to') ? 'custom' : 'allTime');
+      let from = params.get('from') || '';
+      let to = params.get('to') || '';
+      if (preset !== 'custom' && preset !== 'allTime' && (!from || !to)) {
+        const resolved = resolvePresetRange(preset, todayIso);
+        from = resolved.from;
+        to = resolved.to;
+      }
+      const compare = params.get('compare') || 'none';
       return {
         q: params.get('q') || '',
         type: params.get('type') || 'all',
         category: params.get('category') || 'all',
         sort: params.get('sort') || 'relevance',
+        preset,
+        from,
+        to,
+        compare: compare === 'prev' || compare === 'yoy' ? compare : 'none',
+        showCompareResults: false,
         page: Number.isFinite(parsedPage) && parsedPage >= 1 ? parsedPage : 1,
       };
     }
@@ -89,20 +250,30 @@
       if (state.type !== 'all') params.set('type', state.type);
       if (state.category !== 'all') params.set('category', state.category);
       if (state.sort !== 'relevance') params.set('sort', state.sort);
+      if (state.preset && state.preset !== 'allTime') params.set('preset', state.preset);
+      if (state.from) params.set('from', state.from);
+      if (state.to) params.set('to', state.to);
+      if (state.compare && state.compare !== 'none' && state.from && state.to) {
+        params.set('compare', state.compare);
+      }
       if (state.page > 1) params.set('page', String(state.page));
       const qs = params.toString();
       const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}`;
       window.history.replaceState({}, '', nextUrl);
     }
 
-    function runSearch(state) {
+    function filterItems(state, rangeOverride = null) {
       const normQuery = normalizeGerman(state.q);
       const terms = normQuery ? normQuery.split(' ').filter(Boolean) : [];
+      const from = rangeOverride ? rangeOverride.from : state.from;
+      const to = rangeOverride ? rangeOverride.to : state.to;
 
       const matched = [];
       for (const item of index) {
         if (state.type !== 'all' && item.type !== state.type) continue;
         if (state.category !== 'all' && !(item.categories || []).includes(state.category)) continue;
+        if (from && item.date < from) continue;
+        if (to && item.date > to) continue;
 
         let score = 1;
         if (terms.length > 0) {
@@ -122,7 +293,6 @@
           }
           if (!allMatched) continue;
         }
-
         matched.push({ item, score });
       }
 
@@ -133,21 +303,303 @@
       } else {
         matched.sort((a, b) => b.score - a.score || b.item.date.localeCompare(a.item.date));
       }
+      return matched;
+    }
 
-      const total = matched.length;
+    let currentState = readParams();
+    let viewYear = (parseIso(currentState.from) || todayParsed).y;
+    let viewMonth = (parseIso(currentState.from) || todayParsed).m;
+    let activeEndpoint = 'from';
+
+    function updateTriggerDisplay(state) {
+      if (!drpTrigger || !drpPresetLabel || !drpRangeLabel) return;
+      const presetObj = PRESETS.find((pr) => pr.id === state.preset);
+      drpPresetLabel.textContent = presetObj ? presetObj.label : 'Benutzerdefiniert';
+      drpRangeLabel.textContent = formatShortRange(state.from, state.to);
+      drpTrigger.classList.toggle('is-filtered', Boolean(state.from || state.to));
+    }
+
+    function renderCalendarMonth(y, m, state) {
+      const firstDow = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
+      const totalDays = daysInMonth(y, m);
+      const prevM = m === 1 ? 12 : m - 1;
+      const prevY = m === 1 ? y - 1 : y;
+      const prevTotal = daysInMonth(prevY, prevM);
+
+      const cells = [];
+      for (let i = firstDow - 1; i >= 0; i -= 1) {
+        const d = prevTotal - i;
+        cells.push({ iso: toIso(prevY, prevM, d), day: d, outside: true });
+      }
+      for (let d = 1; d <= totalDays; d += 1) {
+        cells.push({ iso: toIso(y, m, d), day: d, outside: false });
+      }
+      let nextD = 1;
+      const nextM = m === 12 ? 1 : m + 1;
+      const nextY = m === 12 ? y + 1 : y;
+      while (cells.length % 7 !== 0) {
+        cells.push({ iso: toIso(nextY, nextM, nextD), day: nextD, outside: true });
+        nextD += 1;
+      }
+
+      return `
+        <div class="drp-cal">
+          <div class="drp-cal-title">${MONTHS_DE[m - 1]} ${y}</div>
+          <div class="drp-cal-grid">
+            ${DOW_DE.map((d) => `<span class="drp-dow">${d}</span>`).join('')}
+            ${cells
+              .map((c) => {
+                const isStart = state.from && c.iso === state.from;
+                const isEnd = state.to && c.iso === state.to;
+                const inRange = state.from && state.to && c.iso > state.from && c.iso < state.to;
+                const isToday = c.iso === todayIso;
+                const hasContent = contentDates.has(c.iso);
+                const cls = [
+                  'drp-day',
+                  c.outside ? 'is-outside' : '',
+                  isStart ? 'is-start' : '',
+                  isEnd ? 'is-end' : '',
+                  inRange ? 'is-in-range' : '',
+                  isToday ? 'is-today' : '',
+                  hasContent ? 'has-content' : '',
+                ]
+                  .filter(Boolean)
+                  .join(' ');
+                return `<button type="button" class="${cls}" data-drp-day="${c.iso}">${c.day}</button>`;
+              })
+              .join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPopover() {
+      if (!drpPopover) return;
+      const nextM = viewMonth === 12 ? 1 : viewMonth + 1;
+      const nextY = viewMonth === 12 ? viewYear + 1 : viewYear;
+      const hasRange = Boolean(currentState.from && currentState.to);
+      const yearOptions = [];
+      for (let y = todayParsed.y; y >= minYear; y -= 1) {
+        yearOptions.push(`<option value="${y}" ${y === viewYear ? 'selected' : ''}>${y}</option>`);
+      }
+
+      drpPopover.innerHTML = `
+        <div class="drp-sidebar">
+          <div class="drp-sidebar-title">Schnellfilter</div>
+          ${PRESETS.map(
+            (pr) =>
+              `<button type="button" class="drp-preset-btn ${currentState.preset === pr.id ? 'is-active' : ''}" data-drp-preset="${pr.id}">${escapeHtml(pr.label)}</button>`
+          ).join('')}
+        </div>
+        <div class="drp-main">
+          <div class="drp-section-title">Benutzerdefinierter Zeitraum</div>
+          <div class="drp-range-inputs">
+            <button type="button" class="drp-date-pill ${activeEndpoint === 'from' ? 'is-active' : ''}" data-drp-endpoint="from">${escapeHtml(currentState.from ? formatDisplayDate(currentState.from) : 'Startdatum')}</button>
+            <button type="button" class="drp-date-pill ${activeEndpoint === 'to' ? 'is-active' : ''}" data-drp-endpoint="to">${escapeHtml(currentState.to ? formatDisplayDate(currentState.to) : 'Enddatum')}</button>
+          </div>
+          <div class="drp-cal-nav">
+            <button type="button" class="drp-nav-btn" data-drp-nav="-1" aria-label="Vorheriger Monat">◀</button>
+            <div class="drp-nav-selects">
+              <select data-drp-month aria-label="Monat">
+                ${MONTHS_DE.map((mn, idx) => `<option value="${idx + 1}" ${idx + 1 === viewMonth ? 'selected' : ''}>${mn}</option>`).join('')}
+              </select>
+              <select data-drp-year aria-label="Jahr">
+                ${yearOptions.join('')}
+              </select>
+            </div>
+            <button type="button" class="drp-nav-btn" data-drp-nav="1" aria-label="Nächster Monat">▶</button>
+          </div>
+          <div class="drp-calendars">
+            ${renderCalendarMonth(viewYear, viewMonth, currentState)}
+            ${renderCalendarMonth(nextY, nextM, currentState)}
+          </div>
+          <div class="drp-compare">
+            <div class="drp-section-title">Vergleichsmodus</div>
+            <p class="drp-compare-desc">Vergleicht die Trefferzahl mit dem vorherigen Zeitraum oder Vorjahr.</p>
+            <div class="drp-compare-btns">
+              <button type="button" class="drp-compare-btn ${currentState.compare === 'prev' ? 'is-active' : ''}" data-drp-compare="prev" ${!hasRange ? 'disabled' : ''}>Vorheriger Zeitraum</button>
+              <button type="button" class="drp-compare-btn ${currentState.compare === 'yoy' ? 'is-active' : ''}" data-drp-compare="yoy" ${!hasRange ? 'disabled' : ''}>Vorjahreszeitraum</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      drpPopover.querySelectorAll('[data-drp-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.drpPreset;
+          const { from, to } = resolvePresetRange(id, todayIso);
+          currentState = {
+            ...currentState,
+            preset: id,
+            from,
+            to,
+            compare: id === 'allTime' ? 'none' : currentState.compare,
+            showCompareResults: false,
+            page: 1,
+          };
+          if (from) {
+            const p = parseIso(from);
+            viewYear = p.y;
+            viewMonth = p.m;
+          }
+          writeParams(currentState);
+          runSearch(currentState);
+          renderPopover();
+        });
+      });
+
+      drpPopover.querySelectorAll('[data-drp-endpoint]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeEndpoint = btn.dataset.drpEndpoint;
+          renderPopover();
+        });
+      });
+
+      drpPopover.querySelectorAll('[data-drp-nav]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const delta = Number(btn.dataset.drpNav);
+          let m = viewMonth + delta;
+          let y = viewYear;
+          if (m < 1) {
+            m = 12;
+            y -= 1;
+          } else if (m > 12) {
+            m = 1;
+            y += 1;
+          }
+          viewYear = y;
+          viewMonth = m;
+          renderPopover();
+        });
+      });
+
+      const monthSel = drpPopover.querySelector('[data-drp-month]');
+      const yearSel = drpPopover.querySelector('[data-drp-year]');
+      if (monthSel) {
+        monthSel.addEventListener('change', () => {
+          viewMonth = Number(monthSel.value);
+          renderPopover();
+        });
+      }
+      if (yearSel) {
+        yearSel.addEventListener('change', () => {
+          viewYear = Number(yearSel.value);
+          renderPopover();
+        });
+      }
+
+      drpPopover.querySelectorAll('[data-drp-day]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const clicked = btn.dataset.drpDay;
+          let from = currentState.from;
+          let to = currentState.to;
+          if (activeEndpoint === 'from' || !from || (from && to && clicked < from)) {
+            from = clicked;
+            to = clicked;
+            activeEndpoint = 'to';
+          } else {
+            to = clicked;
+            if (to < from) {
+              const tmp = from;
+              from = to;
+              to = tmp;
+            }
+            activeEndpoint = 'from';
+          }
+          currentState = {
+            ...currentState,
+            preset: 'custom',
+            from,
+            to,
+            showCompareResults: false,
+            page: 1,
+          };
+          writeParams(currentState);
+          runSearch(currentState);
+          renderPopover();
+        });
+      });
+
+      drpPopover.querySelectorAll('[data-drp-compare]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.drpCompare;
+          currentState = {
+            ...currentState,
+            compare: currentState.compare === mode ? 'none' : mode,
+            showCompareResults: false,
+            page: 1,
+          };
+          writeParams(currentState);
+          runSearch(currentState);
+          renderPopover();
+        });
+      });
+    }
+
+    function runSearch(state) {
+      updateTriggerDisplay(state);
+      const primaryMatched = filterItems(state);
+      const compRange = resolveCompareRange(state.from, state.to, state.compare);
+      const compMatched = compRange ? filterItems(state, compRange) : null;
+
+      if (compareBannerEl) {
+        if (compRange && compMatched) {
+          const pCount = primaryMatched.length;
+          const cCount = compMatched.length;
+          const diff = pCount - cCount;
+          const sign = diff > 0 ? '+' : '';
+          const pct = cCount > 0 ? ` (${sign}${Math.round((diff / cCount) * 100)}%)` : '';
+          const modeLabel = state.compare === 'yoy' ? 'Vorjahreszeitraum' : 'Vorheriger Zeitraum';
+          compareBannerEl.hidden = false;
+          compareBannerEl.innerHTML = `
+            <div class="search-compare-stats">
+              <strong>${escapeHtml(modeLabel)}:</strong>
+              <span>${escapeHtml(formatShortRange(compRange.from, compRange.to))} → <strong>${cCount}</strong> Treffer</span>
+              <span class="search-compare-delta">${sign}${diff}${pct}</span>
+            </div>
+            <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" id="toggle-compare-view">
+                ${state.showCompareResults ? 'Hauptzeitraum anzeigen' : 'Vergleichstreffer anzeigen'}
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="clear-compare-view">Vergleich aus</button>
+            </div>
+          `;
+          compareBannerEl.querySelector('#toggle-compare-view')?.addEventListener('click', () => {
+            currentState = { ...currentState, showCompareResults: !currentState.showCompareResults, page: 1 };
+            runSearch(currentState);
+          });
+          compareBannerEl.querySelector('#clear-compare-view')?.addEventListener('click', () => {
+            currentState = { ...currentState, compare: 'none', showCompareResults: false, page: 1 };
+            writeParams(currentState);
+            runSearch(currentState);
+            if (!drpPopover?.hidden) renderPopover();
+          });
+        } else {
+          compareBannerEl.hidden = true;
+          compareBannerEl.innerHTML = '';
+        }
+      }
+
+      const activeMatched = state.showCompareResults && compMatched ? compMatched : primaryMatched;
+      const total = activeMatched.length;
       const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
       const page = Math.min(state.page, totalPages);
-      const slice = matched.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+      const slice = activeMatched.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
       if (summaryEl) {
-        summaryEl.textContent = `${total} ${total === 1 ? 'Ergebnis' : 'Ergebnisse'} gefunden${state.q ? ` für „${state.q}“` : ''}`;
+        const rangeHint = state.showCompareResults && compRange
+          ? ` (${formatShortRange(compRange.from, compRange.to)})`
+          : state.from && state.to
+            ? ` (${formatShortRange(state.from, state.to)})`
+            : '';
+        summaryEl.textContent = `${total} ${total === 1 ? 'Ergebnis' : 'Ergebnisse'} gefunden${state.q ? ` für „${state.q}“` : ''}${rangeHint}`;
       }
 
       if (slice.length === 0) {
         resultsEl.innerHTML = `
           <div class="empty-state">
             <p style="margin:0 0 0.5rem;font-weight:700;">Keine passenden Einträge gefunden.</p>
-            <p style="margin:0;font-size:0.9rem;">Versuche einen anderen Suchbegriff oder passe die Filter für Typ und Thema an.</p>
+            <p style="margin:0;font-size:0.9rem;">Versuche einen anderen Suchbegriff oder passe die Filter für Typ, Thema und Zeitraum an.</p>
           </div>
         `;
       } else {
@@ -194,9 +646,9 @@
           paginationEl.innerHTML = buttons.join('');
           paginationEl.querySelectorAll('[data-page]').forEach((btn) => {
             btn.addEventListener('click', () => {
-              const nextState = { ...state, page: Number(btn.dataset.page) };
-              writeParams(nextState);
-              runSearch(nextState);
+              currentState = { ...currentState, page: Number(btn.dataset.page) };
+              writeParams(currentState);
+              runSearch(currentState);
               window.scrollTo({ top: 0, behavior: 'smooth' });
             });
           });
@@ -204,23 +656,47 @@
       }
     }
 
-    const initial = readParams();
-    queryInput.value = initial.q;
-    typeSelect.value = initial.type;
-    categorySelect.value = initial.category;
-    sortSelect.value = initial.sort;
-    runSearch(initial);
+    queryInput.value = currentState.q;
+    typeSelect.value = currentState.type;
+    categorySelect.value = currentState.category;
+    sortSelect.value = currentState.sort;
+    runSearch(currentState);
+
+    if (drpTrigger && drpPopover) {
+      drpTrigger.addEventListener('click', () => {
+        const opening = drpPopover.hidden;
+        drpPopover.hidden = !opening;
+        drpTrigger.setAttribute('aria-expanded', String(opening));
+        if (opening) renderPopover();
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!drpPopover.hidden && !e.target.closest('#date-range-picker')) {
+          drpPopover.hidden = true;
+          drpTrigger.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !drpPopover.hidden) {
+          drpPopover.hidden = true;
+          drpTrigger.setAttribute('aria-expanded', 'false');
+          drpTrigger.focus();
+        }
+      });
+    }
 
     const triggerUpdate = () => {
-      const nextState = {
+      currentState = {
+        ...currentState,
         q: queryInput.value.trim(),
         type: typeSelect.value,
         category: categorySelect.value,
         sort: sortSelect.value,
         page: 1,
       };
-      writeParams(nextState);
-      runSearch(nextState);
+      writeParams(currentState);
+      runSearch(currentState);
     };
 
     form.addEventListener('submit', (e) => {
