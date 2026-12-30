@@ -23,3 +23,10 @@
 | `/api/v1/search-index.json` | Normalized client search index |
 | `/api/v1/openapi.json` | OpenAPI 3.1.0 specification |
 | `/mcp/manifest.json` | Static MCP discovery manifest (paired with `/mcp/` setup guide and `512×512` QR PNG helpers with `qzone=2`, `#0b1324`) |
+
+## Interactive Explorer (`/api/`) & Developer Docs (`/docs/`)
+
+- **Endpoint-Scoped Filters:** On `/api/`, Date Range (`preset`, `from`, `to`) + `limit` (`1–500`) + `offset` (`>= 0`) are active for `search-index.json`, `devotionals.json`, `posts.json`, and `videos.json`; `limit` + `offset` only are active for `shortlinks.json`, `categories.json`, and `bible/books.json`; metadata/singleton endpoints (`meta.json`, `daily.json`, `resources.json`, `bible/translations.json`, `openapi.json`, `/mcp/manifest.json`) hide filter controls.
+- **Clean Browser URL:** Changing endpoint or filter controls on `/api/` updates the live request preview and generated `cURL`/URL copy targets without mutating the browser address bar query string.
+- **`meta.json` Date Bounds:** Includes `dateRange` (`earliest`, `latest`) for content bounds.
+- **14-Language Docs (`/docs/`):** Covers 9 scenarios × 14 languages, including binary PNG handling (`isBinary`) for QR code examples.
