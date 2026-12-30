@@ -24,14 +24,16 @@ const archiveDir = process.env.CONTENT_SOURCE_DIR
 
 if (!process.env.SKIP_LIVE_FETCH) {
   await fetchLiveGermanSources(archiveDir);
-  try {
-    const posts = JSON.parse(fs.readFileSync(path.join(archiveDir, 'posts_archive.json'), 'utf8')) || [];
-    for (const entry of posts.slice(0, 5)) {
-      const txt = entry.body_text || entry.text || '';
-      if (txt) await checkAndFixWithLanguageTool(txt, { lang: 'de-DE' });
+  if (process.env.ENABLE_LANGUATOOL_CHECK === '1') {
+    try {
+      const posts = JSON.parse(fs.readFileSync(path.join(archiveDir, 'posts_archive.json'), 'utf8')) || [];
+      for (const entry of posts.slice(0, 5)) {
+        const txt = entry.body_text || entry.text || '';
+        if (txt) await checkAndFixWithLanguageTool(txt, { lang: 'de-DE' });
+      }
+    } catch {
+      // Non-fatal LanguageTool precheck
     }
-  } catch {
-    // Non-fatal LanguageTool precheck
   }
 }
 
