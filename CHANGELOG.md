@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-30
 
+- `0070967` – Merge pull request #70 from joycemeyer-de/feat/api-mcp-limits-and-date-docs
+- `7006b63` – feat(de): add min/max limits (1-100) and offset to MCP/API, dateRange in meta.json, and update /docs/
 - `44c6a97` – Merge pull request #68 from joycemeyer-de/fix/drp-popover-clear-ui
 - `9b4d4e8` – fix(de): keep date picker open while selecting range, add clear button, align trigger UI
 - `ffd1e7c` – docs(de): document Date Range Picker in README and MCP search_content params

@@ -4,6 +4,7 @@
 
 ## 2026-12-30
 
+- feat(de): add min/max limits (1-100) and offset to MCP/API, dateRange in meta.json, and update /docs/ (`7006b63`)
 - docs(de): document Date Range Picker in README and MCP search_content params (`ffd1e7c`)
 - feat(de): add date range, preset, and compare mode to MCP search_content (`90af8ee`)
 - fix(security): harden workflows, MCP tools, modal URLs, and sync (`3524fdf`)
