@@ -1321,9 +1321,9 @@ export function buildStaticSite(options = {}) {
                     </div>
                     <div id="book-popover-list" class="book-popover-list">
                       <button type="button" class="drp-preset-btn is-active" data-book="all" data-book-label="Alle Bibelbücher">Alle Bibelbücher</button>
-                      <div class="book-group-heading" data-book-group="OT">Altes Testament (39 Bücher)</div>
+                      <div class="book-group-heading" data-book-group="OT"><span>Altes Testament</span><span class="book-group-count">39</span></div>
                       ${bibleBooks.filter((b) => b.testament === 'OT').map((b) => `<button type="button" class="drp-preset-btn" data-book="${escapeHtml(b.usfm)}" data-book-testament="OT" data-book-label="${escapeHtml(b.nameLocal)}" data-book-chapters="${escapeHtml(String(b.chapters))}" data-book-search="${escapeHtml([b.nameLocal, b.usfm, ...(b.aliases || [])].join(' ').toLowerCase())}">${escapeHtml(b.nameLocal)}</button>`).join('')}
-                      <div class="book-group-heading book-group-divider" data-book-group="NT">Neues Testament (27 Bücher)</div>
+                      <div class="book-group-heading book-group-nt" data-book-group="NT"><span>Neues Testament</span><span class="book-group-count">27</span></div>
                       ${bibleBooks.filter((b) => b.testament === 'NT').map((b) => `<button type="button" class="drp-preset-btn" data-book="${escapeHtml(b.usfm)}" data-book-testament="NT" data-book-label="${escapeHtml(b.nameLocal)}" data-book-chapters="${escapeHtml(String(b.chapters))}" data-book-search="${escapeHtml([b.nameLocal, b.usfm, ...(b.aliases || [])].join(' ').toLowerCase())}">${escapeHtml(b.nameLocal)}</button>`).join('')}
                       <p id="book-popover-empty" class="book-popover-empty" hidden>Kein Bibelbuch gefunden.</p>
                     </div>
