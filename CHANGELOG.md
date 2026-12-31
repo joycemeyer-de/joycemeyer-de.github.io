@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `5c4c6f3` – Merge pull request #299 from joycemeyer-de/feat/section-date-compare
+- `505ef72` – Add comparison mode to section date range picker
 - `cf22d9d` – Merge pull request #297 from joycemeyer-de/feat/section-bible-live-search
 - `1622d40` – Align section filter button right, add Bible book picker and scoped live search
 - `a5dd40e` – Merge pull request #295 from joycemeyer-de/fix/section-filter-date-popover
