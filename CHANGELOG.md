@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `25c9fe6` – Merge pull request #287 from joycemeyer-de/fix/bible-search-count-and-stay
+- `8c121ce` – fix(bible): include ai_summary in search-index and keep /bible/&lt;usfm&gt;/ live-search footer on page
 - `cb741b2` – Merge pull request #285 from joycemeyer-de/docs/sync-agent-docs
 - `aacf2b3` – docs: sync SECURITY_AND_PRIVACY, AUTOMATION, and DESIGN_SYSTEM with latest changes
 - `2c121e4` – Merge pull request #284 from joycemeyer-de/feat/dynamic-theme-tooltip
