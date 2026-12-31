@@ -3320,9 +3320,13 @@ input[type="search"]::-webkit-search-cancel-button:hover {
 }
 
 .book-group-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-size: 0.68rem;
   font-weight: 700;
-  padding: 0.1rem 0.42rem;
+  line-height: 1.1;
+  padding: 0.14rem 0.42rem;
   border-radius: 999px;
   background: color-mix(in srgb, var(--brand-primary) 22%, transparent);
   color: var(--text-primary);
