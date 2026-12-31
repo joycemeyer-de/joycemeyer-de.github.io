@@ -227,6 +227,12 @@
     }
 
     const contentDates = new Set(index.map((it) => it.date).filter(Boolean));
+    const chapterCounts = new Map();
+    for (const it of index) {
+      for (const chKey of it.bibleChapters || []) {
+        chapterCounts.set(chKey, (chapterCounts.get(chKey) || 0) + 1);
+      }
+    }
     const minYear = Math.min(...index.map((it) => Number((it.date || '2026').slice(0, 4))).filter(Boolean), 2022);
     const todayIso = getTodayIso();
     const todayParsed = parseIso(todayIso);
@@ -765,7 +771,9 @@
       const chaptersCount = Number((bookBtn && bookBtn.dataset.bookChapters) || 0);
       const gridHtml = Array.from({ length: chaptersCount }, (_, i) => {
         const ch = i + 1;
-        return `<button type="button" class="book-chapter-btn${activeChapter === ch ? ' is-active' : ''}" data-chapter="${ch}">${ch}</button>`;
+        const cnt = chapterCounts.get(`${bookCode}.${ch}`) || 0;
+        const badgeHtml = cnt > 0 ? `<span class="book-chapter-badge">${cnt}</span>` : '';
+        return `<button type="button" class="book-chapter-btn${activeChapter === ch ? ' is-active' : ''}${cnt === 0 ? ' is-empty' : ''}" data-chapter="${ch}">${ch}${badgeHtml}</button>`;
       }).join('');
 
       bookChaptersEl.innerHTML = `
