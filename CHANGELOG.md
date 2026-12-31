@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `29de8b3` – Merge pull request #208 from joycemeyer-de/feat/live-search-gray-clear-and-icon-reset
+- `ac62aaa` – Add live search dropdown on Bible pages, gray search cancel icon, and icon-only reset button
 - `950eb89` – Merge pull request #206 from joycemeyer-de/fix/remove-asset-version-query
 - `9a6e4be` – Remove ?v= cache-busting query strings from CSS and JS asset URLs
 - `3174959` – Merge pull request #204 from joycemeyer-de/feat/mobile-two-col-books-and-sticky-headings
