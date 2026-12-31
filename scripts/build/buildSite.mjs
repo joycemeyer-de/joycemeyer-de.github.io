@@ -886,11 +886,7 @@ export function buildStaticSite(options = {}) {
                       <h2 style="font-size:1.15rem;margin:0;">Passende Andachten &amp; Videos zu ${escapeHtml(book.nameLocal)}</h2>
                       <span class="badge" data-bible-count>${matchingItems.length} von ${matchingItems.length} Inhalten</span>
                     </div>
-                    <div class="filter-bar bible-filter-bar" role="region" aria-label="Inhalte nach Vers, Typ und Sortierung filtern">
-                      <div class="search-input-wrap">
-                        ${renderIcon('search', 16)}
-                        <input type="search" data-bible-q placeholder="Titel oder Stichwort filtern..." aria-label="Treffer filtern">
-                      </div>
+                    <div class="search-date-bar">
                       <div class="drp-wrap" data-bible-verse-picker>
                         <button type="button" class="drp-trigger" data-verse-trigger aria-haspopup="dialog" aria-expanded="false">
                           ${renderIcon('bible', 16)}
@@ -919,6 +915,12 @@ export function buildStaticSite(options = {}) {
                             <p class="book-popover-empty" data-verse-empty hidden>Kein Vers gefunden.</p>
                           </div>
                         </div>
+                      </div>
+                    </div>
+                    <div class="filter-bar bible-filter-bar" role="region" aria-label="Inhalte nach Vers, Typ und Sortierung filtern">
+                      <div class="search-input-wrap">
+                        ${renderIcon('search', 16)}
+                        <input type="search" data-bible-q placeholder="Titel oder Stichwort filtern..." aria-label="Treffer filtern">
                       </div>
                       <div class="select-icon-wrap">
                         ${renderIcon('layers', 15)}
