@@ -1849,7 +1849,7 @@ export function buildStaticSite(options = {}) {
         body: `
           <div class="about-jm-hero">
             <figure class="about-jm-portrait" style="margin:0;">
-              <img src="${withBase(basePath, '/assets/images/joyce-meyer-editorial.jpg')}" alt="Joyce Meyer beim Bibelstudium" loading="eager">
+              <img src="${withBase(basePath, '/assets/images/joyce-meyer-editorial.jpg')}" alt="Joyce Meyer beim Bibelstudium" width="1152" height="864" loading="eager">
             </figure>
             <div>
               <span class="badge badge-accent">${renderIcon('user', 14)} Bibellehrerin &amp; Bestsellerautorin</span>
