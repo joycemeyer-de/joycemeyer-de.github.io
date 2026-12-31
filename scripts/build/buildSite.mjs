@@ -1301,6 +1301,30 @@ export function buildStaticSite(options = {}) {
                 </div>
               </div>
               <div class="search-date-bar">
+                <div id="bible-book-picker" class="drp-wrap" hidden>
+                  <button type="button" id="book-trigger" class="drp-trigger" aria-haspopup="dialog" aria-expanded="false">
+                    ${renderIcon('bible', 16)}
+                    <span class="drp-trigger-text">
+                      <span class="drp-trigger-preset" id="book-trigger-label">Alle Bibelbücher</span>
+                    </span>
+                    <span class="drp-trigger-chevron" aria-hidden="true">${renderIcon('chevronDown', 14)}</span>
+                  </button>
+                  <button type="button" id="book-clear" class="drp-clear" aria-label="Bibelbuchfilter löschen" title="Bibelbuchfilter löschen" hidden>${renderIcon('x', 14)}</button>
+                  <div id="book-popover" class="drp-popover book-popover" role="dialog" aria-label="Bibelbuch auswählen" hidden>
+                    <div class="book-popover-head">
+                      <div class="book-popover-search-wrap">
+                        ${renderIcon('search', 15)}
+                        <input id="book-popover-search" type="search" class="book-popover-search" placeholder="Bibelbuch suchen..." aria-label="Bibelbuch suchen" autocomplete="off">
+                      </div>
+                      <button type="button" id="book-popover-close" class="drp-close-btn" aria-label="Schließen">${renderIcon('x', 14)}</button>
+                    </div>
+                    <div id="book-popover-list" class="book-popover-list">
+                      <button type="button" class="drp-preset-btn is-active" data-book="all" data-book-label="Alle Bibelbücher">Alle Bibelbücher</button>
+                      ${bibleBooks.map((b) => `<button type="button" class="drp-preset-btn" data-book="${escapeHtml(b.usfm)}" data-book-label="${escapeHtml(b.nameLocal)}" data-book-search="${escapeHtml([b.nameLocal, b.usfm, ...(b.aliases || [])].join(' ').toLowerCase())}">${escapeHtml(b.nameLocal)}</button>`).join('')}
+                      <p id="book-popover-empty" class="book-popover-empty" hidden>Kein Bibelbuch gefunden.</p>
+                    </div>
+                  </div>
+                </div>
                 <div id="date-range-picker" class="drp-wrap">
                   <button type="button" id="drp-trigger" class="drp-trigger" aria-haspopup="dialog" aria-expanded="false">
                     ${renderIcon('calendar', 16)}
@@ -1331,10 +1355,6 @@ export function buildStaticSite(options = {}) {
                 <select id="search-category" name="category" aria-label="Thema">
                   <option value="all">Alle Themen</option>
                   ${categories.map((c) => `<option value="${escapeHtml(c.slug)}">${escapeHtml(c.name_local)}</option>`).join('')}
-                </select>
-                <select id="search-book" name="book" aria-label="Bibelbuch">
-                  <option value="all">Alle Bibelbücher</option>
-                  ${bibleBooks.map((b) => `<option value="${escapeHtml(b.usfm)}">${escapeHtml(b.nameLocal)}</option>`).join('')}
                 </select>
                 <select id="search-sort" name="sort" aria-label="Sortierung">
                   <option value="relevance">Relevanz</option>
