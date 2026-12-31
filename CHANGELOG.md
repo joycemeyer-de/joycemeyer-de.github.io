@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `febbc7c` – Merge pull request #248 from joycemeyer-de/feat/docs-sidebar-circular-icons-subtitles
+- `56dfb86` – Use circular icon badges and 2-line title/subtitle layout in Docs sidebar
 - `b41ca82` – Merge pull request #246 from joycemeyer-de/feat/portal-braces-plugzap-and-docs-icons
 - `dd0fd9d` – Use braces for API/Docs dropdowns, plugZap for API v1 tab, and match Docs sidebar icons
 - `87e585d` – Merge pull request #244 from joycemeyer-de/feat/docs-lucide-sidebar-icons
