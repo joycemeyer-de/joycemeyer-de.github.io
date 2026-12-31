@@ -253,6 +253,7 @@
         'aria-label',
         theme === 'dark' ? 'Zum hellen Modus wechseln' : 'Zum dunklen Modus wechseln'
       );
+      toggleBtn.setAttribute('data-tooltip', theme === 'dark' ? 'Hellmodus' : 'Dunkelmodus');
       toggleBtn.innerHTML = theme === 'dark' ? SUN_SVG : MOON_SVG;
     }
     const consent = getConsent();
