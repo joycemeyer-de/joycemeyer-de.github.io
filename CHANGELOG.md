@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `9249fe9` – Merge pull request #232 from joycemeyer-de/fix/chapter-button-hidden-css
+- `fa400d6` – Ensure hidden chapter buttons respect [hidden] display:none
 - `142fab0` – Merge pull request #230 from joycemeyer-de/docs/inner-scroll-and-tooltip-rules
 - `30a4ca8` – Add inner scroll, modal, cookie toast, and tooltip rules to .agent
 - `e914586` – Merge pull request #228 from joycemeyer-de/fix/tooltip-font-and-bible-live-search
