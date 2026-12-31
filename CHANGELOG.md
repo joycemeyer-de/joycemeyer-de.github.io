@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `6f41567` – Merge pull request #190 from joycemeyer-de/fix/btn-css-brace-syntax
+- `275832a` – Fix stray closing brace inside .btn CSS rule
 - `a5bc92f` – Merge pull request #188 from joycemeyer-de/feat/bible-book-search-parity
 - `b78ffbf` – Align Bible book filter UI and controls with global search
 - `b90dfca` – Merge pull request #186 from joycemeyer-de/fix/search-custom-select-sync-on-load
