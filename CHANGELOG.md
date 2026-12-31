@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `b3009ad` – Merge pull request #182 from joycemeyer-de/feat/lucide-list-filter-and-sort-icons
+- `59affcc` – feat(ui): use Lucide list-filter for Relevance and arrow-down-wide-narrow for general sort
 - `0e87a86` – Merge pull request #180 from joycemeyer-de/feat/relevance-arrow-up-down-icon
 - `0b5b793` – feat(ui): use arrow-up-down icon for Relevance sort option
 - `71bef4b` – Merge pull request #178 from joycemeyer-de/feat/shorts-and-relevance-icons
