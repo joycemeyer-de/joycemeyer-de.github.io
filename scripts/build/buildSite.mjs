@@ -28,6 +28,19 @@ import {
 import { renderIcon } from './icons.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+function sanitizeSafeUrl(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return '#';
+  if (s.startsWith('/') && !s.startsWith('//')) return s;
+  try {
+    const u = new URL(s);
+    if (u.protocol === 'https:' || u.protocol === 'http:') return s;
+  } catch {
+    return '#';
+  }
+  return '#';
+}
 const ROOT_DIR = path.resolve(__dirname, '../..');
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
@@ -1136,7 +1149,7 @@ export function buildStaticSite(options = {}) {
                         </div>
                         <h2 class="card-title">${escapeHtml(r.title)}</h2>
                         <div class="card-actions">
-                          <a class="btn btn-primary btn-sm" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} Auf joyce-meyer.de öffnen</a>
+                          <a class="btn btn-primary btn-sm" href="${escapeHtml(sanitizeSafeUrl(r.url))}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} Auf joyce-meyer.de öffnen</a>
                         </div>
                       </article>
                     `
@@ -1291,7 +1304,7 @@ export function buildStaticSite(options = {}) {
                 <h1 class="section-title">${renderIcon('tv', 22)} TV-Sendezeiten</h1>
                 <p class="section-subtitle">${escapeHtml(resourcesData.tvSchedule?.intro || 'Deutschsprachige TV-Sendungen von Joyce Meyer („Das Leben genießen“).')}</p>
               </div>
-              <a class="btn btn-secondary btn-sm" href="${escapeHtml(resourcesData.tvSchedule?.url || 'https://www.joyce-meyer.de/sendungen/')}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} Offizielle Quelle</a>
+              <a class="btn btn-secondary btn-sm" href="${escapeHtml(sanitizeSafeUrl(resourcesData.tvSchedule?.url || 'https://www.joyce-meyer.de/sendungen/'))}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} Offizielle Quelle</a>
             </div>
 
             ${
@@ -1311,7 +1324,7 @@ export function buildStaticSite(options = {}) {
             }
 
             <div class="notice-box" style="margin-top:1rem;">
-              Die Sendezeiten verweisen direkt auf <a href="${escapeHtml(resourcesData.tvSchedule?.url || 'https://www.joyce-meyer.de/sendungen/')}" target="_blank" rel="noopener noreferrer">joyce-meyer.de/sendungen/</a>.
+              Die Sendezeiten verweisen direkt auf <a href="${escapeHtml(sanitizeSafeUrl(resourcesData.tvSchedule?.url || 'https://www.joyce-meyer.de/sendungen/'))}" target="_blank" rel="noopener noreferrer">joyce-meyer.de/sendungen/</a>.
             </div>
           </article>
         </div>
