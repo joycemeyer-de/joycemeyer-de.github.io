@@ -933,6 +933,13 @@ export function buildStaticSite(options = {}) {
                         </select>
                       </div>
                       <div class="select-icon-wrap">
+                        ${renderIcon('tag', 15)}
+                        <select data-bible-category aria-label="Thema">
+                          <option value="" data-icon="categories">Alle Themen</option>
+                          ${categories.map((c) => `<option value="${escapeHtml(c.slug)}" data-icon="${escapeHtml(c.icon || 'tag')}">${escapeHtml(c.name_local)}</option>`).join('')}
+                        </select>
+                      </div>
+                      <div class="select-icon-wrap">
                         ${renderIcon('sliders', 15)}
                         <select data-bible-sort aria-label="Sortierung">
                           <option value="date_desc">Neueste zuerst</option>
@@ -949,8 +956,9 @@ export function buildStaticSite(options = {}) {
                             new Set(m.bibleRefs.filter((r) => r.book_code === book.usfm && r.ref_key).map((r) => r.ref_key))
                           );
                           const refTexts = m.bibleRefs.filter((r) => r.book_code === book.usfm).map((r) => r.display_local).join(' ');
+                          const catSlugs = (m.categories || []).map((c) => c.slug).filter(Boolean);
                           const searchHay = `${m.title || ''} ${m.excerpt || ''} ${refTexts}`.toLowerCase();
-                          return `<div class="bible-card-slot" data-bible-card data-type="${escapeHtml(m.content_type || '')}" data-date="${escapeHtml(m.published_at || '')}" data-title="${escapeHtml((m.title || '').toLowerCase())}" data-refs="|${escapeHtml(refKeys.join('|'))}|" data-search="${escapeHtml(searchHay)}">${renderContentCard(basePath, m)}</div>`;
+                          return `<div class="bible-card-slot" data-bible-card data-type="${escapeHtml(m.content_type || '')}" data-date="${escapeHtml(m.published_at || '')}" data-title="${escapeHtml((m.title || '').toLowerCase())}" data-refs="|${escapeHtml(refKeys.join('|'))}|" data-categories="|${escapeHtml(catSlugs.join('|'))}|" data-search="${escapeHtml(searchHay)}">${renderContentCard(basePath, m)}</div>`;
                         })
                         .join('')}
                     </div>
