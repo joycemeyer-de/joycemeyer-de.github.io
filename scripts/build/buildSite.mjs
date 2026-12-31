@@ -295,7 +295,7 @@ export function buildStaticSite(options = {}) {
       categories: item.categories.map((c) => c.slug),
       categoryNames: item.categories.map((c) => c.name_local),
       tNorm: buildSearchableGerman(item.title),
-      dNorm: buildSearchableGerman(`${item.description} ${item.playlist_title || ''} ${item.body_markdown}`),
+      dNorm: buildSearchableGerman(`${item.description} ${item.playlist_title || ''} ${item.body_markdown} ${item.ai_summary || ''}`),
       cNorm: buildSearchableGerman(item.categories.map((c) => c.name_local).join(' ')),
       rNorm: buildSearchableGerman(item.bibleRefs.map((r) => r.display_local).join(' ')),
       bibleBooks: Array.from(new Set(item.bibleRefs.map((r) => r.book_code).filter(Boolean))),
