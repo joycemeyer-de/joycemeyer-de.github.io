@@ -1994,7 +1994,8 @@
     };
 
     const apply = (syncUrl) => {
-      const q = (qInput?.value || '').trim().toLowerCase();
+      const q = normalizeLiveGerman(qInput?.value || '');
+      const qTerms = q.split(' ').filter(Boolean);
       const verse = selectedVerse;
       const type = typeSel?.value || '';
       const cat = catSel?.value || '';
@@ -2003,7 +2004,8 @@
       const filterCardsForRange = (fromStr, toStr) => {
         const list = [];
         cards.forEach((card) => {
-          const matchQ = !q || (card.dataset.search || '').includes(q);
+          const hay = card.dataset.search || '';
+          const matchQ = qTerms.length === 0 || qTerms.every((term) => hay.includes(term));
           const cardRefs = card.dataset.refs || '';
           const matchV =
             !verse ||
