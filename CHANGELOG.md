@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `dcdbb41` – Merge pull request #168 from joycemeyer-de/fix/select-icon-padding-and-bible-layout
+- `35adfa9` – fix(search,bible): fix select icon padding and match /search/ layout on /bible/
 - `4295841` – Merge pull request #166 from joycemeyer-de/feat/filter-icons-and-verse-popover
 - `e049144` – feat(search,bible): add filter icons, dropdown spacing, and searchable verse popover
 - `c8af709` – Merge pull request #164 from joycemeyer-de/style/book-popover-ot-nt-headers
