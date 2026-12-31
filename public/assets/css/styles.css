@@ -98,13 +98,16 @@ html {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.75;
-  scroll-behavior: smooth;
   scrollbar-gutter: stable;
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong) transparent;
   color: var(--text-primary);
   background-color: var(--bg-page);
   overflow-x: clip;
+}
+
+html:focus-within {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -1578,6 +1581,8 @@ input[type="search"]::-webkit-search-cancel-button:hover {
   line-height: 1.6;
   max-height: 460px;
   overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
   direction: ltr;
   text-align: left;
   white-space: pre;
