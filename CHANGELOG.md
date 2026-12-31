@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `01c847d` – Merge pull request #156 from joycemeyer-de/feat/search-bible-book-popover
+- `b6ce46c` – feat(search): move Bible book picker next to date picker with searchable popover
 - `b3efcd9` – Merge pull request #154 from joycemeyer-de/fix/search-type-bible-linked-content
 - `4e2b6ba` – fix(search): filter verse-linked content when type=bible is selected
 - `36c53d0` – Merge pull request #152 from joycemeyer-de/feat/search-type-bible
