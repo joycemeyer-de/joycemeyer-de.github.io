@@ -456,6 +456,7 @@
   function initModals() {
     const backdrop = document.getElementById('site-modal-backdrop');
     const titleEl = document.getElementById('site-modal-title');
+    const subtitleEl = document.getElementById('site-modal-subtitle');
     const bodyEl = document.getElementById('site-modal-body');
     const footerEl = document.getElementById('site-modal-footer');
     const closeBtn = document.getElementById('site-modal-close');
@@ -475,9 +476,13 @@
       }
     }
 
-    function openModal({ title, bodyHtml, footerHtml, onMount }) {
+    function openModal({ title, subtitle, bodyHtml, footerHtml, onMount }) {
       lastFocusedElement = document.activeElement;
       titleEl.textContent = title || '';
+      if (subtitleEl) {
+        subtitleEl.textContent = subtitle || '';
+        subtitleEl.hidden = !subtitle;
+      }
       bodyEl.innerHTML = bodyHtml;
       footerEl.innerHTML = footerHtml || '';
       footerEl.hidden = !footerHtml;
@@ -735,6 +740,7 @@
         e.preventDefault();
         openModal({
           title: 'Entwickler & KI',
+          subtitle: 'API & MCP & DOC',
           bodyHtml: `
             <p style="margin:0 0 1rem;color:var(--text-secondary);">Wähle die passende Schnittstelle für deinen Anwendungsfall:</p>
             <div style="display:grid;grid-template-columns:1fr;gap:0.85rem;">
