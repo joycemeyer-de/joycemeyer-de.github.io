@@ -1108,17 +1108,25 @@
           )
           .join('');
 
-        const searchAllUrl = bookUsfm
-          ? `${BASE_PATH}/search/?q=${encodeURIComponent(raw)}&type=bible&book=${encodeURIComponent(bookUsfm)}`
-          : `${BASE_PATH}/search/?q=${encodeURIComponent(raw)}`;
+        const localGrid = bibleRoot?.querySelector('[data-bible-grid]');
+        const visibleLocalCount = localGrid
+          ? localGrid.querySelectorAll('[data-bible-card]:not([hidden])').length
+          : matches.length;
+        const footerHtml = bookUsfm
+          ? `<button type="button" data-live-search-stay>Alle ${visibleLocalCount} Ergebnisse hier anzeigen</button>`
+          : `<a href="${escapeHtml(`${BASE_PATH}/search/?q=${encodeURIComponent(raw)}`)}">Alle Ergebnisse für „${escapeHtml(raw)}“ anzeigen (${matches.length} Treffer)</a>`;
         dropdown.innerHTML = `
           <div class="live-search-dropdown-inner">
             ${itemsHtml}
             <div class="live-search-footer">
-              <a href="${escapeHtml(searchAllUrl)}">Alle Ergebnisse für „${escapeHtml(raw)}“ anzeigen (${matches.length} Treffer)</a>
+              ${footerHtml}
             </div>
           </div>
         `;
+        dropdown.querySelector('[data-live-search-stay]')?.addEventListener('click', () => {
+          closeDropdown();
+          (localGrid || bibleRoot)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
         activeIdx = -1;
         dropdown.hidden = false;
       };
