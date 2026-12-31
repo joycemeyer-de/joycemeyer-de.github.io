@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `9e99734` – Merge pull request #214 from joycemeyer-de/feat/desktop-only-css-tooltips
+- `c9ca6bb` – Use desktop-only CSS tooltips across all title elements
 - `ab4440b` – Merge pull request #212 from joycemeyer-de/feat/reset-icon-tooltip
 - `97eebbc` – Add styled hover/focus tooltip to icon-only reset buttons
 - `2eb8963` – Merge pull request #210 from joycemeyer-de/docs/no-asset-version-query-rule
