@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `05bcde9` – Merge pull request #266 from joycemeyer-de/fix/center-tag-badges
+- `d38e151` – fix(css): center numbers inside .book-group-count badges
 - `ca2c0da` – Merge pull request #265 from joycemeyer-de/fix/bible-card-search-parity
 - `3ad5fc3` – fix(bible): align /bible/&lt;usfm&gt;/ data-search index and query normalization with live search
 - `bcaf3fe` – Merge pull request #264 from joycemeyer-de/fix/pin-languagetool-and-mcp-cors
