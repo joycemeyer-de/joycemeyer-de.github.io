@@ -451,20 +451,7 @@
   };
 
   async function updateDynamicBibleLinks(code) {
-    const translations = await loadBibleTranslations();
-    const chosen = translations.find((t) => t.code === code) || translations[0];
-    if (!chosen) return;
-
-    document.querySelectorAll('[data-bible-path]').forEach((link) => {
-      const passage = link.dataset.biblePath;
-      if (passage) {
-        link.href = `https://www.bible.com/de/bible/${chosen.youversion_version_id}/${passage}`;
-      }
-    });
-    document.querySelectorAll('[data-active-translation-label]').forEach((el) => {
-      el.textContent = `${chosen.name_local} (${chosen.code})`;
-    });
-    const overrides = TRANSLATION_BOOK_NAMES[chosen.code] || {};
+    const overrides = TRANSLATION_BOOK_NAMES[code] || {};
     document.querySelectorAll('.book-tile[data-book-usfm]').forEach((tile) => {
       const usfm = tile.dataset.bookUsfm || '';
       const baseName = tile.dataset.defaultBookName || '';
@@ -486,6 +473,20 @@
     if (bookFilterInput && bookFilterInput.value) {
       bookFilterInput.dispatchEvent(new Event('input', { bubbles: false }));
     }
+
+    const translations = await loadBibleTranslations();
+    const chosen = translations.find((t) => t.code === code) || translations[0];
+    if (!chosen) return;
+
+    document.querySelectorAll('[data-bible-path]').forEach((link) => {
+      const passage = link.dataset.biblePath;
+      if (passage) {
+        link.href = `https://www.bible.com/de/bible/${chosen.youversion_version_id}/${passage}`;
+      }
+    });
+    document.querySelectorAll('[data-active-translation-label]').forEach((el) => {
+      el.textContent = `${chosen.name_local} (${chosen.code})`;
+    });
   }
 
   function initTranslationSelectors() {
@@ -496,7 +497,7 @@
       const card = e.target.closest('[data-translation-code]');
       if (!card) return;
       setSelectedTranslationCode(card.dataset.translationCode);
-    });
+    }, true);
   }
 
   /* --------------------------------------------------------------------------
