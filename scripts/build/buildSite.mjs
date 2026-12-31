@@ -285,6 +285,7 @@ export function buildStaticSite(options = {}) {
       cNorm: buildSearchableGerman(item.categories.map((c) => c.name_local).join(' ')),
       rNorm: buildSearchableGerman(item.bibleRefs.map((r) => r.display_local).join(' ')),
       bibleBooks: Array.from(new Set(item.bibleRefs.map((r) => r.book_code).filter(Boolean))),
+      bibleChapters: Array.from(new Set(item.bibleRefs.filter((r) => r.book_code && r.chapter).map((r) => `${r.book_code}.${r.chapter}`))),
     }));
     writeJson('/data/search-index.json', searchIndex);
 
@@ -1320,9 +1321,10 @@ export function buildStaticSite(options = {}) {
                     </div>
                     <div id="book-popover-list" class="book-popover-list">
                       <button type="button" class="drp-preset-btn is-active" data-book="all" data-book-label="Alle Bibelbücher">Alle Bibelbücher</button>
-                      ${bibleBooks.map((b) => `<button type="button" class="drp-preset-btn" data-book="${escapeHtml(b.usfm)}" data-book-label="${escapeHtml(b.nameLocal)}" data-book-search="${escapeHtml([b.nameLocal, b.usfm, ...(b.aliases || [])].join(' ').toLowerCase())}">${escapeHtml(b.nameLocal)}</button>`).join('')}
+                      ${bibleBooks.map((b) => `<button type="button" class="drp-preset-btn" data-book="${escapeHtml(b.usfm)}" data-book-label="${escapeHtml(b.nameLocal)}" data-book-chapters="${escapeHtml(String(b.chapters))}" data-book-search="${escapeHtml([b.nameLocal, b.usfm, ...(b.aliases || [])].join(' ').toLowerCase())}">${escapeHtml(b.nameLocal)}</button>`).join('')}
                       <p id="book-popover-empty" class="book-popover-empty" hidden>Kein Bibelbuch gefunden.</p>
                     </div>
+                    <div id="book-popover-chapters" class="book-popover-chapters"></div>
                   </div>
                 </div>
                 <div id="date-range-picker" class="drp-wrap">
