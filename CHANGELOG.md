@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `b5a8765` – Merge pull request #262 from joycemeyer-de/docs/sync-agent-specs-and-design
+- `bf869d5` – Sync SECURITY_AND_PRIVACY.md and DESIGN_SYSTEM.md with latest CSP and UI updates
 - `df19f20` – Merge pull request #260 from joycemeyer-de/docs/back-to-top-smooth-rule
 - `3030e67` – Include smooth Back-to-Top button scroll in .agent rule
 - `48e86fb` – Merge pull request #258 from joycemeyer-de/docs/smooth-progress-bar-rule
