@@ -2397,14 +2397,14 @@ export function buildStaticSite(options = {}) {
                   </div>
                   <nav aria-label="Inhaltsverzeichnis">
                     <ul class="docs-toc-list">
-                      <li><a class="docs-toc-link" data-docs-toc-link href="#api-quickstart">1. API Schnellstart</a></li>
-                      <li><a class="docs-toc-link" data-docs-toc-link href="#date-limit-offset">2. Datum, Limit &amp; Offset</a></li>
-                      <li><a class="docs-toc-link" data-docs-toc-link href="#code-examples">3. 14 Sprachen</a></li>
-                      <li><a class="docs-toc-link" data-docs-toc-link href="#batch-parallel">4. Batch &amp; Parallel</a></li>
-                      <li><a class="docs-toc-link" data-docs-toc-link href="#mcp-usage">5. MCP-Server</a></li>
-                      <li><a class="docs-toc-link" data-docs-toc-link href="#schemas-caching">6. Schemas &amp; Caching</a></li>
-                      <li><a class="docs-toc-link" data-docs-toc-link href="#mcp-tools-tests">7. MCP-Tools &amp; Tests</a></li>
-                      <li><a class="docs-toc-link" data-docs-toc-link href="#dev-notes">8. Architektur, Sicherheit &amp; FAQ</a></li>
+                      <li><a class="docs-toc-link" data-docs-toc-link href="#api-quickstart">${renderIcon('sparkles', 15)} 1. API Schnellstart</a></li>
+                      <li><a class="docs-toc-link" data-docs-toc-link href="#date-limit-offset">${renderIcon('calendar', 15)} 2. Datum, Limit &amp; Offset</a></li>
+                      <li><a class="docs-toc-link" data-docs-toc-link href="#code-examples">${renderIcon('code', 15)} 3. 14 Sprachen</a></li>
+                      <li><a class="docs-toc-link" data-docs-toc-link href="#batch-parallel">${renderIcon('layers', 15)} 4. Batch &amp; Parallel</a></li>
+                      <li><a class="docs-toc-link" data-docs-toc-link href="#mcp-usage">${renderIcon('mcp', 15)} 5. MCP-Server</a></li>
+                      <li><a class="docs-toc-link" data-docs-toc-link href="#schemas-caching">${renderIcon('fileText', 15)} 6. Schemas &amp; Caching</a></li>
+                      <li><a class="docs-toc-link" data-docs-toc-link href="#mcp-tools-tests">${renderIcon('check', 15)} 7. MCP-Tools &amp; Tests</a></li>
+                      <li><a class="docs-toc-link" data-docs-toc-link href="#dev-notes">${renderIcon('shield', 15)} 8. Architektur, Sicherheit &amp; FAQ</a></li>
                     </ul>
                   </nav>
                 </aside>
