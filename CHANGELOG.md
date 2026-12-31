@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `df5d1e4` – Merge pull request #222 from joycemeyer-de/feat/vazirmatn-fa-tooltip-font
+- `1b2311f` – Use self-hosted Vazirmatn font for FA language tooltip
 - `5d36797` – Merge pull request #220 from joycemeyer-de/fix/tooltip-downward-position
 - `b1a601b` – Open close and copy button tooltips downward to avoid container clipping
 - `10beeb1` – Merge pull request #218 from joycemeyer-de/feat/icon-button-desktop-tooltips
