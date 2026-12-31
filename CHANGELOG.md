@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `3174959` – Merge pull request #204 from joycemeyer-de/feat/mobile-two-col-books-and-sticky-headings
+- `423171c` – Use 2-column mobile grid for Bible books and restore sticky OT/NT headings
 - `2ff9973` – Merge pull request #202 from joycemeyer-de/fix/css-cache-bust-and-heading-overlap
 - `600fd9e` – Bump styles.css cache version and fix sticky heading overlap in book popover
 - `6556818` – Merge pull request #200 from joycemeyer-de/fix/mobile-popover-modal-scroll
