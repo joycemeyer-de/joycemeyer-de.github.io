@@ -503,7 +503,7 @@ export async function fetchLiveGermanSources(archiveDir) {
   // 4. Official German YouTube /videos, /shorts, and top /playlists via ytInitialData
   const addYtItem = (item, fallbackDate = '2026-12-01') => {
     const prev = videosById.get(item.videoId) || {};
-    const isShort = item.kind === 'Short' || /#shorts?/i.test(item.title);
+    const isShort = item.kind === 'Short' || /#shorts?\b/i.test(`${item.title || ''} ${item.description || ''}`);
     const keepDate = prev.publishDate && !LEGACY_PLACEHOLDER_DATES.has(prev.publishDate) ? prev.publishDate : '';
     videosById.set(item.videoId, {
       ...prev,
@@ -815,7 +815,10 @@ export function syncFromDeArchive(db, sourceDir, options = {}) {
       if (seenSourceIds.has(sourceId)) continue;
       seenSourceIds.add(sourceId);
 
-      const isShort = video.kind === 'Short';
+      const isShort =
+        video.kind === 'Short' ||
+        /#shorts?\b/i.test(`${video.title || ''} ${video.description || ''}`) ||
+        /\/shorts\//i.test(video.url || '');
       const contentType = isShort ? 'short' : 'video';
       const title = cleanVideoTitle(video.title);
       const publishedAt = String(video.publishDate || '2026-01-01').trim();
