@@ -4,6 +4,7 @@
 
 ## 2026-12-31
 
+- fix: harden security, validation, and workflow reliability (`40bc477`)
 - fix(security): pin LanguageTool Docker digest and restrict authenticated MCP CORS (`a2e1044`)
 - fix: harden MCP date/URL validation, sanitize jq dates, and sync *.md docs (`1ce93a7`)
 - Harden MCP date validation, previewServer error handling, URL sanitization, and JAR checksum (`5609eec`)
