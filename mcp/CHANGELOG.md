@@ -4,6 +4,7 @@
 
 ## 2026-12-31
 
+- fix: harden MCP date/URL validation, sanitize jq dates, and sync *.md docs (`1ce93a7`)
 - Harden MCP date validation, previewServer error handling, URL sanitization, and JAR checksum (`5609eec`)
 
 ## 2026-12-30
