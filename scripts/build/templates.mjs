@@ -237,7 +237,10 @@ export function renderLayout({
   <div id="site-modal-backdrop" class="modal-backdrop" hidden>
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="site-modal-title">
       <div class="modal-header">
-        <h2 id="site-modal-title" class="modal-title"></h2>
+        <div class="modal-header-text">
+          <h2 id="site-modal-title" class="modal-title"></h2>
+          <p id="site-modal-subtitle" class="modal-subtitle" hidden></p>
+        </div>
         <button id="site-modal-close" type="button" class="icon-btn" aria-label="Dialog schließen" data-tooltip="Schließen">${renderIcon('close', 18)}</button>
       </div>
       <div id="site-modal-body" class="modal-body"></div>
