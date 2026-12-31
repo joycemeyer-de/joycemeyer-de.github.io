@@ -546,6 +546,38 @@ export function buildStaticSite(options = {}) {
         <div id="section-filter-panel" class="section-filter-collapse" data-section-filter-root data-section-scope="${escapeHtml(navKey)}" data-section-total="${items.length}" data-count-tpl="{n} von ${items.length} Inhalten" hidden>
           <div class="section-filter-top">
             <span class="badge" data-section-count hidden></span>
+            ${
+              navKey === 'videos'
+                ? `<div class="drp-wrap" data-section-book-picker hidden>
+              <button type="button" class="drp-trigger" data-section-book-trigger aria-haspopup="dialog" aria-expanded="false">
+                ${renderIcon('bible', 16)}
+                <span class="drp-trigger-text">
+                  <span class="drp-trigger-preset" data-section-book-label>Alle Bibelbücher</span>
+                </span>
+                <span class="drp-trigger-chevron" aria-hidden="true">${renderIcon('chevronDown', 14)}</span>
+              </button>
+              <button type="button" class="drp-clear" data-section-book-clear aria-label="Bibelbuchfilter löschen" title="Bibelbuchfilter löschen" hidden>${renderIcon('x', 14)}</button>
+              <div class="drp-popover book-popover" data-section-book-popover role="dialog" aria-label="Bibelbuch auswählen" hidden>
+                <div class="book-popover-head">
+                  <div class="book-popover-search-wrap">
+                    ${renderIcon('search', 15)}
+                    <input type="search" class="book-popover-search" data-section-book-search placeholder="Bibelbuch suchen..." aria-label="Bibelbuch suchen" autocomplete="off">
+                  </div>
+                  <button type="button" class="drp-close-btn" data-section-book-close aria-label="Schließen" data-tooltip="Schließen">${renderIcon('x', 14)}</button>
+                </div>
+                <div class="book-popover-list" data-section-book-list>
+                  <button type="button" class="drp-preset-btn is-active" data-book="all" data-book-label="Alle Bibelbücher">Alle Bibelbücher</button>
+                  <div class="book-group-heading" data-book-group="OT"><span>Altes Testament</span><span class="book-group-count">39</span></div>
+                  ${bibleBooks.filter((b) => b.testament === 'OT').map((b) => `<button type="button" class="drp-preset-btn" data-book="${escapeHtml(b.usfm)}" data-book-testament="OT" data-book-label="${escapeHtml(b.nameLocal)}" data-book-chapters="${escapeHtml(String(b.chapters))}" data-book-search="${escapeHtml([b.nameLocal, b.usfm, ...(b.aliases || [])].join(' ').toLowerCase())}">${escapeHtml(b.nameLocal)}</button>`).join('')}
+                  <div class="book-group-heading book-group-nt" data-book-group="NT"><span>Neues Testament</span><span class="book-group-count">27</span></div>
+                  ${bibleBooks.filter((b) => b.testament === 'NT').map((b) => `<button type="button" class="drp-preset-btn" data-book="${escapeHtml(b.usfm)}" data-book-testament="NT" data-book-label="${escapeHtml(b.nameLocal)}" data-book-chapters="${escapeHtml(String(b.chapters))}" data-book-search="${escapeHtml([b.nameLocal, b.usfm, ...(b.aliases || [])].join(' ').toLowerCase())}">${escapeHtml(b.nameLocal)}</button>`).join('')}
+                  <p class="book-popover-empty" data-section-book-empty hidden>Kein Bibelbuch gefunden.</p>
+                </div>
+                <div class="book-popover-chapters" data-section-book-chapters></div>
+              </div>
+            </div>`
+                : ''
+            }
             <div class="drp-wrap" data-section-date-picker>
               <button type="button" class="drp-trigger" data-section-date-trigger aria-haspopup="dialog" aria-expanded="false">
                 ${renderIcon('calendar', 16)}
@@ -562,7 +594,8 @@ export function buildStaticSite(options = {}) {
           <div class="filter-bar bible-filter-bar" role="region" aria-label="Inhalte filtern">
             <div class="search-input-wrap">
               ${renderIcon('search', 16)}
-              <input type="search" data-section-q placeholder="Titel oder Stichwort filtern..." aria-label="Treffer filtern" autocomplete="off">
+              <input type="search" data-section-q data-live-search-input placeholder="Titel oder Stichwort filtern..." aria-label="Treffer filtern" autocomplete="off">
+              <div class="live-search-dropdown" data-live-search-dropdown role="listbox" hidden></div>
             </div>
             ${
               navKey === 'videos'
@@ -572,6 +605,7 @@ export function buildStaticSite(options = {}) {
                 <option value="">Alle Videos &amp; Shorts</option>
                 <option value="video" data-icon="video">Videos</option>
                 <option value="short" data-icon="short">Shorts</option>
+                <option value="bible" data-icon="bible">Bibel</option>
               </select>
             </div>`
                 : ''
