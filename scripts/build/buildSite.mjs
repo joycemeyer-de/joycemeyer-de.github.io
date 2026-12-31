@@ -909,7 +909,7 @@ export function buildStaticSite(options = {}) {
                               ${renderIcon('search', 15)}
                               <input type="search" class="book-popover-search" data-verse-search placeholder="Kapitel suchen..." aria-label="Kapitel suchen" autocomplete="off">
                             </div>
-                            <button type="button" class="drp-close-btn" data-verse-close aria-label="Schließen">${renderIcon('x', 14)}</button>
+                            <button type="button" class="drp-close-btn" data-verse-close aria-label="Schließen" data-tooltip="Schließen">${renderIcon('x', 14)}</button>
                           </div>
                           <div class="book-popover-list">
                             <div class="book-group-heading"><span>Altes Testament</span><span class="book-group-count">39</span></div>
@@ -1394,7 +1394,7 @@ export function buildStaticSite(options = {}) {
                         ${renderIcon('search', 15)}
                         <input id="book-popover-search" type="search" class="book-popover-search" placeholder="Bibelbuch suchen..." aria-label="Bibelbuch suchen" autocomplete="off">
                       </div>
-                      <button type="button" id="book-popover-close" class="drp-close-btn" aria-label="Schließen">${renderIcon('x', 14)}</button>
+                      <button type="button" id="book-popover-close" class="drp-close-btn" aria-label="Schließen" data-tooltip="Schließen">${renderIcon('x', 14)}</button>
                     </div>
                     <div id="book-popover-list" class="book-popover-list">
                       <button type="button" class="drp-preset-btn is-active" data-book="all" data-book-label="Alle Bibelbücher">Alle Bibelbücher</button>
