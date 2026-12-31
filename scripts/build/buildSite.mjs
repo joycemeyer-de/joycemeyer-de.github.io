@@ -1600,7 +1600,7 @@ export function buildStaticSite(options = {}) {
       </nav>
       <div class="dev-portal-tabs" role="navigation" aria-label="Entwicklerportal">
         <div class="dev-portal-tab-group">
-          <a class="dev-portal-tab${activeKey === 'api' ? ' is-active' : ''}" href="${withBase(basePath, '/api/')}"${activeKey === 'api' ? ' aria-current="page"' : ''}>${renderIcon('code', 15)} API v1</a>
+          <a class="dev-portal-tab${activeKey === 'api' ? ' is-active' : ''}" href="${withBase(basePath, '/api/')}"${activeKey === 'api' ? ' aria-current="page"' : ''}>${renderIcon('plugZap', 15)} API v1</a>
           <a class="dev-portal-tab${activeKey === 'mcp' ? ' is-active' : ''}" href="${withBase(basePath, '/mcp/')}"${activeKey === 'mcp' ? ' aria-current="page"' : ''}>${renderIcon('mcp', 15)} MCP</a>
           <a class="dev-portal-tab${activeKey === 'docs' ? ' is-active' : ''}" href="${withBase(basePath, '/docs/')}"${activeKey === 'docs' ? ' aria-current="page"' : ''}>${renderIcon('book-open', 15)} Docs</a>
         </div>
@@ -1635,7 +1635,7 @@ export function buildStaticSite(options = {}) {
                 <div class="filter-bar" style="margin:0;padding:0.75rem;">
                   <label class="sr-only" for="api-endpoint-select">Endpunkt wählen</label>
                   <div class="select-icon-wrap" style="flex:1 1 100%;min-width:240px;">
-                    ${renderIcon('code', 15)}
+                    ${renderIcon('braces', 15)}
                     <select id="api-endpoint-select">
                       ${apiEndpoints.map((e) => `<option value="${escapeHtml(e.path)}">${escapeHtml(e.path)} - ${escapeHtml(e.label)}</option>`).join('')}
                     </select>
@@ -2400,7 +2400,7 @@ export function buildStaticSite(options = {}) {
                       <li><a class="docs-toc-link" data-docs-toc-link href="#api-quickstart">${renderIcon('zap', 15)} 1. API Schnellstart</a></li>
                       <li><a class="docs-toc-link" data-docs-toc-link href="#date-limit-offset">${renderIcon('calendarRange', 15)} 2. Datum, Limit &amp; Offset</a></li>
                       <li><a class="docs-toc-link" data-docs-toc-link href="#code-examples">${renderIcon('globe', 15)} 3. 14 Sprachen</a></li>
-                      <li><a class="docs-toc-link" data-docs-toc-link href="#batch-parallel">${renderIcon('layers', 15)} 4. Batch &amp; Parallel</a></li>
+                      <li><a class="docs-toc-link" data-docs-toc-link href="#batch-parallel">${renderIcon('batchCards', 15)} 4. Batch &amp; Parallel</a></li>
                       <li><a class="docs-toc-link" data-docs-toc-link href="#mcp-usage">${renderIcon('mcp', 15)} 5. MCP-Server</a></li>
                       <li><a class="docs-toc-link" data-docs-toc-link href="#schemas-caching">${renderIcon('database', 15)} 6. Schemas &amp; Caching</a></li>
                       <li><a class="docs-toc-link" data-docs-toc-link href="#mcp-tools-tests">${renderIcon('flaskConical', 15)} 7. MCP-Tools &amp; Tests</a></li>
