@@ -270,22 +270,51 @@ export function buildStaticSite(options = {}) {
     writeJson('/data/daily-verses.json', dailyVersesMap);
     writeJson('/data/bible-translations.json', translations);
 
-    const searchIndex = allContents.map((item) => ({
-      id: item.id,
-      type: item.content_type,
-      title: item.title,
-      description: item.description,
-      date: item.published_at,
-      dateDisplay: formatGermanDate(item.published_at).shortDate,
-      url: contentUrl('', item),
-      categories: item.categories.map((c) => c.slug),
-      categoryNames: item.categories.map((c) => c.name_local),
-      tNorm: buildSearchableGerman(item.title),
-      dNorm: buildSearchableGerman(`${item.description} ${item.playlist_title || ''} ${item.body_markdown}`),
-      cNorm: buildSearchableGerman(item.categories.map((c) => c.name_local).join(' ')),
-      rNorm: buildSearchableGerman(item.bibleRefs.map((r) => r.display_local).join(' ')),
-      bibleBooks: Array.from(new Set(item.bibleRefs.map((r) => r.book_code).filter(Boolean))),
-    }));
+    const bibleBookContentCounts = new Map();
+    for (const item of allContents) {
+      const seen = new Set();
+      for (const ref of item.bibleRefs) {
+        if (ref.book_code && !seen.has(ref.book_code)) {
+          seen.add(ref.book_code);
+          bibleBookContentCounts.set(ref.book_code, (bibleBookContentCounts.get(ref.book_code) || 0) + 1);
+        }
+      }
+    }
+
+    const searchIndex = [
+      ...allContents.map((item) => ({
+        id: item.id,
+        type: item.content_type,
+        title: item.title,
+        description: item.description,
+        date: item.published_at,
+        dateDisplay: formatGermanDate(item.published_at).shortDate,
+        url: contentUrl('', item),
+        categories: item.categories.map((c) => c.slug),
+        categoryNames: item.categories.map((c) => c.name_local),
+        tNorm: buildSearchableGerman(item.title),
+        dNorm: buildSearchableGerman(`${item.description} ${item.playlist_title || ''} ${item.body_markdown}`),
+        cNorm: buildSearchableGerman(item.categories.map((c) => c.name_local).join(' ')),
+        rNorm: buildSearchableGerman(item.bibleRefs.map((r) => r.display_local).join(' ')),
+        bibleBooks: Array.from(new Set(item.bibleRefs.map((r) => r.book_code).filter(Boolean))),
+      })),
+      ...bibleBooks.map((book) => ({
+        id: `bible-${book.usfm.toLowerCase()}`,
+        type: 'bible',
+        title: book.nameLocal,
+        description: `${book.testament === 'OT' ? 'Altes Testament' : 'Neues Testament'} · ${book.chapters} Kapitel · ${bibleBookContentCounts.get(book.usfm) || 0} verknüpfte Inhalte`,
+        date: '',
+        dateDisplay: '',
+        url: `/bible/${book.usfm.toLowerCase()}/`,
+        categories: [],
+        categoryNames: [],
+        tNorm: buildSearchableGerman([book.nameLocal, ...(book.aliases || [])].join(' ')),
+        dNorm: buildSearchableGerman(`${book.testament === 'OT' ? 'Altes Testament AT' : 'Neues Testament NT'} Bibel ${book.usfm}`),
+        cNorm: '',
+        rNorm: buildSearchableGerman([book.nameLocal, ...(book.aliases || [])].join(' ')),
+        bibleBooks: [book.usfm],
+      })),
+    ];
     writeJson('/data/search-index.json', searchIndex);
 
     const { map: shortLinkMap, allLinks: shortLinksAll } = syncShortLinks(db, {
@@ -1326,6 +1355,7 @@ export function buildStaticSite(options = {}) {
                   <option value="video">Videos</option>
                   <option value="short">Shorts</option>
                   <option value="post">Beiträge</option>
+                  <option value="bible">Bibel</option>
                 </select>
                 <select id="search-category" name="category" aria-label="Thema">
                   <option value="all">Alle Themen</option>
