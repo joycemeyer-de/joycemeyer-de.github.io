@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `2176fa2` – Merge pull request #278 from joycemeyer-de/fix/center-all-tooltips
+- `84c8348` – fix(css): center all desktop tooltips on their trigger elements
 - `15c63e0` – Merge pull request #276 from joycemeyer-de/feat/modal-intro-subtitle
 - `038a99c` – feat(ui): move intro text into developer modal subtitle
 - `e8794e7` – Merge pull request #274 from joycemeyer-de/feat/modal-subtitle
