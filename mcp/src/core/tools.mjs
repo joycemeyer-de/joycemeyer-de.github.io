@@ -109,6 +109,16 @@ export async function executeSearchContent({
   const safeOffset = Math.max(0, Number.isFinite(Number(offset)) ? Math.trunc(Number(offset)) : 0);
   const safeType = ['all', 'devotional', 'article', 'post', 'video', 'short'].includes(type) ? type : 'all';
   const safeCompare = ['none', 'prev', 'yoy'].includes(compare) ? compare : 'none';
+  if (from && !isValidIsoDate(from)) {
+    const err = new Error(`Invalid "from" date: ${from}. Expected YYYY-MM-DD.`);
+    err.statusCode = 400;
+    throw err;
+  }
+  if (to && !isValidIsoDate(to)) {
+    const err = new Error(`Invalid "to" date: ${to}. Expected YYYY-MM-DD.`);
+    err.statusCode = 400;
+    throw err;
+  }
   const index = await fetchSiteJson('search-index.json');
   const items = Array.isArray(index?.items) ? index.items : Array.isArray(index) ? index : [];
   const q = String(query || '').trim().toLowerCase();
@@ -166,13 +176,13 @@ export function registerJoyceMeyerTools(server) {
     'Durchsucht deutschsprachige Andachten, Beiträge und Videos von Joyce Meyer (joycemeyer-de.github.io), optional mit Datumsbereich, Schnellfilter und Vergleichsmodus.',
     {
       query: z.string().max(200).optional().default('').describe('Suchbegriffe (optional bei Datumsfilter)'),
-      type: z.enum(['all', 'devotional', 'post', 'video', 'short']).optional().default('all'),
+      type: z.enum(['all', 'devotional', 'article', 'post', 'video', 'short']).optional().default('all'),
       preset: z
         .enum(['today', 'yesterday', 'last7', 'last30', 'last90', 'lastMonth', 'lastYear', 'weekToDate', 'monthToDate', 'yearToDate', 'allTime'])
         .optional()
         .describe('Optionaler Schnellfilter-Zeitraum'),
-      from: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe('Optionales Startdatum YYYY-MM-DD'),
-      to: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe('Optionales Enddatum YYYY-MM-DD'),
+      from: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(isValidIsoDate, 'Invalid ISO calendar date (YYYY-MM-DD)').optional().describe('Optionales Startdatum YYYY-MM-DD'),
+      to: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(isValidIsoDate, 'Invalid ISO calendar date (YYYY-MM-DD)').optional().describe('Optionales Enddatum YYYY-MM-DD'),
       compare: z.enum(['none', 'prev', 'yoy']).optional().default('none').describe('Optionaler Vergleichsmodus'),
       limit: z.number().int().min(1).max(500).optional().default(10).describe('Maximale Trefferanzahl (min: 1, max: 500, Standard: 10)'),
       offset: z.number().int().min(0).optional().default(0).describe('Start-Offset für Paginierung (min: 0)'),
@@ -378,6 +388,18 @@ export function registerJoyceMeyerTools(server) {
           if (!found) return errText(`ShortLink code "${cleanCode}" not found for de.`);
           resolvedUrl = `${SITE_URL}/s/${found.code}/`;
           targetUrl = found.targetUrl || resolvedUrl;
+        } else {
+          let parsed;
+          try {
+            parsed = new URL(resolvedUrl);
+          } catch {
+            return errText('Invalid URL provided.');
+          }
+          if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+            return errText('Only http/https URLs are supported.');
+          }
+          resolvedUrl = parsed.toString();
+          targetUrl = resolvedUrl;
         }
         const enc = encodeURIComponent(resolvedUrl);
         return okJson({
