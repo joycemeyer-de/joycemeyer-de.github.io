@@ -2397,14 +2397,14 @@ export function buildStaticSite(options = {}) {
                   </div>
                   <nav aria-label="Inhaltsverzeichnis">
                     <ul class="docs-toc-list">
-                      <li><a class="docs-toc-link" data-docs-toc-link href="#api-quickstart">${renderIcon('zap', 15)} 1. API Schnellstart</a></li>
-                      <li><a class="docs-toc-link" data-docs-toc-link href="#date-limit-offset">${renderIcon('calendarRange', 15)} 2. Datum, Limit &amp; Offset</a></li>
-                      <li><a class="docs-toc-link" data-docs-toc-link href="#code-examples">${renderIcon('globe', 15)} 3. 14 Sprachen</a></li>
-                      <li><a class="docs-toc-link" data-docs-toc-link href="#batch-parallel">${renderIcon('batchCards', 15)} 4. Batch &amp; Parallel</a></li>
-                      <li><a class="docs-toc-link" data-docs-toc-link href="#mcp-usage">${renderIcon('mcp', 15)} 5. MCP-Server</a></li>
-                      <li><a class="docs-toc-link" data-docs-toc-link href="#schemas-caching">${renderIcon('database', 15)} 6. Schemas &amp; Caching</a></li>
-                      <li><a class="docs-toc-link" data-docs-toc-link href="#mcp-tools-tests">${renderIcon('flaskConical', 15)} 7. MCP-Tools &amp; Tests</a></li>
-                      <li><a class="docs-toc-link" data-docs-toc-link href="#dev-notes">${renderIcon('shieldCheck', 15)} 8. Architektur, Sicherheit &amp; FAQ</a></li>
+                      <li><a class="docs-toc-link" data-docs-toc-link href="#api-quickstart"><span class="docs-toc-icon">${renderIcon('zap', 15)}</span><span class="docs-toc-text"><span class="docs-toc-title">1. API Schnellstart</span><span class="docs-toc-sub">Schneller Einstieg</span></span></a></li>
+                      <li><a class="docs-toc-link" data-docs-toc-link href="#date-limit-offset"><span class="docs-toc-icon">${renderIcon('calendarRange', 15)}</span><span class="docs-toc-text"><span class="docs-toc-title">2. Datum, Limit &amp; Offset</span><span class="docs-toc-sub">Zeitraum und Pagination</span></span></a></li>
+                      <li><a class="docs-toc-link" data-docs-toc-link href="#code-examples"><span class="docs-toc-icon">${renderIcon('globe', 15)}</span><span class="docs-toc-text"><span class="docs-toc-title">3. 14 Sprachen</span><span class="docs-toc-sub">Mehrsprachigkeit</span></span></a></li>
+                      <li><a class="docs-toc-link" data-docs-toc-link href="#batch-parallel"><span class="docs-toc-icon">${renderIcon('batchCards', 15)}</span><span class="docs-toc-text"><span class="docs-toc-title">4. Batch &amp; Parallel</span><span class="docs-toc-sub">Mehrere Vorgänge</span></span></a></li>
+                      <li><a class="docs-toc-link" data-docs-toc-link href="#mcp-usage"><span class="docs-toc-icon">${renderIcon('mcp', 15)}</span><span class="docs-toc-text"><span class="docs-toc-title">5. MCP-Server</span><span class="docs-toc-sub">Verbindungen und Integration</span></span></a></li>
+                      <li><a class="docs-toc-link" data-docs-toc-link href="#schemas-caching"><span class="docs-toc-icon">${renderIcon('database', 15)}</span><span class="docs-toc-text"><span class="docs-toc-title">6. Schemas &amp; Caching</span><span class="docs-toc-sub">Datenstruktur und Speicherung</span></span></a></li>
+                      <li><a class="docs-toc-link" data-docs-toc-link href="#mcp-tools-tests"><span class="docs-toc-icon">${renderIcon('flaskConical', 15)}</span><span class="docs-toc-text"><span class="docs-toc-title">7. MCP-Tools &amp; Tests</span><span class="docs-toc-sub">Testen und Validieren</span></span></a></li>
+                      <li><a class="docs-toc-link" data-docs-toc-link href="#dev-notes"><span class="docs-toc-icon">${renderIcon('shieldCheck', 15)}</span><span class="docs-toc-text"><span class="docs-toc-title">8. Architektur, Sicherheit &amp; FAQ</span><span class="docs-toc-sub">Sicherheit und Zuverlässigkeit</span></span></a></li>
                     </ul>
                   </nav>
                 </aside>
