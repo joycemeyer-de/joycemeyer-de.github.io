@@ -165,6 +165,7 @@ export function autoCorrectGermanText(input) {
     .replace(/«[ \t]+/g, '«')
     .replace(/[ \t]+»/g, '»')
     .replace(/\b([1-3])\.v(Mose|Könige|Chronik|Korinther|Thessalonicher|Timotheus|Petrus|Johannes)\b/g, '$1. $2')
+    .replace(/\bPsalmen\s+(\d{1,3})/g, 'Psalm $1')
     .replace(/!([^\s\d\n"»\).,!?:;—–-])/gu, '! $1')
     .replace(/([a-zäöüß]{2,})\.([A-ZÄÖÜ][a-zäöüß]{2,})/gu, '$1. $2');
   for (const [pattern, replacement] of GERMAN_SAFE_FIXES) {
