@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `43b8fb7` – Merge pull request #172 from joycemeyer-de/feat/custom-select-option-icons
+- `f263957` – feat(ui): add contextual icons to custom-select dropdown options
 - `05f2fcb` – Merge pull request #170 from joycemeyer-de/fix/custom-select-icon-padding
 - `36048fa` – fix(css): apply icon padding and flex sizing to .custom-select-trigger
 - `dcdbb41` – Merge pull request #168 from joycemeyer-de/fix/select-icon-padding-and-bible-layout
