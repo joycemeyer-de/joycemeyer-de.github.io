@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `d386c04` – Merge pull request #305 from joycemeyer-de/feat/faceted-bible-book-availability
+- `a6ef85c` – Dynamically disable empty Bible books and chapters based on active filters
 - `1d95d51` – Merge pull request #303 from joycemeyer-de/fix/sync-all-live-search-filters
 - `b74f71e` – Sync live-search dropdown with active filters on /search/ and /bible/&lt;usfm&gt;/
 - `43ee4f7` – Merge pull request #301 from joycemeyer-de/fix/section-live-search-count
