@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `bc3fa28` – Merge pull request #226 from joycemeyer-de/docs/cls-prevention-rule
+- `1864f70` – Add CLS and scroll stability rule to .agent/rules
 - `f77ddf7` – Merge pull request #224 from joycemeyer-de/fix/layout-shift-stability
 - `6c2e75c` – Prevent layout shifts on load and update design/performance docs
 - `df5d1e4` – Merge pull request #222 from joycemeyer-de/feat/vazirmatn-fa-tooltip-font
