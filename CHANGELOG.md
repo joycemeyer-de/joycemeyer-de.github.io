@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `559c0a2` – Merge pull request #216 from joycemeyer-de/fix/mobile-tablet-filter-buttons-inline
+- `2ff09ee` – Keep Search and Reset buttons side-by-side on mobile and tablet
 - `9e99734` – Merge pull request #214 from joycemeyer-de/feat/desktop-only-css-tooltips
 - `c9ca6bb` – Use desktop-only CSS tooltips across all title elements
 - `ab4440b` – Merge pull request #212 from joycemeyer-de/feat/reset-icon-tooltip
