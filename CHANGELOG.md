@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `8e6de83` – Merge pull request #194 from joycemeyer-de/feat/bible-two-col-verse-popover
+- `214d98c` – Use two-column book-popover layout for Bible verse picker with inactive other books
 - `9b1c56d` – Merge pull request #192 from joycemeyer-de/feat/search-drp-and-title-sort
 - `8408918` – Use shared date range picker on Bible pages and add Title A-Z/Z-A sort
 - `6f41567` – Merge pull request #190 from joycemeyer-de/fix/btn-css-brace-syntax
