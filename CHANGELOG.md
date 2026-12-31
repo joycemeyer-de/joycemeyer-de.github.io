@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `b924dc2` – Merge pull request #282 from joycemeyer-de/feat/theme-tooltip-design-wechseln
+- `749ac1d` – feat(ui): update DE theme-toggle tooltip to Design wechseln
 - `ba9b394` – Merge pull request #280 from joycemeyer-de/fix/shorten-theme-tooltip
 - `a0bae7e` – fix(ui): shorten DE theme-toggle tooltip to Design
 - `2176fa2` – Merge pull request #278 from joycemeyer-de/fix/center-all-tooltips
