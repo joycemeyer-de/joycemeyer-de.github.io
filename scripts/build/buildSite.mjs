@@ -896,7 +896,7 @@ export function buildStaticSite(options = {}) {
                           <span class="drp-trigger-chevron" aria-hidden="true">${renderIcon('chevronDown', 14)}</span>
                         </button>
                         <button type="button" class="drp-clear" data-verse-clear aria-label="Versfilter löschen" title="Versfilter löschen" hidden>${renderIcon('x', 14)}</button>
-                        <div class="drp-popover verse-popover" data-verse-popover role="dialog" aria-label="Bibelstelle auswählen" hidden>
+                        <div class="drp-popover book-popover" data-verse-popover role="dialog" aria-label="Bibelstelle auswählen" hidden>
                           <div class="book-popover-head">
                             <div class="book-popover-search-wrap">
                               ${renderIcon('search', 15)}
@@ -904,7 +904,17 @@ export function buildStaticSite(options = {}) {
                             </div>
                             <button type="button" class="drp-close-btn" data-verse-close aria-label="Schließen">${renderIcon('x', 14)}</button>
                           </div>
-                          <div class="verse-popover-list" data-verse-list>
+                          <div class="book-popover-list">
+                            <div class="book-group-heading"><span>Altes Testament</span><span class="book-group-count">39</span></div>
+                            ${otBooks.map((b) => b.usfm === book.usfm
+                              ? `<button type="button" class="drp-preset-btn is-active" data-book-active="1">${escapeHtml(b.nameLocal)}</button>`
+                              : `<button type="button" class="drp-preset-btn is-disabled" disabled aria-disabled="true">${escapeHtml(b.nameLocal)}</button>`).join('')}
+                            <div class="book-group-heading book-group-nt"><span>Neues Testament</span><span class="book-group-count">27</span></div>
+                            ${ntBooks.map((b) => b.usfm === book.usfm
+                              ? `<button type="button" class="drp-preset-btn is-active" data-book-active="1">${escapeHtml(b.nameLocal)}</button>`
+                              : `<button type="button" class="drp-preset-btn is-disabled" disabled aria-disabled="true">${escapeHtml(b.nameLocal)}</button>`).join('')}
+                          </div>
+                          <div class="verse-popover-pane" data-verse-list>
                             <button type="button" class="drp-preset-btn verse-popover-item is-active" data-verse-value="" data-verse-text="Alle Verse (${sortedRefs.length})"><span>Alle Verse</span><span class="book-group-count">${sortedRefs.length}</span></button>
                             ${sortedRefs
                               .map((r) => {
