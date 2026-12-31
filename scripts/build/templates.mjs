@@ -126,12 +126,12 @@ export function renderLayout({
         <form class="header-search-form" action="${withBase(basePath, '/search/')}" method="get" role="search">
           <label class="sr-only" for="header-search-input">Website durchsuchen</label>
           <input id="header-search-input" type="search" name="q" placeholder="Suchen..." autocomplete="off" data-live-search-input>
-          <button type="submit" aria-label="Suchen">${renderIcon('search', 16)}</button>
+          <button type="submit" aria-label="Suchen" data-tooltip="Suchen">${renderIcon('search', 16)}</button>
           <div class="live-search-dropdown" data-live-search-dropdown role="listbox" hidden></div>
         </form>
 
-        <a class="icon-btn" href="${withBase(basePath, '/search/')}" aria-label="Suchseite">${renderIcon('search', 18)}</a>
-        <button id="theme-toggle-btn" type="button" class="icon-btn" aria-label="Erscheinungsbild umschalten">${renderIcon('moon', 18)}</button>
+        <a class="icon-btn" href="${withBase(basePath, '/search/')}" aria-label="Suchseite" data-tooltip="Suche">${renderIcon('search', 18)}</a>
+        <button id="theme-toggle-btn" type="button" class="icon-btn" aria-label="Erscheinungsbild umschalten" data-tooltip="Erscheinungsbild umschalten">${renderIcon('moon', 18)}</button>
         <button id="mobile-menu-open" type="button" class="icon-btn mobile-menu-btn" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-drawer">${renderIcon('menu', 18)}</button>
       </div>
     </div>
@@ -238,14 +238,14 @@ export function renderLayout({
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="site-modal-title">
       <div class="modal-header">
         <h2 id="site-modal-title" class="modal-title"></h2>
-        <button id="site-modal-close" type="button" class="icon-btn" aria-label="Dialog schließen">${renderIcon('close', 18)}</button>
+        <button id="site-modal-close" type="button" class="icon-btn" aria-label="Dialog schließen" data-tooltip="Schließen">${renderIcon('close', 18)}</button>
       </div>
       <div id="site-modal-body" class="modal-body"></div>
       <div id="site-modal-footer" class="modal-footer"></div>
     </div>
   </div>
 
-  <button id="back-to-top-btn" type="button" class="back-to-top" aria-label="Nach oben scrollen">${renderIcon('arrowUp', 20)}</button>
+  <button id="back-to-top-btn" type="button" class="back-to-top" aria-label="Nach oben scrollen" data-tooltip="Nach oben">${renderIcon('arrowUp', 20)}</button>
 
   <section id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie- und Datenschutzeinstellungen" hidden>
     <div class="cookie-banner-inner">
