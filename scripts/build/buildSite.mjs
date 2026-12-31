@@ -1011,7 +1011,9 @@ export function buildStaticSite(options = {}) {
                           );
                           const refTexts = m.bibleRefs.filter((r) => r.book_code === book.usfm).map((r) => r.display_local).join(' ');
                           const catSlugs = (m.categories || []).map((c) => c.slug).filter(Boolean);
-                          const searchHay = `${m.title || ''} ${m.excerpt || ''} ${refTexts}`.toLowerCase();
+                          const searchHay = buildSearchableGerman(
+                            `${m.title || ''} ${m.description || ''} ${m.playlist_title || ''} ${(m.body_markdown || '').slice(0, 600)} ${m.ai_summary || ''} ${refTexts}`
+                          );
                           return `<div class="bible-card-slot" data-bible-card data-type="${escapeHtml(m.content_type || '')}" data-date="${escapeHtml(m.published_at || '')}" data-title="${escapeHtml((m.title || '').toLowerCase())}" data-refs="|${escapeHtml(refKeys.join('|'))}|" data-categories="|${escapeHtml(catSlugs.join('|'))}|" data-search="${escapeHtml(searchHay)}">${renderContentCard(basePath, m)}</div>`;
                         })
                         .join('')}
