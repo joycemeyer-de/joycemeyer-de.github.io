@@ -129,10 +129,11 @@ export function extractBibleReferences(text) {
       const refKey = passagePath;
 
       if (!results.has(refKey)) {
+        const citationName = book.usfm === 'PSA' ? 'Psalm' : book.nameLocal;
         const displayLocal =
           verseStart === null
-            ? `${book.nameLocal} ${chapter}`
-            : `${book.nameLocal} ${chapter},${verseEnd ? `${verseStart}-${verseEnd}` : verseStart}`;
+            ? `${citationName} ${chapter}`
+            : `${citationName} ${chapter},${verseEnd ? `${verseStart}-${verseEnd}` : verseStart}`;
         results.set(refKey, {
           refKey,
           bookCode: book.usfm,
