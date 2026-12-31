@@ -1599,7 +1599,7 @@ export function buildStaticSite(options = {}) {
         title: 'Entwickler & Öffentliche API (v1)',
         description: 'Statische, schreibgeschützte JSON-API v1 mit OpenAPI 3.1 und interaktivem Live-Tester.',
         canonicalPath: '/api/',
-        extraScripts: ['/assets/js/apiExplorer.js?v=20261225-api2'],
+        extraScripts: ['/assets/js/apiExplorer.js'],
         bodyHtml: `
           <section class="section">
             <div class="container">
