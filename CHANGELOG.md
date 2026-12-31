@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `a3c0866` – Merge pull request #234 from joycemeyer-de/fix/security-and-error-handling
+- `5609eec` – Harden MCP date validation, previewServer error handling, URL sanitization, and JAR checksum
 - `9249fe9` – Merge pull request #232 from joycemeyer-de/fix/chapter-button-hidden-css
 - `fa400d6` – Ensure hidden chapter buttons respect [hidden] display:none
 - `142fab0` – Merge pull request #230 from joycemeyer-de/docs/inner-scroll-and-tooltip-rules
