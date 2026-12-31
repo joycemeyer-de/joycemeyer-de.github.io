@@ -1765,6 +1765,23 @@
       if (mode === 'yoy') {
         const cfD = Math.min(pf.d, daysInMonth(pf.y - 1, pf.m));
         const ctD = Math.min(pt.d, daysInMonth(pt.y - 1, pt.m));
+        return { from: toIso(pf.y - 1, pf.m, cfD), to: toIso(pf.y - 1, pt.m, ctD) };
+      }
+      const msPerDay = 86400000;
+      const t1 = Date.UTC(pf.y, pf.m - 1, pf.d);
+      const t2 = Date.UTC(pt.y, pt.m - 1, pt.d);
+      const span = Math.max(1, Math.round((t2 - t1) / msPerDay) + 1);
+      return { from: addDaysIso(from, -span), to: addDaysIso(from, -1) };
+    }
+
+    function resolveCompareRange(from, to, mode) {
+      if (!from || !to || mode === 'none') return null;
+      const pf = parseIso(from);
+      const pt = parseIso(to);
+      if (!pf || !pt) return null;
+      if (mode === 'yoy') {
+        const cfD = Math.min(pf.d, daysInMonth(pf.y - 1, pf.m));
+        const ctD = Math.min(pt.d, daysInMonth(pt.y - 1, pt.m));
         return { from: toIso(pf.y - 1, pf.m, cfD), to: toIso(pt.y - 1, pt.m, ctD) };
       }
       const msPerDay = 86400000;
@@ -1936,6 +1953,15 @@
           }
           showCompareResults = false;
           setDateRange(from, to, 'custom');
+          apply(true);
+          renderDatePopover();
+        });
+      });
+      datePopover.querySelectorAll('[data-drp-compare]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.drpCompare;
+          dateCompare = dateCompare === mode ? 'none' : mode;
+          showCompareResults = false;
           apply(true);
           renderDatePopover();
         });
@@ -2338,6 +2364,7 @@
     const sortSel = root.querySelector('[data-section-sort]');
     const submitBtn = root.querySelector('[data-section-submit]');
     const countEl = root.querySelector('[data-section-count]');
+    const compareBannerEl = root.querySelector('[data-section-compare-banner]');
     const bookPicker = root.querySelector('[data-section-book-picker]');
     const bookTrigger = bookPicker ? bookPicker.querySelector('[data-section-book-trigger]') : null;
     const bookLabel = bookPicker ? bookPicker.querySelector('[data-section-book-label]') : null;
@@ -2367,6 +2394,8 @@
     let datePreset = 'allTime';
     let dateFrom = '';
     let dateTo = '';
+    let dateCompare = 'none';
+    let showCompareResults = false;
     let selectedBook = 'all';
     let selectedChapter = 0;
     let currentPage = 1;
@@ -2555,6 +2584,23 @@
       }
     }
 
+    function resolveCompareRange(from, to, mode) {
+      if (!from || !to || mode === 'none') return null;
+      const pf = parseIso(from);
+      const pt = parseIso(to);
+      if (!pf || !pt) return null;
+      if (mode === 'yoy') {
+        const cfD = Math.min(pf.d, daysInMonth(pf.y - 1, pf.m));
+        const ctD = Math.min(pt.d, daysInMonth(pt.y - 1, pt.m));
+        return { from: toIso(pf.y - 1, pf.m, cfD), to: toIso(pf.y - 1, pt.m, ctD) };
+      }
+      const msPerDay = 86400000;
+      const t1 = Date.UTC(pf.y, pf.m - 1, pf.d);
+      const t2 = Date.UTC(pt.y, pt.m - 1, pt.d);
+      const span = Math.max(1, Math.round((t2 - t1) / msPerDay) + 1);
+      return { from: addDaysIso(from, -span), to: addDaysIso(from, -1) };
+    }
+
     function closeDatePopover() {
       if (!datePopover || !dateTrigger) return;
       datePopover.hidden = true;
@@ -2648,12 +2694,22 @@
             <button type="button" class="drp-nav-btn" data-drp-nav="1" aria-label="Nächster Monat">▶</button>
           </div>
           <div class="drp-calendars">${renderDrpMonth(viewYear, viewMonth)}${renderDrpMonth(nextY, nextM)}</div>
+          <div class="drp-compare">
+            <div class="drp-section-title">Vergleichsmodus</div>
+            <p class="drp-compare-desc">Vergleicht die Trefferzahl mit dem vorherigen Zeitraum oder Vorjahr.</p>
+            <div class="drp-compare-btns">
+              <button type="button" class="drp-compare-btn ${dateCompare === 'prev' ? 'is-active' : ''}" data-drp-compare="prev" ${!hasRange ? 'disabled' : ''}>Vorheriger Zeitraum</button>
+              <button type="button" class="drp-compare-btn ${dateCompare === 'yoy' ? 'is-active' : ''}" data-drp-compare="yoy" ${!hasRange ? 'disabled' : ''}>Vorjahreszeitraum</button>
+            </div>
+          </div>
         </div>
       `;
       datePopover.querySelectorAll('[data-drp-preset]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const id = btn.dataset.drpPreset;
           const r = resolvePresetRange(id);
+          if (id === 'allTime') dateCompare = 'none';
+          showCompareResults = false;
           setDateRange(r.from, r.to, id);
           apply(true);
           renderDatePopover();
@@ -2662,6 +2718,8 @@
       datePopover.querySelectorAll('[data-drp-clear]').forEach((btn) => {
         btn.addEventListener('click', () => {
           drpActiveEndpoint = 'from';
+          dateCompare = 'none';
+          showCompareResults = false;
           setDateRange('', '', 'allTime');
           apply(true);
           renderDatePopover();
@@ -2696,6 +2754,15 @@
             setDateRange(dateFrom, iso, 'custom');
             drpActiveEndpoint = 'from';
           }
+          apply(true);
+          renderDatePopover();
+        });
+      });
+      datePopover.querySelectorAll('[data-drp-compare]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.drpCompare;
+          dateCompare = dateCompare === mode ? 'none' : mode;
+          showCompareResults = false;
           apply(true);
           renderDatePopover();
         });
@@ -2769,48 +2836,94 @@
         grid.hidden = false;
         if (emptyEl) emptyEl.hidden = true;
         if (countEl) countEl.hidden = true;
+        if (compareBannerEl) compareBannerEl.hidden = true;
         if (paginationEl) paginationEl.innerHTML = initialPaginationHtml;
         return;
       }
 
       const index = await getLiveSearchIndex();
-      const filtered = (index || []).filter((item) => {
-        const itemType =
-          item.type === 'video' &&
-          (/#shorts?\b/i.test(`${item.title || ''} ${item.description || ''}`) || String(item.url || '').includes('/s-'))
-            ? 'short'
-            : item.type;
-        if (scope === 'devotionals' && itemType !== 'devotional') return false;
-        if (scope === 'posts' && itemType !== 'post') return false;
-        if (scope === 'videos') {
-          if (itemType !== 'video' && itemType !== 'short') return false;
-          if (selectedType === 'bible') {
-            if (!(item.bibleBooks && item.bibleBooks.length > 0)) return false;
-          } else if (selectedType && selectedType !== 'all' && itemType !== selectedType) {
-            return false;
+      const filterByRange = (rangeFrom, rangeTo) => {
+        const list = (index || []).filter((item) => {
+          const itemType =
+            item.type === 'video' &&
+            (/#shorts?\b/i.test(`${item.title || ''} ${item.description || ''}`) || String(item.url || '').includes('/s-'))
+              ? 'short'
+              : item.type;
+          if (scope === 'devotionals' && itemType !== 'devotional') return false;
+          if (scope === 'posts' && itemType !== 'post') return false;
+          if (scope === 'videos') {
+            if (itemType !== 'video' && itemType !== 'short') return false;
+            if (selectedType === 'bible') {
+              if (!(item.bibleBooks && item.bibleBooks.length > 0)) return false;
+            } else if (selectedType && selectedType !== 'all' && itemType !== selectedType) {
+              return false;
+            }
           }
-        }
-        if (selectedBook && selectedBook !== 'all' && !(item.bibleBooks || []).includes(selectedBook)) return false;
-        if (selectedBook && selectedBook !== 'all' && selectedChapter > 0 && !(item.bibleChapters || []).includes(`${selectedBook}.${selectedChapter}`)) return false;
-        if (selectedCat && selectedCat !== 'all' && !(item.categories || []).includes(selectedCat)) return false;
-        const d = (item.date || '').slice(0, 10);
-        if (dateFrom && d < dateFrom) return false;
-        if (dateTo && d > dateTo) return false;
-        if (q) {
-          const hay = normalizeLiveGerman(
-            `${item.title || ''} ${item.description || ''} ${(item.categoryNames || []).join(' ')} ${(item.bibleRefs || []).join(' ')}`
-          );
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
+          if (selectedBook && selectedBook !== 'all' && !(item.bibleBooks || []).includes(selectedBook)) return false;
+          if (selectedBook && selectedBook !== 'all' && selectedChapter > 0 && !(item.bibleChapters || []).includes(`${selectedBook}.${selectedChapter}`)) return false;
+          if (selectedCat && selectedCat !== 'all' && !(item.categories || []).includes(selectedCat)) return false;
+          const d = (item.date || '').slice(0, 10);
+          if (rangeFrom && d < rangeFrom) return false;
+          if (rangeTo && d > rangeTo) return false;
+          if (q) {
+            const hay = normalizeLiveGerman(
+              `${item.title || ''} ${item.description || ''} ${(item.categoryNames || []).join(' ')} ${(item.bibleRefs || []).join(' ')}`
+            );
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+        list.sort((a, b) => {
+          if (selectedSort === 'oldest') return (a.date || '').localeCompare(b.date || '');
+          if (selectedSort === 'title-asc') return (a.title || '').localeCompare(b.title || '', 'de');
+          if (selectedSort === 'title-desc') return (b.title || '').localeCompare(a.title || '', 'de');
+          return (b.date || '').localeCompare(a.date || '');
+        });
+        return list;
+      };
 
-      filtered.sort((a, b) => {
-        if (selectedSort === 'oldest') return (a.date || '').localeCompare(b.date || '');
-        if (selectedSort === 'title-asc') return (a.title || '').localeCompare(b.title || '', 'de');
-        if (selectedSort === 'title-desc') return (b.title || '').localeCompare(a.title || '', 'de');
-        return (b.date || '').localeCompare(a.date || '');
-      });
+      const primaryMatched = filterByRange(dateFrom, dateTo);
+      const compRange = resolveCompareRange(dateFrom, dateTo, dateCompare);
+      const compMatched = compRange ? filterByRange(compRange.from, compRange.to) : null;
+      const filtered = compRange && compMatched && showCompareResults ? compMatched : primaryMatched;
+
+      if (compareBannerEl) {
+        if (compRange && compMatched) {
+          const pCount = primaryMatched.length;
+          const cCount = compMatched.length;
+          const diff = pCount - cCount;
+          const sign = diff > 0 ? '+' : '';
+          const pct = cCount > 0 ? ` (${sign}${Math.round((diff / cCount) * 100)}%)` : '';
+          const modeLabel = dateCompare === 'yoy' ? 'Vorjahreszeitraum' : 'Vorheriger Zeitraum';
+          compareBannerEl.hidden = false;
+          compareBannerEl.innerHTML = `
+            <div class="search-compare-stats">
+              <strong>${modeLabel}:</strong>
+              <span>${formatShortRange(compRange.from, compRange.to)} → <strong>${cCount}</strong> Treffer</span>
+              <span class="search-compare-delta">${sign}${diff}${pct}</span>
+            </div>
+            <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" data-section-toggle-compare>
+                ${showCompareResults ? 'Hauptzeitraum anzeigen' : 'Vergleichstreffer anzeigen'}
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" data-section-clear-compare>Vergleich aus</button>
+            </div>
+          `;
+          compareBannerEl.querySelector('[data-section-toggle-compare]')?.addEventListener('click', () => {
+            showCompareResults = !showCompareResults;
+            apply(true);
+          });
+          compareBannerEl.querySelector('[data-section-clear-compare]')?.addEventListener('click', () => {
+            dateCompare = 'none';
+            showCompareResults = false;
+            apply(true);
+            if (datePopover && !datePopover.hidden) renderDatePopover();
+          });
+        } else {
+          compareBannerEl.hidden = true;
+          compareBannerEl.innerHTML = '';
+        }
+      }
 
       if (countEl) {
         countEl.textContent = tpl.replace('{n}', String(filtered.length));
@@ -2972,6 +3085,8 @@
       dateClear.addEventListener('click', (e) => {
         e.stopPropagation();
         drpActiveEndpoint = 'from';
+        dateCompare = 'none';
+        showCompareResults = false;
         setDateRange('', '', 'allTime');
         apply(true);
       });
@@ -2988,6 +3103,8 @@
         updateBookDisplay('all', 0);
         syncBookPickerVisibility(typeSel ? typeSel.value : '');
         drpActiveEndpoint = 'from';
+        dateCompare = 'none';
+        showCompareResults = false;
         setDateRange('', '', 'allTime');
         closeDatePopover();
         apply(true);
