@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `950eb89` – Merge pull request #206 from joycemeyer-de/fix/remove-asset-version-query
+- `9a6e4be` – Remove ?v= cache-busting query strings from CSS and JS asset URLs
 - `3174959` – Merge pull request #204 from joycemeyer-de/feat/mobile-two-col-books-and-sticky-headings
 - `423171c` – Use 2-column mobile grid for Bible books and restore sticky OT/NT headings
 - `2ff9973` – Merge pull request #202 from joycemeyer-de/fix/css-cache-bust-and-heading-overlap
