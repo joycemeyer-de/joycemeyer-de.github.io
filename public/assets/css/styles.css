@@ -13,6 +13,16 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('../fonts/Vazirmatn-Variable.woff2') format('woff2 supports variations'),
+       url('../fonts/Vazirmatn-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
 :root {
   /* Light Mode — Warm, calm editorial palette (WCAG 2.1 AA compliant) */
   --bg-page: #faf8f5;
@@ -821,6 +831,10 @@ main {
   [data-tooltip]:focus-visible::after {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
+  }
+
+  [hreflang="fa"][data-tooltip]::after {
+    font-family: 'Vazirmatn', var(--font-sans);
   }
 
   .btn-icon-reset[data-tooltip]::after,
