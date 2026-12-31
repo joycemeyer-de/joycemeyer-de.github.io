@@ -3316,8 +3316,10 @@ main {
 
 .select-icon-wrap {
   position: relative;
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  flex: 1 1 180px;
+  min-width: 0;
 }
 
 .select-icon-wrap > svg {
@@ -3325,11 +3327,13 @@ main {
   inset-inline-start: 0.78rem;
   color: var(--text-muted);
   pointer-events: none;
-  z-index: 1;
+  z-index: 2;
 }
 
-.filter-bar .select-icon-wrap > select {
+.filter-bar .select-icon-wrap > select,
+.filter-bar .select-icon-wrap .custom-select-trigger {
   padding-inline-start: 2.35rem;
+  min-height: 44px;
   width: 100%;
 }
 
