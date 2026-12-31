@@ -861,12 +861,76 @@ export function buildStaticSite(options = {}) {
 
                 ${
                   matchingItems.length > 0
-                    ? `
-                  <h2 style="font-size:1.15rem;margin:0 0 1rem;">Passende Andachten &amp; Videos zu ${escapeHtml(book.nameLocal)}</h2>
-                  <div class="cards-grid">
-                    ${matchingItems.slice(0, 12).map((m) => renderContentCard(basePath, m)).join('')}
+                    ? (() => {
+                        const sortedRefs = [...bookRefs].sort(
+                          (a, b) =>
+                            (a.chapter - b.chapter) ||
+                            ((a.verse_start || 0) - (b.verse_start || 0)) ||
+                            ((a.verse_end || 0) - (b.verse_end || 0))
+                        );
+                        const refCounts = new Map();
+                        for (const m of matchingItems) {
+                          const seen = new Set();
+                          for (const r of m.bibleRefs) {
+                            if (r.book_code === book.usfm && r.ref_key && !seen.has(r.ref_key)) {
+                              seen.add(r.ref_key);
+                              refCounts.set(r.ref_key, (refCounts.get(r.ref_key) || 0) + 1);
+                            }
+                          }
+                        }
+                        return `
+                  <div data-bible-filter-root data-total="${matchingItems.length}" data-count-tpl="{n} von ${matchingItems.length} Inhalten">
+                    <div class="bible-results-header">
+                      <h2 style="font-size:1.15rem;margin:0;">Passende Andachten &amp; Videos zu ${escapeHtml(book.nameLocal)}</h2>
+                      <span class="badge" data-bible-count>${matchingItems.length} von ${matchingItems.length} Inhalten</span>
+                    </div>
+                    <div class="bible-filter-bar" role="region" aria-label="Inhalte nach Vers, Typ und Sortierung filtern">
+                      <div class="search-input-wrap">
+                        ${renderIcon('search', 16)}
+                        <input type="search" data-bible-q placeholder="Titel oder Stichwort filtern..." aria-label="Treffer filtern">
+                      </div>
+                      <select data-bible-verse aria-label="Nach Bibelstelle filtern">
+                        <option value="">Alle Verse (${sortedRefs.length})</option>
+                        ${sortedRefs
+                          .map((r) => {
+                            const cnt = refCounts.get(r.ref_key) || 0;
+                            return `<option value="${escapeHtml(r.ref_key)}">${escapeHtml(r.display_local)}${cnt ? ` (${cnt})` : ''}</option>`;
+                          })
+                          .join('')}
+                      </select>
+                      <select data-bible-type aria-label="Nach Inhaltstyp filtern">
+                        <option value="">Alle Typen</option>
+                        <option value="devotional">Tägliche Andachten</option>
+                        <option value="video">Videos</option>
+                        <option value="short">Shorts</option>
+                        <option value="post">Beiträge</option>
+                      </select>
+                      <select data-bible-sort aria-label="Sortierung">
+                        <option value="date_desc">Neueste zuerst</option>
+                        <option value="date_asc">Älteste zuerst</option>
+                        <option value="title_asc">Titel A–Z</option>
+                      </select>
+                      <button type="button" class="btn btn-ghost btn-sm" data-bible-reset hidden>${renderIcon('close', 14)} Zurücksetzen</button>
+                    </div>
+                    <div class="cards-grid" data-bible-grid>
+                      ${matchingItems
+                        .map((m) => {
+                          const refKeys = Array.from(
+                            new Set(m.bibleRefs.filter((r) => r.book_code === book.usfm && r.ref_key).map((r) => r.ref_key))
+                          );
+                          const refTexts = m.bibleRefs.filter((r) => r.book_code === book.usfm).map((r) => r.display_local).join(' ');
+                          const searchHay = `${m.title || ''} ${m.excerpt || ''} ${refTexts}`.toLowerCase();
+                          return `<div class="bible-card-slot" data-bible-card data-type="${escapeHtml(m.content_type || '')}" data-date="${escapeHtml(m.published_at || '')}" data-title="${escapeHtml((m.title || '').toLowerCase())}" data-refs="|${escapeHtml(refKeys.join('|'))}|" data-search="${escapeHtml(searchHay)}">${renderContentCard(basePath, m)}</div>`;
+                        })
+                        .join('')}
+                    </div>
+                    <div class="empty-state" data-bible-empty hidden>
+                      <p style="margin:0 0 0.75rem;">Keine passenden Inhalte für diese Filterauswahl gefunden.</p>
+                      <button type="button" class="btn btn-secondary btn-sm" data-bible-reset>Filter zurücksetzen</button>
+                    </div>
                   </div>
-                `
+                `;
+                      })()
                     : `<div class="empty-state">Noch keine verknüpften Andachten für ${escapeHtml(book.nameLocal)} gefunden.</div>`
                 }
               </div>
