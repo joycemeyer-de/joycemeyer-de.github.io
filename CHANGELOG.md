@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `ba9b394` – Merge pull request #280 from joycemeyer-de/fix/shorten-theme-tooltip
+- `a0bae7e` – fix(ui): shorten DE theme-toggle tooltip to Design
 - `2176fa2` – Merge pull request #278 from joycemeyer-de/fix/center-all-tooltips
 - `84c8348` – fix(css): center all desktop tooltips on their trigger elements
 - `15c63e0` – Merge pull request #276 from joycemeyer-de/feat/modal-intro-subtitle
