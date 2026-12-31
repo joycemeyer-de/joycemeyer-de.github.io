@@ -542,6 +542,64 @@ export function buildStaticSite(options = {}) {
     // 2. LISTING & DETAIL PAGES (Devotionals, Posts, Videos)
     function buildPaginatedSection({ items, perPage, sectionRoot, title, subtitle, navKey }) {
       const totalPages = Math.max(1, Math.ceil(items.length / perPage));
+      const filterPanelHtml = `
+        <div id="section-filter-panel" class="section-filter-collapse" data-section-filter-root data-section-scope="${escapeHtml(navKey)}" data-section-total="${items.length}" data-count-tpl="{n} von ${items.length} Inhalten" hidden>
+          <div class="bible-filter-top" style="margin-block-end:0.75rem;">
+            <span class="badge" data-section-count hidden></span>
+            <div class="drp-wrap" data-section-date-picker>
+              <button type="button" class="drp-trigger" data-section-date-trigger aria-haspopup="dialog" aria-expanded="false">
+                ${renderIcon('calendar', 16)}
+                <span class="drp-trigger-text">
+                  <span class="drp-trigger-preset" data-section-date-label>Gesamter Zeitraum</span>
+                  <span class="drp-trigger-range" data-section-date-range hidden></span>
+                </span>
+                <span class="drp-trigger-chevron" aria-hidden="true">${renderIcon('chevronDown', 14)}</span>
+              </button>
+              <button type="button" class="drp-clear" data-section-date-clear aria-label="Datumsfilter löschen" title="Datumsfilter löschen" hidden>${renderIcon('x', 14)}</button>
+              <div class="drp-popover" data-section-date-popover role="dialog" aria-label="Zeitraum auswählen" hidden></div>
+            </div>
+          </div>
+          <div class="filter-bar bible-filter-bar" role="region" aria-label="Inhalte filtern">
+            <div class="search-input-wrap">
+              ${renderIcon('search', 16)}
+              <input type="search" data-section-q placeholder="Titel oder Stichwort filtern..." aria-label="Treffer filtern" autocomplete="off">
+            </div>
+            ${
+              navKey === 'videos'
+                ? `<div class="select-icon-wrap">
+              ${renderIcon('layers', 15)}
+              <select data-section-type aria-label="Video-Typ">
+                <option value="">Alle Videos &amp; Shorts</option>
+                <option value="video" data-icon="video">Videos</option>
+                <option value="short" data-icon="short">Shorts</option>
+              </select>
+            </div>`
+                : ''
+            }
+            <div class="select-icon-wrap">
+              ${renderIcon('tag', 15)}
+              <select data-section-category aria-label="Thema">
+                <option value="" data-icon="categories">Alle Themen</option>
+                ${categories.map((c) => `<option value="${escapeHtml(c.slug)}" data-icon="${escapeHtml(c.icon || 'tag')}">${escapeHtml(c.name_local)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="select-icon-wrap">
+              ${renderIcon('sliders', 15)}
+              <select data-section-sort aria-label="Sortierung">
+                <option value="relevance">Relevanz</option>
+                <option value="date_desc">Neueste</option>
+                <option value="date_asc">Älteste</option>
+                <option value="title_asc">Titel A–Z</option>
+                <option value="title_desc">Titel Z–A</option>
+              </select>
+            </div>
+            <div class="filter-bar-actions">
+              <button type="button" class="btn btn-primary" data-section-submit>${renderIcon('search', 15)} Suchen</button>
+              <button type="button" class="btn btn-icon-reset" data-section-reset aria-label="Zurücksetzen" data-tooltip="Zurücksetzen" hidden>${renderIcon('trash', 15)}</button>
+            </div>
+          </div>
+        </div>
+      `;
       for (let page = 1; page <= totalPages; page += 1) {
         const slice = items.slice((page - 1) * perPage, page * perPage);
         const route = page === 1 ? sectionRoot : `${sectionRoot}page/${page}/`;
@@ -561,13 +619,21 @@ export function buildStaticSite(options = {}) {
                       <h1 class="section-title">${escapeHtml(title)}</h1>
                       <p class="section-subtitle">${escapeHtml(subtitle)} - insgesamt ${items.length} Einträge (Seite ${page} von ${totalPages})</p>
                     </div>
+                    <button type="button" class="btn btn-secondary btn-sm section-filter-toggle" data-section-filter-toggle aria-expanded="false" aria-controls="section-filter-panel">
+                      ${renderIcon('sliders', 15)} <span>Filter</span>
+                    </button>
                   </div>
+                  ${filterPanelHtml}
                   ${
                     slice.length > 0
-                      ? `<div class="cards-grid">${slice.map((item) => renderContentCard(basePath, item)).join('')}</div>`
-                      : `<div class="empty-state">Noch keine Einträge vorhanden.</div>`
+                      ? `<div class="cards-grid" data-section-grid>${slice.map((item) => renderContentCard(basePath, item)).join('')}</div>`
+                      : `<div class="empty-state" data-section-grid>Noch keine Einträge vorhanden.</div>`
                   }
-                  ${renderPagination(basePath, sectionRoot, page, totalPages)}
+                  <div class="empty-state" data-section-empty hidden>
+                    <p style="margin:0 0 0.75rem;">Keine passenden Inhalte für diese Filterauswahl gefunden.</p>
+                    <button type="button" class="btn btn-secondary btn-sm" data-section-reset>Filter zurücksetzen</button>
+                  </div>
+                  <div data-section-pagination>${renderPagination(basePath, sectionRoot, page, totalPages)}</div>
                 </div>
               </section>
             `,
