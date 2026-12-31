@@ -807,6 +807,8 @@
       if (!bookListEl) return;
       const q = normalizeGerman(rawQuery || '');
       let visibleCount = 0;
+      let otVisible = 0;
+      let ntVisible = 0;
       bookListEl.querySelectorAll('[data-book]').forEach((btn) => {
         if (btn.dataset.book === 'all') {
           btn.hidden = Boolean(q);
@@ -816,8 +818,16 @@
         const hay = normalizeGerman(btn.dataset.bookSearch || btn.textContent || '');
         const match = !q || hay.includes(q);
         btn.hidden = !match;
-        if (match) visibleCount += 1;
+        if (match) {
+          visibleCount += 1;
+          if (btn.dataset.bookTestament === 'OT') otVisible += 1;
+          if (btn.dataset.bookTestament === 'NT') ntVisible += 1;
+        }
       });
+      const otHeading = bookListEl.querySelector('[data-book-group="OT"]');
+      const ntHeading = bookListEl.querySelector('[data-book-group="NT"]');
+      if (otHeading) otHeading.hidden = otVisible === 0;
+      if (ntHeading) ntHeading.hidden = ntVisible === 0;
       if (bookEmptyEl) bookEmptyEl.hidden = visibleCount > 0;
     }
 
