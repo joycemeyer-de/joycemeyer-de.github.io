@@ -888,7 +888,7 @@ export function buildStaticSite(options = {}) {
                 ${ntBooks
                   .map((b) => {
                     const count = (refsByBook.get(b.usfm) || []).length;
-                    return `<a class="book-tile" data-book-name="${escapeHtml(b.nameLocal)}" href="${withBase(basePath, `/bible/${b.usfm.toLowerCase()}/`)}">
+                    return `<a class="book-tile" data-book-usfm="${escapeHtml(b.usfm)}" data-default-book-name="${escapeHtml(b.nameLocal)}" data-book-name="${escapeHtml(b.nameLocal)}" href="${withBase(basePath, `/bible/${b.usfm.toLowerCase()}/`)}">
                       <span>${escapeHtml(b.nameLocal)}</span>
                       <span class="badge ${count > 0 ? 'badge-accent' : 'badge-neutral'}">${count > 0 ? count : b.chapters}</span>
                     </a>`;
@@ -901,7 +901,7 @@ export function buildStaticSite(options = {}) {
                 ${otBooks
                   .map((b) => {
                     const count = (refsByBook.get(b.usfm) || []).length;
-                    return `<a class="book-tile" data-book-name="${escapeHtml(b.nameLocal)}" href="${withBase(basePath, `/bible/${b.usfm.toLowerCase()}/`)}">
+                    return `<a class="book-tile" data-book-usfm="${escapeHtml(b.usfm)}" data-default-book-name="${escapeHtml(b.nameLocal)}" data-book-name="${escapeHtml(b.nameLocal)}" href="${withBase(basePath, `/bible/${b.usfm.toLowerCase()}/`)}">
                       <span>${escapeHtml(b.nameLocal)}</span>
                       <span class="badge ${count > 0 ? 'badge-accent' : 'badge-neutral'}">${count > 0 ? count : b.chapters}</span>
                     </a>`;
