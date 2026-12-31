@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `828d94e` – Merge pull request #242 from joycemeyer-de/feat/docs-sidebar-icons-and-count-tag
+- `ff8040c` – Use bible icon for daily.json, add Docs sidebar icons, and style search count as tag
 - `c442467` – Merge pull request #240 from joycemeyer-de/fix/mobile-codeblock-scroll-and-daily-verse-icon
 - `2a57e2e` – Improve mobile/tablet codeblock inner scroll, update rules, and use bible icon for daily verse
 - `05e13b2` – Merge pull request #238 from joycemeyer-de/feat/api-docs-dropdown-option-icons
