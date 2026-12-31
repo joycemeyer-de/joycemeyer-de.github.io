@@ -143,7 +143,7 @@ export async function executeSearchContent({
       title: item.title,
       type: item.type || item.contentType,
       date: item.publishedAt || item.date,
-      url: `${SITE_URL}${item.url || item.path || ''}`,
+      url: item.url?.startsWith('http') ? item.url : `${SITE_URL}${item.url || item.path || ''}`,
       description: item.description,
     }));
   const compRange = resolveMcpCompareRange(range.from, range.to, safeCompare);
@@ -200,7 +200,7 @@ export function registerJoyceMeyerTools(server) {
     'get_daily_verse_and_inspiration',
     'Liefert den deutschen Bibelvers des Tages (Bible.com) & Impuls des Tages.',
     {
-      date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe('Optionales Datum YYYY-MM-DD'),
+      date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(isValidIsoDate, 'Invalid ISO calendar date (YYYY-MM-DD)').optional().describe('Optionales Datum YYYY-MM-DD'),
     },
     async ({ date }) => {
       try {
@@ -256,7 +256,7 @@ export function registerJoyceMeyerTools(server) {
     'get_resources',
     'Listet deutsche Ressourcen (Bücher, Podcasts, Lesepläne, Ratgeber & Sendezeiten) auf.',
     {
-      category: z.string().optional().describe('Optionale Kategorie, z. B. ebooks, podcasts, readingPlans'),
+      category: z.string().max(100).optional().describe('Optionale Kategorie, z. B. ebooks, podcasts, readingPlans'),
     },
     async ({ category }) => {
       try {
@@ -329,7 +329,7 @@ export function registerJoyceMeyerTools(server) {
     'list_categories_and_filter',
     'Listet alle Themen/Kategorien mit Anzahl auf und filtert Inhalte optional nach Kategorie.',
     {
-      category: z.string().optional().describe('Optionaler Kategoriename zum Filtern'),
+      category: z.string().max(100).optional().describe('Optionaler Kategoriename zum Filtern'),
       limit: z.number().int().min(1).max(500).optional().default(10).describe('Maximale Trefferanzahl (min: 1, max: 500, Standard: 10)'),
       offset: z.number().int().min(0).optional().default(0).describe('Start-Offset für Paginierung (min: 0)'),
     },
@@ -374,7 +374,7 @@ export function registerJoyceMeyerTools(server) {
     'get_share_and_qr_links',
     'Erzeugt Social-Share-Links (Telegram, WhatsApp, Facebook, LinkedIn, X, E-Mail) und eine QR-PNG-URL für einen ShortLink oder eine URL.',
     {
-      input: z.string().min(1).describe('ShortLink-Code, /s/<code>/ oder vollständige URL'),
+      input: z.string().min(1).max(500).describe('ShortLink-Code, /s/<code>/ oder vollständige URL'),
     },
     async ({ input }) => {
       try {
