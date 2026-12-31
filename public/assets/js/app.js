@@ -734,24 +734,24 @@
       if (devBtn) {
         e.preventDefault();
         openModal({
-          title: 'Entwickler & KI (API & MCP & DOC)',
+          title: 'Entwickler & KI',
           bodyHtml: `
             <p style="margin:0 0 1rem;color:var(--text-secondary);">Wähle die passende Schnittstelle für deinen Anwendungsfall:</p>
             <div style="display:grid;grid-template-columns:1fr;gap:0.85rem;">
               <a href="${escapeHtml(BASE_PATH)}/api/" class="card" style="text-decoration:none;color:inherit;">
                 <div class="card-meta"><span class="badge">REST JSON · v1.0</span></div>
-                <h3 class="card-title" style="font-size:1.05rem;margin-bottom:0.35rem;">Public JSON API</h3>
-                <p class="card-excerpt" style="font-size:0.85rem;">Live-Tester, OpenAPI 3.1 Spezifikation und kostenlose Endpunkte ohne API-Key.</p>
+                <h3 class="card-title" style="font-size:1.05rem;margin-bottom:0.35rem;">Öffentliche JSON-API</h3>
+                <p class="card-excerpt" style="font-size:0.85rem;">Kostenlose Endpunkte ohne API-Key, Live-Tester und OpenAPI-3.1-Spezifikation.</p>
               </a>
               <a href="${escapeHtml(BASE_PATH)}/mcp/" class="card" style="text-decoration:none;color:inherit;">
                 <div class="card-meta"><span class="badge">stdio / Streamable HTTP</span></div>
-                <h3 class="card-title" style="font-size:1.05rem;margin-bottom:0.35rem;">MCP Integration</h3>
-                <p class="card-excerpt" style="font-size:0.85rem;">Fertige Konfigurationen für Antigravity, Claude Code, VS Code, Cursor, Gemini CLI &amp; Codex.</p>
+                <h3 class="card-title" style="font-size:1.05rem;margin-bottom:0.35rem;">MCP-Anbindung</h3>
+                <p class="card-excerpt" style="font-size:0.85rem;">Fertige Konfigurationen für Antigravity, Claude Code, VS Code, Cursor, Gemini CLI und Codex.</p>
               </a>
               <a href="${escapeHtml(BASE_PATH)}/docs/" class="card" style="text-decoration:none;color:inherit;">
-                <div class="card-meta"><span class="badge" style="white-space:nowrap;">14 Sprachen · Guide</span></div>
-                <h3 class="card-title" style="font-size:1.05rem;margin-bottom:0.35rem;">API &amp; MCP Docs</h3>
-                <p class="card-excerpt" style="font-size:0.85rem;">Schritt-für-Schritt-Anleitung und Code-Beispiele in 14 Programmiersprachen (Web, Mobile &amp; Desktop) für API v1 &amp; MCP.</p>
+                <div class="card-meta"><span class="badge" style="white-space:nowrap;">14 Sprachen · Leitfaden</span></div>
+                <h3 class="card-title" style="font-size:1.05rem;margin-bottom:0.35rem;">API- &amp; MCP-Dokumentation</h3>
+                <p class="card-excerpt" style="font-size:0.85rem;">Schritt-für-Schritt-Anleitungen und Codebeispiele in 14 Programmiersprachen für Web, Mobile und Desktop.</p>
               </a>
             </div>
           `,
