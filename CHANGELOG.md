@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `40fc50f` – Merge pull request #184 from joycemeyer-de/feat/bible-book-topic-filter-and-search-style
+- `1053074` – feat(bible): add topic filter and match /search/ filter bar style on /bible/&lt;book&gt;/
 - `b3009ad` – Merge pull request #182 from joycemeyer-de/feat/lucide-list-filter-and-sort-icons
 - `59affcc` – feat(ui): use Lucide list-filter for Relevance and arrow-down-wide-narrow for general sort
 - `0e87a86` – Merge pull request #180 from joycemeyer-de/feat/relevance-arrow-up-down-icon
