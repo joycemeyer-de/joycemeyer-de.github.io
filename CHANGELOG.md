@@ -5,6 +5,11 @@ All notable changes to `joycemeyer-de.github.io` are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 <!-- AUTO-CHANGELOG-ABOVE -->
+## [Commits] - 2027-01-01
+
+- `642069c` – Merge pull request #313 from joycemeyer-de/feat/bible-translation-book-names
+- `1448dcc` – Update /bible/ book names dynamically per selected Bible.com translation
+
 ## [Commits] - 2026-12-31
 
 - `a27100e` – Merge pull request #311 from joycemeyer-de/fix/bible-books-json-parity
