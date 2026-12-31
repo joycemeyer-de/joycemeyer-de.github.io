@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `b4639f8` – Merge pull request #176 from joycemeyer-de/fix/custom-select-trigger-icon-sync
+- `5a82ee0` – fix(ui): sync .select-icon-wrap trigger icon with selected option
 - `dedfb16` – Merge pull request #174 from joycemeyer-de/feat/category-and-sort-option-icons
 - `f04e46b` – feat(ui): use /categories/ icons for topic options and distinct sort icons
 - `43b8fb7` – Merge pull request #172 from joycemeyer-de/feat/custom-select-option-icons
