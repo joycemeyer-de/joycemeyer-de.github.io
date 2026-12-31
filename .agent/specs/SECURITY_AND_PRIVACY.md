@@ -7,7 +7,7 @@ Every layout-rendered HTML page includes a strict `<meta http-equiv="Content-Sec
 - All dynamic text is escaped via `escapeHtml()` before HTML rendering, and build-time external/data-driven `href` attributes are validated with `sanitizeSafeUrl()` (allowing only `https:`, `http:`, or relative `/` paths).
 - `sanitizeTextToHtml()` strips raw HTML tags and converts plain URLs into safe labeled `<a>` buttons with `rel="noopener noreferrer"`.
 - All SQLite queries use parameterized prepared statements (`db.prepare(...)`).
-- MCP/API date range comparison (`resolveMcpCompareRange` in `mcp/src/core/tools.mjs`) validates `from`/`to` with `isValidIsoDate()` before date arithmetic, and `.github/workflows/verify-docs-examples.yml` verifies the `org.json` JAR download via SHA-256 checksum.
+- MCP/API validation & CI integrity: `executeSearchContent`, `search_content`, and `resolveMcpCompareRange` (`mcp/src/core/tools.mjs`) validate `from`/`to` with `isValidIsoDate()` (returning `400 Bad Request` on invalid HTTP dates), `get_share_and_qr_links` validates external `http:`/`https:` URLs via `new URL()`, HTTP/Worker transports guard `new URL(...)` (`400`) and omit wildcard CORS (`*`) on authenticated `/mcp` routes (`MCP_BEARER_TOKEN`, configurable via `MCP_CORS_ORIGIN`), and `.github/workflows/verify-docs-examples.yml` verifies the `org.json` JAR download via SHA-256 checksum.
 
 ## Privacy & GDPR Controls
 - **Zero Analytics:** No third-party tracking scripts or Google Fonts requests.
