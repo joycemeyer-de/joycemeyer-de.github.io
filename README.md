@@ -28,13 +28,13 @@ All content is synchronized directly from official German Joyce Meyer Ministries
 
 | Metric | Value |
 | :--- | ---: |
-| **Static HTML Pages Generated** | **3396** |
+| **Static HTML Pages Generated** | **3398** |
 | **Daily Devotionals** | **700** |
 | **Articles & Reading Plans** | **15** |
-| **YouTube Videos & Shorts (`@JoyceMeyerDeutsch`)** | **857** (814 Videos + 43 Shorts) |
+| **YouTube Videos & Shorts (`@JoyceMeyerDeutsch`)** | **858** (814 Videos + 44 Shorts) |
 | **Unified Thematic Categories** | **9** |
 | **German Bible Books Indexed** | **66** (`LUT2017`, `NLB`, `NGU2011`, `HFA` via Bible.com) |
-| **Client Search Index Entries** | **1572** |
+| **Client Search Index Entries** | **1573** |
 | **Public API Endpoints (`v1`)** | **12** (`/api/v1/*.json` + OpenAPI 3.1 + Live Tester at `/api/`) |
 | **Runtime npm Dependencies** | **0** (Node.js 22.5+/24/26 native `node:sqlite` & `node:test`) |
 <!-- AUTO-README-SNAPSHOT-END -->
