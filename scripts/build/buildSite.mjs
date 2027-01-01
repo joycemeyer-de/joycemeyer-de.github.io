@@ -876,10 +876,14 @@ export function buildStaticSite(options = {}) {
                 ${ntBooks
                   .map((b) => {
                     const count = (refsByBook.get(b.usfm) || []).length;
-                    return `<a class="book-tile" data-book-usfm="${escapeHtml(b.usfm)}" data-default-book-name="${escapeHtml(b.nameLocal)}" data-book-name="${escapeHtml(b.nameLocal)}" href="${withBase(basePath, `/bible/${b.usfm.toLowerCase()}/`)}">
+                    const tag = count > 0 ? 'a' : 'span';
+                    const attrs = count > 0
+                      ? `href="${withBase(basePath, `/bible/${b.usfm.toLowerCase()}/`)}"`
+                      : 'aria-disabled="true"';
+                    return `<${tag} class="book-tile${count === 0 ? ' is-empty' : ''}" data-book-usfm="${escapeHtml(b.usfm)}" data-default-book-name="${escapeHtml(b.nameLocal)}" data-book-name="${escapeHtml(b.nameLocal)}" ${attrs}>
                       <span>${escapeHtml(b.nameLocal)}</span>
                       <span class="badge ${count > 0 ? 'badge-accent' : 'badge-neutral'}">${count > 0 ? count : b.chapters}</span>
-                    </a>`;
+                    </${tag}>`;
                   })
                   .join('')}
               </div>
@@ -889,10 +893,14 @@ export function buildStaticSite(options = {}) {
                 ${otBooks
                   .map((b) => {
                     const count = (refsByBook.get(b.usfm) || []).length;
-                    return `<a class="book-tile" data-book-usfm="${escapeHtml(b.usfm)}" data-default-book-name="${escapeHtml(b.nameLocal)}" data-book-name="${escapeHtml(b.nameLocal)}" href="${withBase(basePath, `/bible/${b.usfm.toLowerCase()}/`)}">
+                    const tag = count > 0 ? 'a' : 'span';
+                    const attrs = count > 0
+                      ? `href="${withBase(basePath, `/bible/${b.usfm.toLowerCase()}/`)}"`
+                      : 'aria-disabled="true"';
+                    return `<${tag} class="book-tile${count === 0 ? ' is-empty' : ''}" data-book-usfm="${escapeHtml(b.usfm)}" data-default-book-name="${escapeHtml(b.nameLocal)}" data-book-name="${escapeHtml(b.nameLocal)}" ${attrs}>
                       <span>${escapeHtml(b.nameLocal)}</span>
                       <span class="badge ${count > 0 ? 'badge-accent' : 'badge-neutral'}">${count > 0 ? count : b.chapters}</span>
-                    </a>`;
+                    </${tag}>`;
                   })
                   .join('')}
               </div>
@@ -1494,7 +1502,7 @@ export function buildStaticSite(options = {}) {
                 </div>
               </div>
               <div class="search-date-bar">
-                <div id="bible-book-picker" class="drp-wrap" hidden>
+                <div id="bible-book-picker" class="drp-wrap">
                   <button type="button" id="book-trigger" class="drp-trigger" aria-haspopup="dialog" aria-expanded="false">
                     ${renderIcon('bible', 16)}
                     <span class="drp-trigger-text">
@@ -1553,7 +1561,6 @@ export function buildStaticSite(options = {}) {
                     <option value="video">Videos</option>
                     <option value="short">Shorts</option>
                     <option value="post">Beiträge</option>
-                    <option value="bible">Bibel</option>
                   </select>
                 </div>
                 <div class="select-icon-wrap">
