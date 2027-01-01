@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `8ffd57e` – Merge pull request #322 from joycemeyer-de/docs/agent-bible-votd-tooltip-rules
+- `f78762c` – Add .agent rules for HFA default, VOTD integrity, and tooltip alignment
 - `07dcf40` – Merge pull request #321 from joycemeyer-de/fix/tooltips-votd-default-hfa
 - `87ef943` – Fix tooltip clipping, daily verse date/cache logic, and set HFA default
 - `9e201d2` – Merge pull request #319 from joycemeyer-de/fix/book-tr-btn-center
