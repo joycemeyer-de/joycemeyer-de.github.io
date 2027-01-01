@@ -2692,16 +2692,9 @@
       });
     }
 
-    function syncBookPickerVisibility(typeValue) {
+    function syncBookPickerVisibility(_typeValue) {
       if (!bookPicker) return;
-      const visible = typeValue === 'bible';
-      bookPicker.hidden = !visible;
-      if (!visible) {
-        selectedBook = 'all';
-        selectedChapter = 0;
-        updateBookDisplay('all', 0);
-        closeBookPopover();
-      }
+      bookPicker.hidden = false;
     }
 
     function filterBookOptions(rawQuery) {
