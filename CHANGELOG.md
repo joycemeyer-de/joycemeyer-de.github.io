@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `f3f6da9` – Merge pull request #350 from joycemeyer-de/docs/sync-test-counts-and-rules-index
+- `6fa0f2d` – docs: update test counts and .agent rules index in README and TESTING
 - `e073f00` – Merge pull request #349 from joycemeyer-de/docs/update-ui-animation-docs
 - `159d621` – docs: document Lordicon-style icon-only button animations and portal UI polish
 - `33667f1` – Merge pull request #348 from joycemeyer-de/feat/lordicon-icon-only-animations
