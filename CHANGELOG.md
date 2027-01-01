@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `f44b4a3` – Merge pull request #331 from joycemeyer-de/docs/readme-book-dropdown-empty-state
+- `6bec0fa` – Document Bible book dropdowns, empty-book states, and placeholder sync in README
 - `e913bb5` – Merge pull request #330 from joycemeyer-de/feat/bible-filter-placeholder-sync
 - `2f7fa2a` – Sync /bible/ search placeholder book names with selected translation
 - `696c160` – Merge pull request #329 from joycemeyer-de/fix/empty-bible-books-and-search-type
