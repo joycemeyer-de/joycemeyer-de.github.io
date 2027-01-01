@@ -1712,7 +1712,7 @@ export function buildStaticSite(options = {}) {
       </nav>
       <div class="dev-portal-tabs" role="navigation" aria-label="Entwicklerportal">
         <div class="dev-portal-tab-group">
-          <a class="dev-portal-tab${activeKey === 'api' ? ' is-active' : ''}" href="${withBase(basePath, '/api/')}"${activeKey === 'api' ? ' aria-current="page"' : ''}>${renderIcon('plugZap', 15)} API v1</a>
+          <a class="dev-portal-tab${activeKey === 'api' ? ' is-active' : ''}" href="${withBase(basePath, '/api/')}"${activeKey === 'api' ? ' aria-current="page"' : ''}>${renderIcon('plugZap', 15)} API</a>
           <a class="dev-portal-tab${activeKey === 'mcp' ? ' is-active' : ''}" href="${withBase(basePath, '/mcp/')}"${activeKey === 'mcp' ? ' aria-current="page"' : ''}>${renderIcon('mcp', 15)} MCP</a>
           <a class="dev-portal-tab${activeKey === 'docs' ? ' is-active' : ''}" href="${withBase(basePath, '/docs/')}"${activeKey === 'docs' ? ' aria-current="page"' : ''}>${renderIcon('library', 15)} Docs</a>
         </div>
@@ -1734,7 +1734,7 @@ export function buildStaticSite(options = {}) {
         bodyHtml: `
           <section class="section">
             <div class="container">
-              ${renderDevPortalNav('api', 'API v1')}
+              ${renderDevPortalNav('api', 'API')}
               <div class="section-header">
                 <div>
                   <span class="badge">REST JSON API · v1.0.0</span>
@@ -1881,7 +1881,7 @@ export function buildStaticSite(options = {}) {
               ${renderMultiLangExplorer({
                 title: 'Code-Beispiele in 14 Top-Sprachen (Web, Mobile iOS/Android & Desktop)',
                 subtitle: 'Wähle eine Sprache aus und kopiere den fertigen Code mit Syntax-Highlighting',
-                copyLabel: 'Code kopieren',
+                copyLabel: 'Kopieren',
                 copyMsg: 'Code-Beispiel in die Zwischenablage kopiert.',
                 copyErr: 'Code konnte nicht kopiert werden.',
                 examples: buildMultiLangExamples('https://joycemeyer-de.github.io'),
@@ -2604,7 +2604,7 @@ export function buildStaticSite(options = {}) {
               ${renderMultiLangExplorer({
                 title: '3. Code-Beispiele in 14 Top-Sprachen (Web, Mobile iOS/Android & Desktop)',
                 subtitle: 'Wähle eine Sprache aus und kopiere den fertigen Code mit Syntax-Highlighting',
-                copyLabel: 'Code kopieren',
+                copyLabel: 'Kopieren',
                 copyMsg: 'Code-Beispiel in die Zwischenablage kopiert.',
                 copyErr: 'Code konnte nicht kopiert werden.',
                 examples: docExamples,
