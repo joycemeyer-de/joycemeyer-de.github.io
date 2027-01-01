@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `94ee793` – Merge pull request #351 from joycemeyer-de/fix/audit-search-drp-and-worker
+- `44c6c97` – fix: preserve book filter on search, remove duplicate DRP compare handler, clean up worker errors
 - `f3f6da9` – Merge pull request #350 from joycemeyer-de/docs/sync-test-counts-and-rules-index
 - `6fa0f2d` – docs: update test counts and .agent rules index in README and TESTING
 - `e073f00` – Merge pull request #349 from joycemeyer-de/docs/update-ui-animation-docs
