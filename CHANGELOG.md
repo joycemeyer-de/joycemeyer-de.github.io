@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `9120078` – Merge pull request #336 from joycemeyer-de/fix/smooth-filter-and-reset-animations
+- `b326a90` – Improve exact-height filter collapse animation and reset button transitions
 - `9940af6` – Merge pull request #335 from joycemeyer-de/fix/filter-animations-dropdown-zindex
 - `aa5a3ab` – Fix dropdown stacking over cards, animate filter/reset buttons, sync VOTD ROM.12.2
 - `e76afa7` – Merge pull request #334 from joycemeyer-de/feat/reading-mode-theme
