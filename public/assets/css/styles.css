@@ -3244,6 +3244,10 @@ input[type="search"]::-webkit-search-cancel-button:hover {
 
 .book-tr-btn {
   appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   border: 1px solid var(--border-subtle);
   background: var(--bg-surface);
   color: var(--text-secondary);
