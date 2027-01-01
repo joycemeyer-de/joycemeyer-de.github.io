@@ -2339,15 +2339,6 @@
           renderDatePopover();
         });
       });
-      datePopover.querySelectorAll('[data-drp-compare]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const mode = btn.dataset.drpCompare;
-          dateCompare = dateCompare === mode ? 'none' : mode;
-          showCompareResults = false;
-          apply(true);
-          renderDatePopover();
-        });
-      });
     }
 
     function closeVersePopover() {
@@ -3064,23 +3055,6 @@
         case 'yearToDate': return { from: toIso(p.y, 1, 1), to: todayIso };
         default: return { from: '', to: '' };
       }
-    }
-
-    function resolveCompareRange(from, to, mode) {
-      if (!from || !to || mode === 'none') return null;
-      const pf = parseIso(from);
-      const pt = parseIso(to);
-      if (!pf || !pt) return null;
-      if (mode === 'yoy') {
-        const cfD = Math.min(pf.d, daysInMonth(pf.y - 1, pf.m));
-        const ctD = Math.min(pt.d, daysInMonth(pt.y - 1, pt.m));
-        return { from: toIso(pf.y - 1, pf.m, cfD), to: toIso(pf.y - 1, pt.m, ctD) };
-      }
-      const msPerDay = 86400000;
-      const t1 = Date.UTC(pf.y, pf.m - 1, pf.d);
-      const t2 = Date.UTC(pt.y, pt.m - 1, pt.d);
-      const span = Math.max(1, Math.round((t2 - t1) / msPerDay) + 1);
-      return { from: addDaysIso(from, -span), to: addDaysIso(from, -1) };
     }
 
     function closeDatePopover() {
