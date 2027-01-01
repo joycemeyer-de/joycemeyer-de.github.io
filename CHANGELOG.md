@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `f12f811` – Merge pull request #323 from joycemeyer-de/fix/center-tooltips-overflow
+- `10ee7c9` – Center all tooltips and allow popover overflow for edge buttons
 - `8ffd57e` – Merge pull request #322 from joycemeyer-de/docs/agent-bible-votd-tooltip-rules
 - `f78762c` – Add .agent rules for HFA default, VOTD integrity, and tooltip alignment
 - `07dcf40` – Merge pull request #321 from joycemeyer-de/fix/tooltips-votd-default-hfa
