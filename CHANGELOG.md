@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `efbada4` – Merge pull request #361 from joycemeyer-de/fix/bible-and-search-drp-scoped-years
+- `e549056` – fix: scope /bible/ and /search/ date picker years and calendar dots to active filters
 - `a027825` – Merge pull request #360 from joycemeyer-de/fix/section-drp-scoped-years-and-dots
 - `d41296d` – fix: scope section date picker years and calendar dots to active filters
 - `a977118` – Merge pull request #359 from joycemeyer-de/fix/section-drp-custom-selects-and-years
