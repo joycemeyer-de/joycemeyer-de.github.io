@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `e7b51fb` – Merge pull request #327 from joycemeyer-de/fix/videos-remove-bible-type-keep-books
+- `87505a6` – Remove Bible from /videos/ type dropdown while keeping Bible books dropdown visible
 - `06fc193` – Merge pull request #326 from joycemeyer-de/docs/sync-readme-bible-spec
 - `be5af5f` – Update README and BIBLE_AND_COPYRIGHT.md for HFA default and VOTD parser
 - `a269362` – Merge pull request #325 from joycemeyer-de/docs/strengthen-votd-agent-rules
