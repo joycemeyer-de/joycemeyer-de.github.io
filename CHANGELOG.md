@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `e76afa7` – Merge pull request #334 from joycemeyer-de/feat/reading-mode-theme
+- `5455db5` – Add Reading Mode (pure black #000000) theme, rules, and docs
 - `5f08580` – Merge pull request #333 from joycemeyer-de/feat/cookie-theme-animations
 - `9cb7e5b` – Add bottom-to-top cookie banner animation and circular wave theme toggle
 - `da50a23` – Merge pull request #332 from joycemeyer-de/feat/smooth-ui-animations
