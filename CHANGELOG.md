@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `a977118` – Merge pull request #359 from joycemeyer-de/fix/section-drp-custom-selects-and-years
+- `173f804` – fix: initialize custom selects and full year range in section date picker
 - `9de3cf7` – Merge pull request #358 from joycemeyer-de/fix/section-filter-dropdowns-and-reset
 - `797abd1` – fix: restore resolveCompareRange in initSectionFilter, fix category reset, add section select icons
 - `d09523d` – Merge pull request #352 from joycemeyer-de/ci/pin-github-actions-sha
