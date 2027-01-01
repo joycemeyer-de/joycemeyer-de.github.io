@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `1f0dbf9` – Merge pull request #344 from joycemeyer-de/feat/button-icons-and-micro-animations
+- `fcdc043` – Add fitting icons to all buttons and tailored per-icon micro-animations
 - `57beec4` – Merge pull request #343 from joycemeyer-de/docs/update-design-system-and-ui-rules
 - `3b7d132` – Update DESIGN_SYSTEM.md and theme-and-ui-animations.md for Reading Mode and UI animations
 - `6157ba2` – Merge pull request #342 from joycemeyer-de/feat/universal-button-press-animation
