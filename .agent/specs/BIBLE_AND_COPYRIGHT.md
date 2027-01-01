@@ -3,10 +3,10 @@
 ## Supported German Bible Translations (`config/bible-permissions.json`)
 | Code | Translation | Publisher | YouVersion ID | Default |
 | :--- | :--- | :--- | :--- | :--- |
-| `LUT2017` | Lutherbibel 2017 | Deutsche Bibelgesellschaft | `157` | Yes |
+| `LUT2017` | Lutherbibel 2017 | Deutsche Bibelgesellschaft | `157` | No |
 | `NLB` | Neues Leben. Die Bibel | SCM R.Brockhaus | `877` | No |
 | `NGU2011` | Neue Genfer Übersetzung | Genfer Bibelgesellschaft | `108` | No |
-| `HFA` | Hoffnung für alle | Biblica, Inc. | `73` | No |
+| `HFA` | Hoffnung für alle | Biblica, Inc. | `73` | Yes |
 
 ## Strict License Gate
 - `allowFullTextDisplay`, `allowSqliteStorage`, and `allowSearchIndexing` are set to `false` for all translations without written publisher permission.
