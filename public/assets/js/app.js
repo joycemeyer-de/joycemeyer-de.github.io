@@ -1355,6 +1355,7 @@
         }
 
         const index = await getLiveSearchIndex();
+      syncSectionMinYear(index);
         const bibleRoot = input.closest('[data-bible-filter-root]');
         const sectionRoot = input.closest('[data-section-filter-root]');
         const searchForm = input.closest('#search-form');
@@ -2933,6 +2934,7 @@
 
     async function ensureChapterCounts(filterState = null) {
       const index = await getLiveSearchIndex();
+      syncSectionMinYear(index);
       chapterCounts.clear();
       const bCounts = new Map();
       const qNorm = normalizeLiveGerman(filterState?.q || qInput?.value || '');
@@ -3015,11 +3017,39 @@
     const todayIso = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
     const todayParsed = parseIso(todayIso);
     let minYear = todayParsed.y - 5;
+    const contentDates = new Set();
     function syncSectionMinYear(index) {
-      const idxYears = (index || [])
-        .map((it) => Number(String(it.date || '').slice(0, 4)))
-        .filter((y) => y >= 2000 && y <= todayParsed.y);
-      if (idxYears.length) minYear = Math.min(minYear, ...idxYears);
+      contentDates.clear();
+      const qNorm = normalizeLiveGerman(qInput?.value || '');
+      const qTerms = qNorm ? qNorm.split(' ').filter(Boolean) : [];
+      const fType = typeSel ? typeSel.value : 'all';
+      const fCat = catSel ? catSel.value : 'all';
+      const idxYears = [];
+      (index || []).forEach((it) => {
+        const itemType =
+          it.type === 'video' &&
+          (/#shorts?\b/i.test(`${it.title || ''} ${it.description || ''}`) || String(it.url || '').includes('/s-'))
+            ? 'short'
+            : it.type;
+        if (scope === 'devotionals' && itemType !== 'devotional') return;
+        if (scope === 'posts' && itemType !== 'post' && itemType !== 'article') return;
+        if (scope === 'videos') {
+          if (itemType !== 'video' && itemType !== 'short') return;
+          if (fType && fType !== 'all' && itemType !== fType) return;
+        }
+        if (selectedBook && selectedBook !== 'all' && !(it.bibleBooks || []).includes(selectedBook)) return;
+        if (selectedBook && selectedBook !== 'all' && selectedChapter > 0 && !(it.bibleChapters || []).includes(`${selectedBook}.${selectedChapter}`)) return;
+        if (fCat && fCat !== 'all' && !(it.categories || []).includes(fCat)) return;
+        if (qTerms.length && !itemMatchesTerms(it, qTerms, normalizeLiveGerman)) return;
+        const d = String(it.date || '').slice(0, 10);
+        if (d) {
+          contentDates.add(d);
+          const y = Number(d.slice(0, 4));
+          if (y >= 2000 && y <= todayParsed.y) idxYears.push(y);
+        }
+      });
+      minYear = idxYears.length ? Math.min(...idxYears) : todayParsed.y - 5;
+      if (viewYear < minYear) viewYear = minYear;
     }
     let viewYear = todayParsed.y;
     let viewMonth = todayParsed.m;
@@ -3134,7 +3164,7 @@
         nextD += 1;
       }
       return `<div class="drp-cal"><div class="drp-cal-title">${MONTHS_DE[m - 1]} ${y}</div><div class="drp-cal-grid">${DOW_DE.map((d) => `<span class="drp-dow">${d}</span>`).join('')}${cells.map((c) => {
-        const cls = ['drp-day', c.outside ? 'is-outside' : '', dateFrom && c.iso === dateFrom ? 'is-start' : '', dateTo && c.iso === dateTo ? 'is-end' : '', dateFrom && dateTo && c.iso > dateFrom && c.iso < dateTo ? 'is-in-range' : '', c.iso === todayIso ? 'is-today' : ''].filter(Boolean).join(' ');
+        const cls = ['drp-day', c.outside ? 'is-outside' : '', dateFrom && c.iso === dateFrom ? 'is-start' : '', dateTo && c.iso === dateTo ? 'is-end' : '', dateFrom && dateTo && c.iso > dateFrom && c.iso < dateTo ? 'is-in-range' : '', c.iso === todayIso ? 'is-today' : '', contentDates.has(c.iso) ? 'has-content' : ''].filter(Boolean).join(' ');
         return `<button type="button" class="${cls}" data-drp-day="${c.iso}">${c.day}</button>`;
       }).join('')}</div></div>`;
     }
@@ -3334,6 +3364,7 @@
       }
 
       const index = await getLiveSearchIndex();
+      syncSectionMinYear(index);
       const filterByRange = (rangeFrom, rangeTo) => {
         const list = (index || []).filter((item) => {
           const itemType =
