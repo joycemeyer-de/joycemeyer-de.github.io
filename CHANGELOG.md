@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `33667f1` – Merge pull request #348 from joycemeyer-de/feat/lordicon-icon-only-animations
+- `87bf38d` – Use Lordicon-style icon-only button animations without button box effects
 - `9df3d27` – Merge pull request #347 from joycemeyer-de/fix/copy-btn-hover-jump-and-card-dropdown-zindex
 - `d528a43` – Prevent .code-copy-btn position jump on hover and lift .prose-card/.card with open dropdowns
 - `2ecae4f` – Merge pull request #346 from joycemeyer-de/fix/api-label-copy-tooltip-uniform-buttons
