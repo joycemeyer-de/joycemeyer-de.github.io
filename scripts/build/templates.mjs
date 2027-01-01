@@ -73,6 +73,7 @@ export function renderLayout({
     : '';
 
   const scriptsHtml = [
+    `<script src="${withBase(basePath, '/assets/js/filterKit.js')}" defer></script>`,
     `<script src="${withBase(basePath, '/assets/js/app.js')}" defer></script>`,
     ...extraScripts.map((src) => `<script src="${withBase(basePath, src)}" defer></script>`),
   ].join('\n  ');

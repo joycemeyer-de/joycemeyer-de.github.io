@@ -2848,116 +2848,125 @@
     const tpl = root.dataset.countTpl || '{n}';
     const PAGE_SIZE = 12;
 
-    let datePreset = 'allTime';
-    let dateFrom = '';
-    let dateTo = '';
-    let dateCompare = 'none';
-    let showCompareResults = false;
-    let selectedBook = 'all';
-    let selectedChapter = 0;
     let currentPage = 1;
-    let drpActiveEndpoint = 'from';
-    const chapterCounts = new Map();
-    let chapterCountsReady = false;
-
-    function closeBookPopover() {
-      if (!bookPopover || !bookTrigger) return;
-      closeAnimated(bookPopover, { duration: 240 });
-      bookTrigger.setAttribute('aria-expanded', 'false');
-    }
-
-    function updateBookDisplay(bookCode, chapterNum) {
-      if (!bookLabel || !bookTrigger) return;
-      const btn = bookList ? bookList.querySelector(`[data-book="${CSS.escape(bookCode || 'all')}"]`) : null;
-      const baseText = (btn && btn.dataset.bookLabel) || 'Alle Bibelbücher';
-      const isFiltered = Boolean(bookCode && bookCode !== 'all');
-      bookLabel.textContent = isFiltered && chapterNum > 0 ? `${baseText} ${chapterNum}` : baseText;
-      bookTrigger.classList.toggle('is-filtered', isFiltered);
-      if (bookClear) bookClear.hidden = !isFiltered;
-      if (bookList) {
-        bookList.querySelectorAll('[data-book]').forEach((b) => {
-          b.classList.toggle('is-active', b.dataset.book === (bookCode || 'all'));
-        });
-      }
-    }
-
-    function renderBookChapters(bookCode, activeChapter = 0) {
-      if (!bookChapters) return;
-      if (!bookCode || bookCode === 'all') {
-        bookChapters.innerHTML = '<p class="book-chapters-empty">Wähle links ein Bibelbuch, um Kapitel auszuwählen.</p>';
-        return;
-      }
-      const bookBtn = bookList ? bookList.querySelector(`[data-book="${CSS.escape(bookCode)}"]`) : null;
-      const labelText = (bookBtn && bookBtn.dataset.bookLabel) || bookCode;
-      const chaptersCount = Number((bookBtn && bookBtn.dataset.bookChapters) || 0);
-      const gridHtml = Array.from({ length: chaptersCount }, (_, i) => {
-        const ch = i + 1;
-        const cnt = chapterCounts.get(`${bookCode}.${ch}`) || 0;
-        const badgeHtml = cnt > 0 ? `<span class="book-chapter-badge">${cnt}</span>` : '';
-        return `<button type="button" class="book-chapter-btn${activeChapter === ch ? ' is-active' : ''}${cnt === 0 ? ' is-empty' : ''}" data-chapter="${ch}"${cnt === 0 && activeChapter !== ch ? ' disabled' : ''}>${ch}${badgeHtml}</button>`;
-      }).join('');
-      bookChapters.innerHTML = `
-        <div class="book-chapters-head">
-          <h4 class="book-chapters-title">${escapeHtml(labelText)} · ${chaptersCount} Kapitel</h4>
-          <button type="button" class="book-chapters-all${!activeChapter ? ' is-active' : ''}" data-chapter="0">Alle Kapitel</button>
-        </div>
-        <div class="book-chapters-grid">${gridHtml}</div>
-      `;
-      bookChapters.querySelectorAll('[data-chapter]').forEach((chBtn) => {
-        chBtn.addEventListener('click', () => {
-          selectedBook = bookCode;
-          selectedChapter = Number(chBtn.dataset.chapter) || 0;
-          updateBookDisplay(selectedBook, selectedChapter);
-          closeBookPopover();
-          apply(true);
-        });
-      });
-    }
+    let bookPickerApi = null;
+    let drpApi = null;
 
     function syncBookPickerVisibility(_typeValue) {
       if (!bookPicker) return;
       bookPicker.hidden = false;
     }
 
-    function filterBookOptions(rawQuery) {
-      if (!bookList) return;
-      const q = normalizeLiveGerman(rawQuery || '');
-      let visibleCount = 0;
-      let otVisible = 0;
-      let ntVisible = 0;
-      bookList.querySelectorAll('[data-book]').forEach((btn) => {
-        if (btn.dataset.book === 'all') {
-          btn.hidden = Boolean(q);
-          if (!btn.hidden) visibleCount += 1;
-          return;
+    function getFilteredDatesForMeta(index) {
+      const qNorm = normalizeLiveGerman(qInput?.value || '');
+      const qTerms = qNorm ? qNorm.split(' ').filter(Boolean) : [];
+      const fType = typeSel ? typeSel.value : 'all';
+      const fCat = catSel ? catSel.value : 'all';
+      const { book: selectedBook, chapter: selectedChapter } = bookPickerApi ? bookPickerApi.getState() : { book: 'all', chapter: 0 };
+      const dates = [];
+      (index || []).forEach((it) => {
+        const itemType =
+          it.type === 'video' &&
+          (/#shorts?\b/i.test(`${it.title || ''} ${it.description || ''}`) || String(it.url || '').includes('/s-'))
+            ? 'short'
+            : it.type;
+        if (scope === 'devotionals' && itemType !== 'devotional') return;
+        if (scope === 'posts' && itemType !== 'post' && itemType !== 'article') return;
+        if (scope === 'videos') {
+          if (itemType !== 'video' && itemType !== 'short') return;
+          if (fType && fType !== 'all' && itemType !== fType) return;
         }
-        const hay = normalizeLiveGerman(btn.dataset.bookSearch || btn.textContent || '');
-        const match = !q || hay.includes(q);
-        btn.hidden = !match;
-        if (match) {
-          visibleCount += 1;
-          if (btn.dataset.bookTestament === 'OT') otVisible += 1;
-          if (btn.dataset.bookTestament === 'NT') ntVisible += 1;
-        }
+        if (selectedBook && selectedBook !== 'all' && !(it.bibleBooks || []).includes(selectedBook)) return;
+        if (selectedBook && selectedBook !== 'all' && selectedChapter > 0 && !(it.bibleChapters || []).includes(`${selectedBook}.${selectedChapter}`)) return;
+        if (fCat && fCat !== 'all' && !(it.categories || []).includes(fCat)) return;
+        if (qTerms.length && !itemMatchesTerms(it, qTerms, normalizeLiveGerman)) return;
+        const d = String(it.date || '').slice(0, 10);
+        if (d) dates.push(d);
       });
-      const otHeading = bookList.querySelector('[data-book-group="OT"]');
-      const ntHeading = bookList.querySelector('[data-book-group="NT"]');
-      if (otHeading) otHeading.hidden = otVisible === 0;
-      if (ntHeading) ntHeading.hidden = ntVisible === 0;
-      if (bookEmpty) bookEmpty.hidden = visibleCount > 0;
+      return dates;
     }
+
+    bookPickerApi = window.JoyceMeyerFilterKit.createBookPicker({
+      picker: bookPicker,
+      trigger: bookTrigger,
+      label: bookLabel,
+      clearBtn: bookClear,
+      popover: bookPopover,
+      searchInput: bookSearch,
+      closeBtn: bookClose,
+      listEl: bookList,
+      emptyEl: bookEmpty,
+      chaptersEl: bookChapters,
+      allBooksLabel: 'Alle Bibelbücher',
+      allChaptersLabel: 'Alle Kapitel',
+      chaptersSuffix: 'Kapitel',
+      chooseBookHint: 'Wähle links ein Bibelbuch, um Kapitel auszuwählen.',
+      normalizeFn: normalizeLiveGerman,
+      onBeforeOpen: () => ensureChapterCounts(),
+      onChange: () => apply(true),
+    });
+
+    drpApi = window.JoyceMeyerFilterKit.createDateRangePicker({
+      trigger: dateTrigger,
+      label: dateLabel,
+      rangeLabel: dateRangeLabel,
+      clearBtn: dateClear,
+      popover: datePopover,
+      calendar: 'gregorian',
+      timeZone: 'Europe/Berlin',
+      months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+      monthsShort: ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
+      dow: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'],
+      presets: [
+        { id: 'today', label: 'Heute' },
+        { id: 'yesterday', label: 'Gestern' },
+        { id: 'last7', label: 'Letzte 7 Tage' },
+        { id: 'last30', label: 'Letzte 30 Tage' },
+        { id: 'last90', label: 'Letzte 90 Tage' },
+        { id: 'lastMonth', label: 'Letzter Monat' },
+        { id: 'lastYear', label: 'Letztes Jahr' },
+        { id: 'weekToDate', label: 'Aktuelle Woche' },
+        { id: 'monthToDate', label: 'Aktueller Monat' },
+        { id: 'yearToDate', label: 'Aktuelles Jahr' },
+        { id: 'allTime', label: 'Gesamter Zeitraum' },
+      ],
+      labels: {
+        presetsTitle: 'Schnellfilter',
+        customTitle: 'Benutzerdefinierter Zeitraum',
+        clearDate: 'Datum löschen',
+        close: 'Schließen',
+        startDate: 'Startdatum',
+        endDate: 'Enddatum',
+        prevMonth: 'Vorheriger Monat',
+        nextMonth: 'Nächster Monat',
+        monthAria: 'Monat',
+        yearAria: 'Jahr',
+        compareTitle: 'Vergleichsmodus',
+        compareDesc: 'Vergleiche Treffer mit der vorherigen Periode oder demselben Zeitraum im Vorjahr.',
+        comparePrev: 'Vorheriger Zeitraum',
+        compareYoy: 'Vorjahreszeitraum',
+        customPresetLabel: 'Benutzerdefiniert',
+        fromPrefix: 'Ab',
+        toPrefix: 'Bis',
+      },
+      onBeforeOpen: async () => {
+        const idx = await getLiveSearchIndex();
+        drpApi.syncDates(getFilteredDatesForMeta(idx));
+      },
+      onChange: () => apply(true),
+    });
 
     async function ensureChapterCounts(filterState = null) {
       const index = await getLiveSearchIndex();
-      syncSectionMinYear(index);
-      chapterCounts.clear();
+      const chapterCounts = new Map();
       const bCounts = new Map();
       const qNorm = normalizeLiveGerman(filterState?.q || qInput?.value || '');
       const qTerms = qNorm ? qNorm.split(' ').filter(Boolean) : [];
       const fType = filterState?.type !== undefined ? filterState.type : (typeSel ? typeSel.value : '');
       const fCat = filterState?.cat !== undefined ? filterState.cat : (catSel ? catSel.value : 'all');
-      const fFrom = filterState?.from !== undefined ? filterState.from : dateFrom;
-      const fTo = filterState?.to !== undefined ? filterState.to : dateTo;
+      const drpState = drpApi ? drpApi.getState() : { from: '', to: '' };
+      const fFrom = filterState?.from !== undefined ? filterState.from : drpState.from;
+      const fTo = filterState?.to !== undefined ? filterState.to : drpState.to;
       (index || []).forEach((item) => {
         const itemType =
           item.type === 'video' &&
@@ -2988,311 +2997,7 @@
           chapterCounts.set(chRef, (chapterCounts.get(chRef) || 0) + 1);
         });
       });
-      if (bookList) {
-        bookList.querySelectorAll('[data-book]').forEach((btn) => {
-          const code = btn.dataset.book || '';
-          if (!code || code === 'all') return;
-          const cnt = bCounts.get(code) || 0;
-          btn.classList.toggle('is-empty', cnt === 0);
-          btn.disabled = cnt === 0 && selectedBook !== code;
-        });
-      }
-      chapterCountsReady = true;
-    }
-
-    const MONTHS_DE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
-    const MONTHS_SHORT = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
-    const DOW_DE = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
-    const DRP_PRESETS = [
-      { id: 'today', label: 'Heute' },
-      { id: 'yesterday', label: 'Gestern' },
-      { id: 'last7', label: 'Letzte 7 Tage' },
-      { id: 'last30', label: 'Letzte 30 Tage' },
-      { id: 'last90', label: 'Letzte 90 Tage' },
-      { id: 'lastMonth', label: 'Letzter Monat' },
-      { id: 'lastYear', label: 'Letztes Jahr' },
-      { id: 'weekToDate', label: 'Aktuelle Woche' },
-      { id: 'monthToDate', label: 'Aktueller Monat' },
-      { id: 'yearToDate', label: 'Aktuelles Jahr' },
-      { id: 'allTime', label: 'Gesamter Zeitraum' },
-    ];
-    const pad2 = (n) => String(n).padStart(2, '0');
-    const toIso = (y, m, d) => `${y}-${pad2(m)}-${pad2(d)}`;
-    const parseIso = (s) => {
-      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
-      return m ? { y: Number(m[1]), m: Number(m[2]), d: Number(m[3]) } : null;
-    };
-    const addDaysIso = (iso, delta) => {
-      const p = parseIso(iso);
-      if (!p) return '';
-      const dt = new Date(Date.UTC(p.y, p.m - 1, p.d + delta));
-      return toIso(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
-    };
-    const daysInMonth = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
-    const todayIso = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-    const todayParsed = parseIso(todayIso);
-    let minYear = todayParsed.y - 5;
-    const contentDates = new Set();
-    function syncSectionMinYear(index) {
-      contentDates.clear();
-      const qNorm = normalizeLiveGerman(qInput?.value || '');
-      const qTerms = qNorm ? qNorm.split(' ').filter(Boolean) : [];
-      const fType = typeSel ? typeSel.value : 'all';
-      const fCat = catSel ? catSel.value : 'all';
-      const idxYears = [];
-      (index || []).forEach((it) => {
-        const itemType =
-          it.type === 'video' &&
-          (/#shorts?\b/i.test(`${it.title || ''} ${it.description || ''}`) || String(it.url || '').includes('/s-'))
-            ? 'short'
-            : it.type;
-        if (scope === 'devotionals' && itemType !== 'devotional') return;
-        if (scope === 'posts' && itemType !== 'post' && itemType !== 'article') return;
-        if (scope === 'videos') {
-          if (itemType !== 'video' && itemType !== 'short') return;
-          if (fType && fType !== 'all' && itemType !== fType) return;
-        }
-        if (selectedBook && selectedBook !== 'all' && !(it.bibleBooks || []).includes(selectedBook)) return;
-        if (selectedBook && selectedBook !== 'all' && selectedChapter > 0 && !(it.bibleChapters || []).includes(`${selectedBook}.${selectedChapter}`)) return;
-        if (fCat && fCat !== 'all' && !(it.categories || []).includes(fCat)) return;
-        if (qTerms.length && !itemMatchesTerms(it, qTerms, normalizeLiveGerman)) return;
-        const d = String(it.date || '').slice(0, 10);
-        if (d) {
-          contentDates.add(d);
-          const y = Number(d.slice(0, 4));
-          if (y >= 2000 && y <= todayParsed.y) idxYears.push(y);
-        }
-      });
-      minYear = idxYears.length ? Math.min(...idxYears) : todayParsed.y - 5;
-      if (viewYear < minYear) viewYear = minYear;
-    }
-    let viewYear = todayParsed.y;
-    let viewMonth = todayParsed.m;
-
-    const formatDisplayDate = (iso) => {
-      const p = parseIso(iso);
-      return p ? `${pad2(p.d)}.${pad2(p.m)}.${p.y}` : '';
-    };
-    const formatShortRange = (from, to) => {
-      const pf = parseIso(from);
-      const pt = parseIso(to);
-      if (!pf && !pt) return '';
-      if (pf && pt) {
-        if (from === to) return `${pf.d}. ${MONTHS_SHORT[pf.m - 1]} ${pf.y}`;
-        if (pf.y === pt.y) return `${pf.d}. ${MONTHS_SHORT[pf.m - 1]} – ${pt.d}. ${MONTHS_SHORT[pt.m - 1]} ${pf.y}`;
-        return `${pf.d}. ${MONTHS_SHORT[pf.m - 1]} ${pf.y} – ${pt.d}. ${MONTHS_SHORT[pt.m - 1]} ${pt.y}`;
-      }
-      return pf ? `Ab ${formatDisplayDate(from)}` : `Bis ${formatDisplayDate(to)}`;
-    };
-
-    function resolvePresetRange(id) {
-      const p = todayParsed;
-      switch (id) {
-        case 'today': return { from: todayIso, to: todayIso };
-        case 'yesterday': { const y = addDaysIso(todayIso, -1); return { from: y, to: y }; }
-        case 'last7': return { from: addDaysIso(todayIso, -6), to: todayIso };
-        case 'last30': return { from: addDaysIso(todayIso, -29), to: todayIso };
-        case 'last90': return { from: addDaysIso(todayIso, -89), to: todayIso };
-        case 'lastMonth': {
-          const lm = p.m === 1 ? 12 : p.m - 1;
-          const ly = p.m === 1 ? p.y - 1 : p.y;
-          return { from: toIso(ly, lm, 1), to: toIso(ly, lm, daysInMonth(ly, lm)) };
-        }
-        case 'lastYear': return { from: toIso(p.y - 1, 1, 1), to: toIso(p.y - 1, 12, 31) };
-        case 'weekToDate': {
-          const dow = (new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay() + 6) % 7;
-          return { from: addDaysIso(todayIso, -dow), to: todayIso };
-        }
-        case 'monthToDate': return { from: toIso(p.y, p.m, 1), to: todayIso };
-        case 'yearToDate': return { from: toIso(p.y, 1, 1), to: todayIso };
-        default: return { from: '', to: '' };
-      }
-    }
-
-    function resolveCompareRange(from, to, mode) {
-      if (!from || !to || mode === 'none') return null;
-      const pf = parseIso(from);
-      const pt = parseIso(to);
-      if (!pf || !pt) return null;
-      if (mode === 'yoy') {
-        const cfD = Math.min(pf.d, daysInMonth(pf.y - 1, pf.m));
-        const ctD = Math.min(pt.d, daysInMonth(pt.y - 1, pt.m));
-        return { from: toIso(pf.y - 1, pf.m, cfD), to: toIso(pf.y - 1, pt.m, ctD) };
-      }
-      const msPerDay = 86400000;
-      const t1 = Date.UTC(pf.y, pf.m - 1, pf.d);
-      const t2 = Date.UTC(pt.y, pt.m - 1, pt.d);
-      const span = Math.max(1, Math.round((t2 - t1) / msPerDay) + 1);
-      return { from: addDaysIso(from, -span), to: addDaysIso(from, -1) };
-    }
-
-    function closeDatePopover() {
-      if (!datePopover || !dateTrigger) return;
-      closeAnimated(datePopover, { duration: 240 });
-      dateTrigger.setAttribute('aria-expanded', 'false');
-    }
-
-    function updateDateTrigger() {
-      if (!dateTrigger || !dateLabel) return;
-      const presetObj = DRP_PRESETS.find((pr) => pr.id === datePreset);
-      const hasFilter = Boolean(dateFrom || dateTo);
-      dateLabel.textContent = presetObj ? presetObj.label : 'Benutzerdefiniert';
-      if (dateRangeLabel) {
-        dateRangeLabel.textContent = hasFilter ? formatShortRange(dateFrom, dateTo) : '';
-        dateRangeLabel.hidden = !hasFilter;
-      }
-      dateTrigger.classList.toggle('is-filtered', hasFilter);
-      if (dateClear) dateClear.hidden = !hasFilter;
-    }
-
-    function setDateRange(from, to, presetId) {
-      let f = (from || '').trim();
-      let t = (to || '').trim();
-      if (f && t && f > t) { const tmp = f; f = t; t = tmp; }
-      dateFrom = f;
-      dateTo = t;
-      datePreset = presetId || (dateFrom || dateTo ? 'custom' : 'allTime');
-      if (dateFrom) {
-        const p = parseIso(dateFrom);
-        if (p) { viewYear = p.y; viewMonth = p.m; }
-      }
-      updateDateTrigger();
-    }
-
-    function renderDrpMonth(y, m) {
-      const firstDow = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
-      const totalDays = daysInMonth(y, m);
-      const prevM = m === 1 ? 12 : m - 1;
-      const prevY = m === 1 ? y - 1 : y;
-      const prevTotal = daysInMonth(prevY, prevM);
-      const cells = [];
-      for (let i = firstDow - 1; i >= 0; i -= 1) {
-        const d = prevTotal - i;
-        cells.push({ iso: toIso(prevY, prevM, d), day: d, outside: true });
-      }
-      for (let d = 1; d <= totalDays; d += 1) cells.push({ iso: toIso(y, m, d), day: d, outside: false });
-      let nextD = 1;
-      const nextM = m === 12 ? 1 : m + 1;
-      const nextY = m === 12 ? y + 1 : y;
-      while (cells.length % 7 !== 0) {
-        cells.push({ iso: toIso(nextY, nextM, nextD), day: nextD, outside: true });
-        nextD += 1;
-      }
-      return `<div class="drp-cal"><div class="drp-cal-title">${MONTHS_DE[m - 1]} ${y}</div><div class="drp-cal-grid">${DOW_DE.map((d) => `<span class="drp-dow">${d}</span>`).join('')}${cells.map((c) => {
-        const cls = ['drp-day', c.outside ? 'is-outside' : '', dateFrom && c.iso === dateFrom ? 'is-start' : '', dateTo && c.iso === dateTo ? 'is-end' : '', dateFrom && dateTo && c.iso > dateFrom && c.iso < dateTo ? 'is-in-range' : '', c.iso === todayIso ? 'is-today' : '', contentDates.has(c.iso) ? 'has-content' : ''].filter(Boolean).join(' ');
-        return `<button type="button" class="${cls}" data-drp-day="${c.iso}">${c.day}</button>`;
-      }).join('')}</div></div>`;
-    }
-
-    function renderDatePopover() {
-      if (!datePopover) return;
-      const nextM = viewMonth === 12 ? 1 : viewMonth + 1;
-      const nextY = viewMonth === 12 ? viewYear + 1 : viewYear;
-      const hasRange = Boolean(dateFrom || dateTo);
-      const yearOptions = [];
-      for (let y = todayParsed.y; y >= minYear; y -= 1) {
-        yearOptions.push(`<option value="${y}" ${y === viewYear ? 'selected' : ''}>${y}</option>`);
-      }
-      datePopover.innerHTML = `
-        <div class="drp-sidebar">
-          <div class="drp-sidebar-title">Schnellfilter</div>
-          ${DRP_PRESETS.map((pr) => `<button type="button" class="drp-preset-btn ${datePreset === pr.id ? 'is-active' : ''}" data-drp-preset="${pr.id}">${pr.label}</button>`).join('')}
-        </div>
-        <div class="drp-main">
-          <div class="drp-main-head">
-            <div class="drp-section-title">Benutzerdefinierter Zeitraum</div>
-            <div class="drp-main-actions">
-              <button type="button" class="drp-clear-inline" data-drp-clear ${!hasRange ? 'hidden' : ''}>Datum löschen</button>
-              <button type="button" class="drp-close-btn" data-drp-close aria-label="Schließen" title="Schließen">✕</button>
-            </div>
-          </div>
-          <div class="drp-range-inputs">
-            <button type="button" class="drp-date-pill ${drpActiveEndpoint === 'from' ? 'is-active' : ''}" data-drp-endpoint="from">${dateFrom ? formatDisplayDate(dateFrom) : 'Startdatum'}</button>
-            <button type="button" class="drp-date-pill ${drpActiveEndpoint === 'to' ? 'is-active' : ''}" data-drp-endpoint="to">${dateTo ? formatDisplayDate(dateTo) : 'Enddatum'}</button>
-          </div>
-          <div class="drp-cal-nav">
-            <button type="button" class="drp-nav-btn" data-drp-nav="-1" aria-label="Vorheriger Monat">◀</button>
-            <div class="drp-nav-selects">
-              <select data-drp-month aria-label="Monat">${MONTHS_DE.map((mn, idx) => `<option value="${idx + 1}" ${idx + 1 === viewMonth ? 'selected' : ''}>${mn}</option>`).join('')}</select>
-              <select data-drp-year aria-label="Jahr">${yearOptions.join('')}</select>
-            </div>
-            <button type="button" class="drp-nav-btn" data-drp-nav="1" aria-label="Nächster Monat">▶</button>
-          </div>
-          <div class="drp-calendars">${renderDrpMonth(viewYear, viewMonth)}${renderDrpMonth(nextY, nextM)}</div>
-          <div class="drp-compare">
-            <div class="drp-section-title">Vergleichsmodus</div>
-            <p class="drp-compare-desc">Vergleicht die Trefferzahl mit dem vorherigen Zeitraum oder Vorjahr.</p>
-            <div class="drp-compare-btns">
-              <button type="button" class="drp-compare-btn ${dateCompare === 'prev' ? 'is-active' : ''}" data-drp-compare="prev" ${!hasRange ? 'disabled' : ''}>Vorheriger Zeitraum</button>
-              <button type="button" class="drp-compare-btn ${dateCompare === 'yoy' ? 'is-active' : ''}" data-drp-compare="yoy" ${!hasRange ? 'disabled' : ''}>Vorjahreszeitraum</button>
-            </div>
-          </div>
-        </div>
-      `;
-      datePopover.querySelectorAll('[data-drp-preset]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const id = btn.dataset.drpPreset;
-          const r = resolvePresetRange(id);
-          if (id === 'allTime') dateCompare = 'none';
-          showCompareResults = false;
-          setDateRange(r.from, r.to, id);
-          apply(true);
-          renderDatePopover();
-        });
-      });
-      datePopover.querySelectorAll('[data-drp-clear]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          drpActiveEndpoint = 'from';
-          dateCompare = 'none';
-          showCompareResults = false;
-          setDateRange('', '', 'allTime');
-          apply(true);
-          renderDatePopover();
-        });
-      });
-      datePopover.querySelectorAll('[data-drp-close]').forEach((btn) => {
-        btn.addEventListener('click', () => { closeDatePopover(); dateTrigger?.focus(); });
-      });
-      datePopover.querySelectorAll('[data-drp-endpoint]').forEach((btn) => {
-        btn.addEventListener('click', () => { drpActiveEndpoint = btn.dataset.drpEndpoint; renderDatePopover(); });
-      });
-      datePopover.querySelectorAll('[data-drp-nav]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          let m = viewMonth + Number(btn.dataset.drpNav);
-          let y = viewYear;
-          if (m < 1) { m = 12; y -= 1; } else if (m > 12) { m = 1; y += 1; }
-          viewYear = y; viewMonth = m;
-          renderDatePopover();
-        });
-      });
-      const monthSel = datePopover.querySelector('[data-drp-month]');
-      const yearSel = datePopover.querySelector('[data-drp-year]');
-      if (monthSel) monthSel.addEventListener('change', () => { viewMonth = Number(monthSel.value); renderDatePopover(); });
-      if (yearSel) yearSel.addEventListener('change', () => { viewYear = Number(yearSel.value); renderDatePopover(); });
-      if (typeof window.initCustomSelects === 'function') window.initCustomSelects(datePopover);
-      datePopover.querySelectorAll('[data-drp-day]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const iso = btn.dataset.drpDay;
-          if (drpActiveEndpoint === 'from' || !dateFrom) {
-            setDateRange(iso, dateTo && iso <= dateTo ? dateTo : '', 'custom');
-            drpActiveEndpoint = 'to';
-          } else {
-            setDateRange(dateFrom, iso, 'custom');
-            drpActiveEndpoint = 'from';
-          }
-          apply(true);
-          renderDatePopover();
-        });
-      });
-      datePopover.querySelectorAll('[data-drp-compare]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const mode = btn.dataset.drpCompare;
-          dateCompare = dateCompare === mode ? 'none' : mode;
-          showCompareResults = false;
-          apply(true);
-          renderDatePopover();
-        });
-      });
+      if (bookPickerApi) bookPickerApi.syncCounts(bCounts, chapterCounts);
     }
 
     function renderCardHtml(item) {
@@ -3343,6 +3048,8 @@
       const selectedCat = catSel ? catSel.value : 'all';
       const defaultSort = sortSel?.options?.[0]?.value || 'relevance';
       const selectedSort = sortSel ? sortSel.value : defaultSort;
+      const { book: selectedBook, chapter: selectedChapter } = bookPickerApi.getState();
+      const { from: dateFrom, to: dateTo, compare: dateCompare, showCompareResults } = drpApi.getState();
       const hasActiveFilter = Boolean(
         q ||
         (selectedType && selectedType !== 'all') ||
@@ -3379,7 +3086,7 @@
       }
 
       const index = await getLiveSearchIndex();
-      syncSectionMinYear(index);
+      drpApi.syncDates(getFilteredDatesForMeta(index));
       const filterByRange = (rangeFrom, rangeTo) => {
         const list = (index || []).filter((item) => {
           const itemType =
@@ -3419,7 +3126,7 @@
       };
 
       const primaryMatched = filterByRange(dateFrom, dateTo);
-      const compRange = resolveCompareRange(dateFrom, dateTo, dateCompare);
+      const compRange = drpApi.resolveCompareRange(dateFrom, dateTo, dateCompare);
       const compMatched = compRange ? filterByRange(compRange.from, compRange.to) : null;
       const filtered = compRange && compMatched && showCompareResults ? compMatched : primaryMatched;
       root.dataset.matchedCount = String(filtered.length);
@@ -3437,7 +3144,6 @@
           from: root.dataset.filterFrom,
           to: root.dataset.filterTo,
         });
-        if (bookPopover && !bookPopover.hidden) renderBookChapters(selectedBook, selectedChapter);
       }
 
       if (compareBannerEl) {
@@ -3452,7 +3158,7 @@
           compareBannerEl.innerHTML = `
             <div class="search-compare-stats">
               <strong>${modeLabel}:</strong>
-              <span>${formatShortRange(compRange.from, compRange.to)} → <strong>${cCount}</strong> Treffer</span>
+              <span>${drpApi.formatShortRange(compRange.from, compRange.to)} → <strong>${cCount}</strong> Treffer</span>
               <span class="search-compare-delta">${sign}${diff}${pct}</span>
             </div>
             <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
@@ -3463,14 +3169,13 @@
             </div>
           `;
           compareBannerEl.querySelector('[data-section-toggle-compare]')?.addEventListener('click', () => {
-            showCompareResults = !showCompareResults;
+            drpApi.setState({ showCompareResults: !showCompareResults });
             apply(true);
           });
           compareBannerEl.querySelector('[data-section-clear-compare]')?.addEventListener('click', () => {
-            dateCompare = 'none';
-            showCompareResults = false;
+            drpApi.setState({ compare: 'none', showCompareResults: false });
             apply(true);
-            if (datePopover && !datePopover.hidden) renderDatePopover();
+            if (datePopover && !datePopover.hidden) drpApi.renderPopover();
           });
         } else {
           compareBannerEl.hidden = true;
@@ -3625,118 +3330,21 @@
     if (catSel) catSel.addEventListener('change', () => apply(true));
     if (sortSel) sortSel.addEventListener('change', () => apply(true));
 
-    if (bookTrigger && bookPopover) {
-      bookTrigger.addEventListener('click', async (e) => {
-        e.stopPropagation();
-        const opening = bookPopover.hidden || !bookPopover.classList.contains('is-open');
-        if (opening) {
-          await ensureChapterCounts();
-          if (bookSearch) bookSearch.value = '';
-          filterBookOptions('');
-          renderBookChapters(selectedBook, selectedChapter);
-          openAnimated(bookPopover);
-          bookTrigger.setAttribute('aria-expanded', 'true');
-          if (bookSearch) bookSearch.focus();
-        } else {
-          closeBookPopover();
-        }
-      });
-      bookPopover.addEventListener('click', (e) => e.stopPropagation());
-      document.addEventListener('click', (e) => {
-        if (bookPicker && !bookPicker.contains(e.target)) closeBookPopover();
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !bookPopover.hidden) closeBookPopover();
-      });
-    }
-    if (bookClose) bookClose.addEventListener('click', () => { closeBookPopover(); bookTrigger?.focus(); });
-    if (bookSearch) bookSearch.addEventListener('input', () => filterBookOptions(bookSearch.value));
-    if (bookList) {
-      bookList.querySelectorAll('[data-book]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const code = btn.dataset.book || 'all';
-          if (code === 'all') {
-            selectedBook = 'all';
-            selectedChapter = 0;
-            updateBookDisplay('all', 0);
-            closeBookPopover();
-            apply(true);
-          } else {
-            selectedBook = code;
-            selectedChapter = 0;
-            updateBookDisplay(selectedBook, 0);
-            renderBookChapters(selectedBook, 0);
-            apply(true);
-          }
-        });
-      });
-    }
-    if (bookClear) {
-      bookClear.addEventListener('click', (e) => {
-        e.stopPropagation();
-        selectedBook = 'all';
-        selectedChapter = 0;
-        updateBookDisplay('all', 0);
-        apply(true);
-      });
-    }
-
-    if (dateTrigger && datePopover) {
-      dateTrigger.addEventListener('click', async (e) => {
-        e.stopPropagation();
-        const opening = datePopover.hidden || !datePopover.classList.contains('is-open');
-        if (opening) {
-          const idx = await getLiveSearchIndex();
-          syncSectionMinYear(idx);
-          renderDatePopover();
-          openAnimated(datePopover);
-          dateTrigger.setAttribute('aria-expanded', 'true');
-        } else {
-          closeDatePopover();
-        }
-      });
-      datePopover.addEventListener('click', (e) => e.stopPropagation());
-      document.addEventListener('click', (e) => {
-        if (datePicker && !datePicker.contains(e.target)) closeDatePopover();
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !datePopover.hidden) closeDatePopover();
-      });
-    }
-    if (dateClear) {
-      dateClear.addEventListener('click', (e) => {
-        e.stopPropagation();
-        drpActiveEndpoint = 'from';
-        dateCompare = 'none';
-        showCompareResults = false;
-        setDateRange('', '', 'allTime');
-        apply(true);
-      });
-    }
-
     resetBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         if (qInput) qInput.value = '';
         if (typeSel) { typeSel.value = ''; typeSel.dispatchEvent(new Event('change', { bubbles: false })); }
         if (catSel) { catSel.value = ''; catSel.dispatchEvent(new Event('change', { bubbles: false })); }
         if (sortSel) { sortSel.value = sortSel.options?.[0]?.value || 'relevance'; sortSel.dispatchEvent(new Event('change', { bubbles: false })); }
-        selectedBook = 'all';
-        selectedChapter = 0;
-        updateBookDisplay('all', 0);
+        bookPickerApi.setState({ book: 'all', chapter: 0 });
         syncBookPickerVisibility(typeSel ? typeSel.value : '');
-        drpActiveEndpoint = 'from';
-        dateCompare = 'none';
-        showCompareResults = false;
-        setDateRange('', '', 'allTime');
-        closeDatePopover();
+        drpApi.reset();
         apply(true);
       });
     });
 
-    updateDateTrigger();
     window.addEventListener('bibleTranslationChanged', () => {
-      updateBookDisplay(selectedBook, selectedChapter);
-      if (bookPopover && !bookPopover.hidden) renderBookChapters(selectedBook, selectedChapter);
+      bookPickerApi.refreshTranslations();
     });
   }
 
