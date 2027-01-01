@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `07dcf40` – Merge pull request #321 from joycemeyer-de/fix/tooltips-votd-default-hfa
+- `87ef943` – Fix tooltip clipping, daily verse date/cache logic, and set HFA default
 - `9e201d2` – Merge pull request #319 from joycemeyer-de/fix/book-tr-btn-center
 - `f8923f9` – Center text inside .book-tr-btn translation pills
 - `071e1d0` – Merge pull request #317 from joycemeyer-de/fix/book-popover-translation-click
