@@ -29,8 +29,83 @@
   let lastFocusedElement = null;
 
   /* --------------------------------------------------------------------------
-     Utilities
+     Utilities & Centralized UI Animations
      -------------------------------------------------------------------------- */
+
+  const uiAnimState = new WeakMap();
+
+  function prefersReducedMotion() {
+    return (
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
+  }
+
+  function openAnimated(el) {
+    if (!el) return;
+    const prev = uiAnimState.get(el);
+    if (prev) {
+      if (prev.timer) clearTimeout(prev.timer);
+      if (prev.onEnd) el.removeEventListener('transitionend', prev.onEnd);
+      uiAnimState.delete(el);
+    }
+    const wasHidden = el.hidden;
+    el.hidden = false;
+    if (prefersReducedMotion()) {
+      el.classList.add('is-open');
+      return;
+    }
+    if (wasHidden || !el.classList.contains('is-open')) {
+      el.classList.remove('is-open');
+      void el.offsetWidth;
+      requestAnimationFrame(() => {
+        el.classList.add('is-open');
+      });
+    }
+  }
+
+  function closeAnimated(el, { duration = 220, onClosed } = {}) {
+    if (!el) return;
+    const prev = uiAnimState.get(el);
+    if (prev) {
+      if (prev.timer) clearTimeout(prev.timer);
+      if (prev.onEnd) el.removeEventListener('transitionend', prev.onEnd);
+      uiAnimState.delete(el);
+    }
+    if (el.hidden) {
+      el.classList.remove('is-open');
+      if (onClosed) onClosed();
+      return;
+    }
+    if (prefersReducedMotion()) {
+      el.classList.remove('is-open');
+      el.hidden = true;
+      if (onClosed) onClosed();
+      return;
+    }
+    el.classList.remove('is-open');
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      el.removeEventListener('transitionend', onEnd);
+      clearTimeout(timer);
+      uiAnimState.delete(el);
+      if (!el.classList.contains('is-open')) {
+        el.hidden = true;
+        if (onClosed) onClosed();
+      }
+    };
+    const onEnd = (e) => {
+      if (e.target === el) finish();
+    };
+    const timer = setTimeout(finish, duration + 40);
+    uiAnimState.set(el, { timer, onEnd });
+    el.addEventListener('transitionend', onEnd);
+  }
+
+  window.JoyceMeyerUI = { openAnimated, closeAnimated };
 
   function safeJsonParse(raw, fallback) {
     try {
@@ -564,10 +639,8 @@
     if (!backdrop || !titleEl || !bodyEl || !footerEl) return;
 
     function closeModal(fromPopState = false) {
-      if (backdrop.hidden) return;
-      bodyEl.innerHTML = '';
-      footerEl.innerHTML = '';
-      backdrop.hidden = true;
+      if (backdrop.hidden || !backdrop.classList.contains('is-open')) return;
+      bodyEl.querySelectorAll('iframe').forEach((f) => f.remove());
       document.body.classList.remove('modal-open');
       if (!fromPopState && window.history.state?.jmdeModal) {
         window.history.back();
@@ -575,6 +648,13 @@
       if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
         lastFocusedElement.focus();
       }
+      closeAnimated(backdrop, {
+        duration: 220,
+        onClosed: () => {
+          bodyEl.innerHTML = '';
+          footerEl.innerHTML = '';
+        },
+      });
     }
 
     function openModal({ title, subtitle, bodyHtml, footerHtml, onMount }) {
@@ -587,7 +667,7 @@
       bodyEl.innerHTML = bodyHtml;
       footerEl.innerHTML = footerHtml || '';
       footerEl.hidden = !footerHtml;
-      backdrop.hidden = false;
+      openAnimated(backdrop);
       document.body.classList.add('modal-open');
       if (!window.history.state?.jmdeModal) {
         window.history.pushState({ jmdeModal: true }, '');
@@ -1172,7 +1252,7 @@
       let activeIdx = -1;
 
       const closeDropdown = () => {
-        dropdown.hidden = true;
+        closeAnimated(dropdown, { duration: 170 });
         activeIdx = -1;
       };
 
@@ -1288,7 +1368,7 @@
 
         if (top.length === 0) {
           dropdown.innerHTML = `<div style="padding:0.75rem;text-align:center;font-size:0.84rem;color:var(--text-muted);">Keine Ergebnisse für „${escapeHtml(raw)}“ gefunden.</div>`;
-          dropdown.hidden = false;
+          openAnimated(dropdown);
           return;
         }
 
@@ -1335,7 +1415,7 @@
           (localGrid || bibleRoot || sectionRoot)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         });
         activeIdx = -1;
-        dropdown.hidden = false;
+        openAnimated(dropdown);
       };
 
       let debounceTimer;
@@ -1506,7 +1586,7 @@
         const btn = wrap.querySelector('.custom-select-trigger');
         const menu = wrap.querySelector('.custom-select-menu');
         if (btn) btn.setAttribute('aria-expanded', 'false');
-        if (menu) menu.hidden = true;
+        if (menu) closeAnimated(menu, { duration: 170 });
       });
     };
 
@@ -1668,7 +1748,7 @@
         sync();
         wrap.classList.add('is-open');
         trigger.setAttribute('aria-expanded', 'true');
-        menu.hidden = false;
+        openAnimated(menu);
         const active = inner.querySelector('.custom-select-option.is-selected') || inner.firstElementChild;
         if (active) active.scrollIntoView({ block: 'nearest' });
       };
@@ -1987,7 +2067,7 @@
 
     function closeDatePopover() {
       if (!datePopover || !dateTrigger) return;
-      datePopover.hidden = true;
+      closeAnimated(datePopover, { duration: 170 });
       dateTrigger.setAttribute('aria-expanded', 'false');
     }
 
@@ -2173,7 +2253,7 @@
 
     function closeVersePopover() {
       if (!versePopover || !verseTrigger) return;
-      versePopover.hidden = true;
+      closeAnimated(versePopover, { duration: 170 });
       verseTrigger.setAttribute('aria-expanded', 'false');
     }
 
@@ -2452,9 +2532,10 @@
     if (verseTrigger && versePopover) {
       versePopover.addEventListener('click', (e) => e.stopPropagation());
       verseTrigger.addEventListener('click', () => {
-        const opening = versePopover.hidden;
+        const opening = versePopover.hidden || !versePopover.classList.contains('is-open');
         closeDatePopover();
-        versePopover.hidden = !opening;
+        if (opening) openAnimated(versePopover);
+        else closeAnimated(versePopover, { duration: 170 });
         verseTrigger.setAttribute('aria-expanded', String(opening));
         if (opening) {
           const activeBook = versePopover.querySelector('[data-book-active="1"]');
@@ -2512,9 +2593,10 @@
     if (dateTrigger && datePopover) {
       datePopover.addEventListener('click', (e) => e.stopPropagation());
       dateTrigger.addEventListener('click', () => {
-        const opening = datePopover.hidden;
+        const opening = datePopover.hidden || !datePopover.classList.contains('is-open');
         closeVersePopover();
-        datePopover.hidden = !opening;
+        if (opening) openAnimated(datePopover);
+        else closeAnimated(datePopover, { duration: 170 });
         dateTrigger.setAttribute('aria-expanded', String(opening));
         if (opening) renderDatePopover();
       });
@@ -2647,7 +2729,7 @@
 
     function closeBookPopover() {
       if (!bookPopover || !bookTrigger) return;
-      bookPopover.hidden = true;
+      closeAnimated(bookPopover, { duration: 170 });
       bookTrigger.setAttribute('aria-expanded', 'false');
     }
 
@@ -2883,7 +2965,7 @@
 
     function closeDatePopover() {
       if (!datePopover || !dateTrigger) return;
-      datePopover.hidden = true;
+      closeAnimated(datePopover, { duration: 170 });
       dateTrigger.setAttribute('aria-expanded', 'false');
     }
 
@@ -3282,8 +3364,9 @@
     }
 
     toggleBtn.addEventListener('click', () => {
-      const opening = panel.hidden;
-      panel.hidden = !opening;
+      const opening = panel.hidden || !panel.classList.contains('is-open');
+      if (opening) openAnimated(panel);
+      else closeAnimated(panel, { duration: 220 });
       toggleBtn.setAttribute('aria-expanded', String(opening));
       if (opening) {
         initCustomSelects(panel);
@@ -3313,13 +3396,13 @@
     if (bookTrigger && bookPopover) {
       bookTrigger.addEventListener('click', async (e) => {
         e.stopPropagation();
-        const opening = bookPopover.hidden;
+        const opening = bookPopover.hidden || !bookPopover.classList.contains('is-open');
         if (opening) {
           await ensureChapterCounts();
           if (bookSearch) bookSearch.value = '';
           filterBookOptions('');
           renderBookChapters(selectedBook, selectedChapter);
-          bookPopover.hidden = false;
+          openAnimated(bookPopover);
           bookTrigger.setAttribute('aria-expanded', 'true');
           if (bookSearch) bookSearch.focus();
         } else {
@@ -3369,10 +3452,10 @@
     if (dateTrigger && datePopover) {
       dateTrigger.addEventListener('click', (e) => {
         e.stopPropagation();
-        const opening = datePopover.hidden;
+        const opening = datePopover.hidden || !datePopover.classList.contains('is-open');
         if (opening) {
           renderDatePopover();
-          datePopover.hidden = false;
+          openAnimated(datePopover);
           dateTrigger.setAttribute('aria-expanded', 'true');
         } else {
           closeDatePopover();
