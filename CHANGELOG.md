@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `696c160` – Merge pull request #329 from joycemeyer-de/fix/empty-bible-books-and-search-type
+- `1bacce5` – Disable empty Bible books across sections/bible and keep book picker visible on /search/ without Bible type
 - `8bf43cb` – Merge pull request #328 from joycemeyer-de/feat/section-book-picker-devotionals-posts
 - `f4284c2` – Enable Bible book dropdown on /devotionals/ and /posts/ like /videos/
 - `e7b51fb` – Merge pull request #327 from joycemeyer-de/fix/videos-remove-bible-type-keep-books
