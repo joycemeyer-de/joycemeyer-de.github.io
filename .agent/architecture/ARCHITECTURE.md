@@ -21,7 +21,7 @@ dist/  (Static HTML, CSS, JS, /data/*.json, /api/v1/*.json, sitemap.xml)
 - `scripts/sync/` — Live fetcher + cached archive adapter (`sourceAdapter.mjs`), `resourcesSync.mjs`, `bibleParser.mjs`, `categorizer.mjs`, `dailySelector.mjs`, `textNormalizer.mjs`, `languageToolChecker.mjs`, `runSync.mjs`.
 - `scripts/build/` — `templates.mjs`, `icons.mjs`, `shortLinks.mjs` (Base62 `/s/<code>/` + OG/Twitter cards), `docsExamples.mjs`, `syntaxHighlight.mjs`, and `buildSite.mjs`.
 - `scripts/ops/` — `updateReadme.mjs`, `updateChangelog.mjs`, `quarterlyLanguageToolAudit.mjs`, `verifyDocsExamplesReal.mjs`.
-- `public/` — Static CSS, client-side JS (`app.js`, `search.js`, `apiExplorer.js`), and image assets.
+- `public/` — Static CSS, client-side JS (`filterKit.js`, `app.js`, `search.js`, `apiExplorer.js`, `theme-init.js`), and image assets.
 - `mcp/` — Standalone 9-tool MCP server (`joycemeyer-de-mcp`: `stdio`, Vercel `api/mcp.mjs`, Cloudflare Workers `worker.mjs`, and PaaS `http.mjs` + `Procfile`).
 - `tests/` — End-to-end `node:test` suite (`pipeline.test.mjs`, `docsExamples.test.mjs`, `videoEnrichment.test.mjs`).
 
