@@ -233,7 +233,7 @@
         chapterCounts.set(chKey, (chapterCounts.get(chKey) || 0) + 1);
       }
     }
-    const minYear = Math.min(...index.map((it) => Number((it.date || '2026').slice(0, 4))).filter(Boolean), 2022);
+    let minYear = Math.min(...index.map((it) => Number((it.date || '2026').slice(0, 4))).filter(Boolean), 2022);
     const todayIso = getTodayIso();
     const todayParsed = parseIso(todayIso);
 
@@ -654,6 +654,21 @@
           resetBtn.hidden = true;
         }
       }
+      const undatedMatched = filterItems(state, { from: '', to: '' });
+      contentDates.clear();
+      const matchedYears = [];
+      for (const it of undatedMatched) {
+        const d = String(it.date || '').slice(0, 10);
+        if (d) {
+          contentDates.add(d);
+          const y = Number(d.slice(0, 4));
+          if (y >= 2000 && y <= todayParsed.y) matchedYears.push(y);
+        }
+      }
+      minYear = matchedYears.length ? Math.min(...matchedYears) : todayParsed.y;
+      if (viewYear < minYear) viewYear = minYear;
+      if (drpPopover && !drpPopover.hidden) renderPopover();
+
       const primaryMatched = filterItems(state);
       const compRange = resolveCompareRange(state.from, state.to, state.compare);
       const compMatched = compRange ? filterItems(state, compRange) : null;

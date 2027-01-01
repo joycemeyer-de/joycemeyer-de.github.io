@@ -2087,7 +2087,7 @@
     const todayParsed = parseIso(todayIso);
     const contentDates = new Set(cards.map((c) => (c.dataset.date || '').slice(0, 10)).filter(Boolean));
     const cardYears = Array.from(contentDates).map((d) => Number(d.slice(0, 4))).filter(Boolean);
-    const minYear = Math.min(...cardYears, todayParsed.y - 3);
+    let minYear = cardYears.length ? Math.min(...cardYears) : todayParsed.y;
     let viewYear = todayParsed.y;
     let viewMonth = todayParsed.m;
 
@@ -2446,6 +2446,21 @@
         });
         return list;
       };
+
+      const undatedVisible = filterCardsForRange('', '');
+      contentDates.clear();
+      const matchedYears = [];
+      undatedVisible.forEach((c) => {
+        const d = (c.dataset.date || '').slice(0, 10);
+        if (d) {
+          contentDates.add(d);
+          const y = Number(d.slice(0, 4));
+          if (y >= 2000 && y <= todayParsed.y) matchedYears.push(y);
+        }
+      });
+      minYear = matchedYears.length ? Math.min(...matchedYears) : todayParsed.y;
+      if (viewYear < minYear) viewYear = minYear;
+      if (datePopover && !datePopover.hidden) renderDatePopover();
 
       const primaryVisible = filterCardsForRange(dateFrom, dateTo);
       const compRange = resolveCompareRange(dateFrom, dateTo, dateCompare);
