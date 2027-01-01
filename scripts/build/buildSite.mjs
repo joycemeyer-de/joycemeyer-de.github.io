@@ -536,9 +536,7 @@ export function buildStaticSite(options = {}) {
         <div id="section-filter-panel" class="section-filter-collapse" data-section-filter-root data-section-scope="${escapeHtml(navKey)}" data-section-total="${items.length}" data-count-tpl="{n} von ${items.length} Inhalten" hidden>
           <div class="section-filter-top">
             <span class="badge" data-section-count hidden></span>
-            ${
-              navKey === 'videos'
-                ? `<div class="drp-wrap" data-section-book-picker hidden>
+            <div class="drp-wrap" data-section-book-picker>
               <button type="button" class="drp-trigger" data-section-book-trigger aria-haspopup="dialog" aria-expanded="false">
                 ${renderIcon('bible', 16)}
                 <span class="drp-trigger-text">
@@ -568,9 +566,7 @@ export function buildStaticSite(options = {}) {
                 </div>
                 <div class="book-popover-chapters" data-section-book-chapters></div>
               </div>
-            </div>`
-                : ''
-            }
+            </div>
             <div class="drp-wrap" data-section-date-picker>
               <button type="button" class="drp-trigger" data-section-date-trigger aria-haspopup="dialog" aria-expanded="false">
                 ${renderIcon('calendar', 16)}
