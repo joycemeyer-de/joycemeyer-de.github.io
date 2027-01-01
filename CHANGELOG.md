@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `a027825` – Merge pull request #360 from joycemeyer-de/fix/section-drp-scoped-years-and-dots
+- `d41296d` – fix: scope section date picker years and calendar dots to active filters
 - `a977118` – Merge pull request #359 from joycemeyer-de/fix/section-drp-custom-selects-and-years
 - `173f804` – fix: initialize custom selects and full year range in section date picker
 - `9de3cf7` – Merge pull request #358 from joycemeyer-de/fix/section-filter-dropdowns-and-reset
