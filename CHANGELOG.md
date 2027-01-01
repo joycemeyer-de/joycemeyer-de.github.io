@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `7c266cb` – Merge pull request #338 from joycemeyer-de/fix/section-filter-fulltext-and-live-count
+- `715b9e8` – Fix section filter full-text matching (dNorm) and live dropdown result counts
 - `8c24795` – Merge pull request #337 from joycemeyer-de/feat/unify-smooth-theme-easing
 - `b6d43fb` – Unify all UI animations with theme-toggle easing and spring micro-interactions
 - `9120078` – Merge pull request #336 from joycemeyer-de/fix/smooth-filter-and-reset-animations
