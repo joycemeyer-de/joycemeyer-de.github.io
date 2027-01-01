@@ -20,6 +20,7 @@ import {
   updateDailyHighlights,
   updateDailyBibleVerses,
   isAcceptableVotdDate,
+  extractPrimaryVotdUsfmFromHtml,
 } from '../scripts/sync/dailySelector.mjs';
 import { buildStaticSite } from '../scripts/build/buildSite.mjs';
 import { isSafeInternalPath, generateShortCode } from '../scripts/build/shortLinks.mjs';
@@ -238,6 +239,8 @@ test('Default translation is HFA and daily verse never falls back to yesterday o
   assert.equal(isAcceptableVotdDate(null, '2027-01-01'), false);
   assert.equal(isAcceptableVotdDate('2026-12-31', '2027-01-01'), false);
   assert.equal(isAcceptableVotdDate('2027-01-01', '2027-01-01'), true);
+  const sampleHtml = '<title>Bible Verse of the Day - Isaiah 43:18-19 - Bible App</title><a href="/bible/111/ISA.43.NIV">Read Isaiah 43</a><a href="/bible/111/ROM.12.2.NIV">Romans 12:2</a>';
+  assert.equal(extractPrimaryVotdUsfmFromHtml(sampleHtml), 'ISA.43.18-19');
 
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'jm-de-votd-test-'));
   const dbPath = path.join(tmpDir, 'test.sqlite');
