@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `e442b6b` – Merge pull request #366 from joycemeyer-de/fix/live-search-footer-wrap
+- `d0dbf1a` – Prevent live-search footer count from splitting across lines
 - `a976c9f` – Merge pull request #365 from joycemeyer-de/fix/search-live-filter-scope
 - `2e3d083` – Fix live search dropdown filter scope on /search/
 - `6b6118f` – Merge pull request #364 from joycemeyer-de/fix/live-search-and-search-drp-years
