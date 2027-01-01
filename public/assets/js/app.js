@@ -1776,11 +1776,11 @@
           return opt.dataset.icon;
         }
         const optVal = opt.value;
-        if (sel.id === 'search-type' || sel.hasAttribute('data-bible-type')) {
+        if (sel.id === 'search-type' || sel.hasAttribute('data-bible-type') || sel.hasAttribute('data-section-type')) {
           return SELECT_OPT_ICONS[optVal] ? optVal : 'layers';
         }
-        if (sel.id === 'search-category' || sel.hasAttribute('data-bible-category')) return 'tag';
-        if (sel.id === 'search-sort' || sel.hasAttribute('data-bible-sort')) {
+        if (sel.id === 'search-category' || sel.hasAttribute('data-bible-category') || sel.hasAttribute('data-section-category')) return 'tag';
+        if (sel.id === 'search-sort' || sel.hasAttribute('data-bible-sort') || sel.hasAttribute('data-section-sort')) {
           if (optVal === 'relevance') return 'relevance';
           if (optVal === 'date_desc') return 'arrowUp';
           if (optVal === 'date_asc') return 'arrowDown';
@@ -3057,6 +3057,23 @@
       }
     }
 
+    function resolveCompareRange(from, to, mode) {
+      if (!from || !to || mode === 'none') return null;
+      const pf = parseIso(from);
+      const pt = parseIso(to);
+      if (!pf || !pt) return null;
+      if (mode === 'yoy') {
+        const cfD = Math.min(pf.d, daysInMonth(pf.y - 1, pf.m));
+        const ctD = Math.min(pt.d, daysInMonth(pt.y - 1, pt.m));
+        return { from: toIso(pf.y - 1, pf.m, cfD), to: toIso(pf.y - 1, pt.m, ctD) };
+      }
+      const msPerDay = 86400000;
+      const t1 = Date.UTC(pf.y, pf.m - 1, pf.d);
+      const t2 = Date.UTC(pt.y, pt.m - 1, pt.d);
+      const span = Math.max(1, Math.round((t2 - t1) / msPerDay) + 1);
+      return { from: addDaysIso(from, -span), to: addDaysIso(from, -1) };
+    }
+
     function closeDatePopover() {
       if (!datePopover || !dateTrigger) return;
       closeAnimated(datePopover, { duration: 240 });
@@ -3645,7 +3662,7 @@
       btn.addEventListener('click', () => {
         if (qInput) qInput.value = '';
         if (typeSel) { typeSel.value = ''; typeSel.dispatchEvent(new Event('change', { bubbles: false })); }
-        if (catSel) { catSel.value = 'all'; catSel.dispatchEvent(new Event('change', { bubbles: false })); }
+        if (catSel) { catSel.value = ''; catSel.dispatchEvent(new Event('change', { bubbles: false })); }
         if (sortSel) { sortSel.value = sortSel.options?.[0]?.value || 'relevance'; sortSel.dispatchEvent(new Event('change', { bubbles: false })); }
         selectedBook = 'all';
         selectedChapter = 0;
