@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `06fc193` – Merge pull request #326 from joycemeyer-de/docs/sync-readme-bible-spec
+- `be5af5f` – Update README and BIBLE_AND_COPYRIGHT.md for HFA default and VOTD parser
 - `a269362` – Merge pull request #325 from joycemeyer-de/docs/strengthen-votd-agent-rules
 - `6683f08` – Strengthen .agent rules for Bible.com VOTD parsing and regression tests
 - `ee6fd5f` – chore(audit): update quarterly LanguageTool cache [skip ci]
