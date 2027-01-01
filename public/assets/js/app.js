@@ -1355,7 +1355,6 @@
         }
 
         const index = await getLiveSearchIndex();
-      syncSectionMinYear(index);
         const bibleRoot = input.closest('[data-bible-filter-root]');
         const sectionRoot = input.closest('[data-section-filter-root]');
         const searchForm = input.closest('#search-form');
