@@ -7,7 +7,7 @@
     "rightsHolder": "Deutsche Bibelgesellschaft",
     "youversionVersionId": "157",
     "bibleComUrl": "https://www.bible.com/de/versions/157-lut2017",
-    "isDefault": true,
+    "isDefault": false,
     "isActive": true,
     "permission": {
       "licenseType": "Proprietary — Written Permission Required",
@@ -67,7 +67,7 @@
     "rightsHolder": "Biblica, Inc.",
     "youversionVersionId": "73",
     "bibleComUrl": "https://www.bible.com/de/versions/73-hfa",
-    "isDefault": false,
+    "isDefault": true,
     "isActive": true,
     "permission": {
       "licenseType": "Proprietary — Written Permission Required",
