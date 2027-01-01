@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `8bf43cb` – Merge pull request #328 from joycemeyer-de/feat/section-book-picker-devotionals-posts
+- `f4284c2` – Enable Bible book dropdown on /devotionals/ and /posts/ like /videos/
 - `e7b51fb` – Merge pull request #327 from joycemeyer-de/fix/videos-remove-bible-type-keep-books
 - `87505a6` – Remove Bible from /videos/ type dropdown while keeping Bible books dropdown visible
 - `06fc193` – Merge pull request #326 from joycemeyer-de/docs/sync-readme-bible-spec
