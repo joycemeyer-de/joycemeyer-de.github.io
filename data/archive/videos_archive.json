@@ -1492,48 +1492,6 @@
     "url": "https://www.youtube.com/watch?v=x4KdM0XiSI8"
   },
   {
-    "videoId": "mofPauiK3P0",
-    "kind": "Video",
-    "title": "Wie dein innerer Schiedsrichter dir hilft",
-    "publishDate": "2026-12-01",
-    "lengthSeconds": 59,
-    "lengthText": "0:59",
-    "viewCount": 0,
-    "playlists": [
-      "#shorts"
-    ],
-    "shortDescription": "Wie dein innerer Schiedsrichter dir hilft",
-    "url": "https://www.youtube.com/watch?v=mofPauiK3P0"
-  },
-  {
-    "videoId": "S8NE5q6Nq10",
-    "kind": "Video",
-    "title": "Wenn Gedankenschleifen quälen: So wird dein Kopf wieder frei – Joyce Meyer – Gott begegnen",
-    "publishDate": "2026-12-01",
-    "lengthSeconds": 1771,
-    "lengthText": "29:31",
-    "viewCount": 0,
-    "playlists": [
-      "„Das Leben genießen“ – der tägliche Podcast mit Joyce Meyer"
-    ],
-    "shortDescription": "Wenn Gedankenschleifen quälen: So wird dein Kopf wieder frei – Joyce Meyer – Gott begegnen",
-    "url": "https://www.youtube.com/watch?v=S8NE5q6Nq10"
-  },
-  {
-    "videoId": "cavsg3AIqTg",
-    "kind": "Video",
-    "title": "Stärke deine Stärken – Tägliche Andacht von Joyce Meyer | 02.12.",
-    "publishDate": "2026-12-01",
-    "lengthSeconds": 198,
-    "lengthText": "3:18",
-    "viewCount": 0,
-    "playlists": [
-      "Tägliche Andacht von Joyce Meyer"
-    ],
-    "shortDescription": "Stärke deine Stärken – Tägliche Andacht von Joyce Meyer | 02.12.",
-    "url": "https://www.youtube.com/watch?v=cavsg3AIqTg"
-  },
-  {
     "videoId": "S-o1ZIn9NLo",
     "kind": "Short",
     "title": "Ruhe für deine Seele",
@@ -2163,6 +2121,48 @@
     ],
     "shortDescription": "Die Stimme der Weisheit – Tägliche Andacht von Joyce Meyer | 17.11.",
     "url": "https://www.youtube.com/watch?v=QThLPX-P09k"
+  },
+  {
+    "videoId": "mofPauiK3P0",
+    "kind": "Video",
+    "title": "Wie dein innerer Schiedsrichter dir hilft",
+    "publishDate": "2026-11-15",
+    "lengthSeconds": 59,
+    "lengthText": "0:59",
+    "viewCount": 0,
+    "playlists": [
+      "#shorts"
+    ],
+    "shortDescription": "Wie dein innerer Schiedsrichter dir hilft",
+    "url": "https://www.youtube.com/watch?v=mofPauiK3P0"
+  },
+  {
+    "videoId": "S8NE5q6Nq10",
+    "kind": "Video",
+    "title": "Wenn Gedankenschleifen quälen: So wird dein Kopf wieder frei – Joyce Meyer – Gott begegnen",
+    "publishDate": "2026-11-15",
+    "lengthSeconds": 1771,
+    "lengthText": "29:31",
+    "viewCount": 0,
+    "playlists": [
+      "„Das Leben genießen“ – der tägliche Podcast mit Joyce Meyer"
+    ],
+    "shortDescription": "Wenn Gedankenschleifen quälen: So wird dein Kopf wieder frei – Joyce Meyer – Gott begegnen",
+    "url": "https://www.youtube.com/watch?v=S8NE5q6Nq10"
+  },
+  {
+    "videoId": "cavsg3AIqTg",
+    "kind": "Video",
+    "title": "Stärke deine Stärken – Tägliche Andacht von Joyce Meyer | 02.12.",
+    "publishDate": "2026-11-15",
+    "lengthSeconds": 198,
+    "lengthText": "3:18",
+    "viewCount": 0,
+    "playlists": [
+      "Tägliche Andacht von Joyce Meyer"
+    ],
+    "shortDescription": "Stärke deine Stärken – Tägliche Andacht von Joyce Meyer | 02.12.",
+    "url": "https://www.youtube.com/watch?v=cavsg3AIqTg"
   },
   {
     "videoId": "hXG2FLyW12g",
