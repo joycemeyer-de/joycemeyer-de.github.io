@@ -190,9 +190,7 @@ export function buildStaticSite(options = {}) {
       : devotionals[0] || allContents[0];
 
     const todayVerseRow =
-      dailyVersesRows.find((r) => r.verse_date === todayIso) ||
-      dailyVersesRows[dailyVersesRows.length - 1] ||
-      null;
+      dailyVersesRows.find((r) => r.verse_date === todayIso) || null;
 
     const bibleBooks = JSON.parse(fs.readFileSync(path.join(CONFIG_DIR, 'bible-books.json'), 'utf8'));
     const allRefs = db.prepare('SELECT * FROM bible_references ORDER BY book_code ASC, chapter ASC').all();
@@ -280,9 +278,6 @@ export function buildStaticSite(options = {}) {
           row.verse_end
         ),
       };
-    }
-    if (todayVerseRow) {
-      dailyVersesMap._fallback = dailyVersesMap[todayVerseRow.verse_date];
     }
     writeJson('/data/daily-verses.json', dailyVersesMap);
     writeJson('/data/bible-translations.json', translations);
@@ -432,33 +427,28 @@ export function buildStaticSite(options = {}) {
               `
                   : ''
               }
-              ${
-                todayVerseRow
-                  ? `
-                <article id="daily-verse-card" class="daily-card daily-card-accent" data-date="${escapeHtml(todayIso)}">
+                <article id="daily-verse-card" class="daily-card daily-card-accent" data-date="${todayVerseRow ? escapeHtml(todayVerseRow.verse_date) : ''}">
                   <div class="card-meta">
                     <span class="badge badge-accent">Bibelvers des Tages</span>
                     <span data-active-translation-label>${escapeHtml(defaultTranslation.name_local)} (${escapeHtml(defaultTranslation.code)})</span>
                   </div>
-                  <h2 data-verse-display style="margin:0;font-size:1.35rem;color:var(--brand-accent);">${escapeHtml(todayVerseRow.display_local)}</h2>
+                  <h2 data-verse-display style="margin:0;font-size:1.35rem;color:var(--brand-accent);">${todayVerseRow ? escapeHtml(todayVerseRow.display_local) : 'Aktuell nicht verfügbar'}</h2>
                   <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);">
                     Aus Respekt vor den Urheberrechten der Bibelübersetzungen wird der Volltext direkt über offizielle Bible.com-Links geöffnet.
                   </p>
                   <div class="verse-actions" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:auto;">
                     <button type="button" class="btn btn-primary btn-sm"
-                      data-open-bible-modal
-                      data-ref-display="${escapeHtml(todayVerseRow.display_local)}"
-                      data-ref-path="${escapeHtml(todayVerseRow.bible_com_path)}">${renderIcon('bible', 15)} Im Bibel-Fenster öffnen</button>
+                      ${todayVerseRow ? '' : 'hidden '}data-open-bible-modal
+                      data-default-ref-display="${todayVerseRow ? escapeHtml(todayVerseRow.display_local) : ''}"
+                      data-ref-display="${todayVerseRow ? escapeHtml(todayVerseRow.display_local) : ''}"
+                      data-ref-path="${todayVerseRow ? escapeHtml(todayVerseRow.bible_com_path) : ''}">${renderIcon('bible', 15)} Im Bibel-Fenster öffnen</button>
                     <a class="btn btn-secondary btn-sm"
-                      data-bible-path="${escapeHtml(todayVerseRow.bible_com_path)}"
-                      href="${escapeHtml(
+                      ${todayVerseRow ? '' : 'hidden '}data-bible-path="${todayVerseRow ? escapeHtml(todayVerseRow.bible_com_path) : ''}"
+                      href="${todayVerseRow ? escapeHtml(
                         buildBibleComUrl(defaultTranslation.youversion_version_id, todayVerseRow.book_code, todayVerseRow.chapter, todayVerseRow.verse_start, todayVerseRow.verse_end)
-                      )}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} Auf Bible.com lesen</a>
+                      ) : '#'}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} Auf Bible.com lesen</a>
                   </div>
                 </article>
-              `
-                  : ''
-              }
             </div>
           </div>
         </section>
