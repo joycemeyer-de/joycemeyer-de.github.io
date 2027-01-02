@@ -38,7 +38,7 @@ const COMMON_NON_BOOK_WORDS = new Set([
 export function getBibleIgnoreWords() {
   const words = new Set();
   for (const book of BIBLE_BOOKS) {
-    const candidates = [book.name_local, book.name_en, ...(Array.isArray(book.aliases) ? book.aliases : [])];
+    const candidates = [book.nameLocal, book.nameEn, ...(Array.isArray(book.aliases) ? book.aliases : [])];
     for (const raw of candidates) {
       for (const part of String(raw || '').split(/[\s\u200C]+/)) {
         const token = part.replace(/^\d+\.?/, '').trim().toLowerCase();

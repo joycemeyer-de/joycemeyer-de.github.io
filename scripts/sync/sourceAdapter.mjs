@@ -766,11 +766,6 @@ export function syncFromDeArchive(db, sourceDir, options = {}) {
         bodyText = autoCorrectGermanText(ltFixed);
         bodyHtml = sanitizeTextToHtml(bodyText);
       }
-      const aiVideoFixed = contentAutocorrectMap[slug];
-      if (aiVideoFixed?.status === 'done' && typeof aiVideoFixed.body === 'string' && aiVideoFixed.body.trim()) {
-        bodyText = autoCorrectGermanText(aiVideoFixed.body.trim());
-        bodyHtml = sanitizeTextToHtml(bodyText);
-      }
       let contentId;
 
       if (!existing) {
@@ -909,11 +904,6 @@ export function syncFromDeArchive(db, sourceDir, options = {}) {
         bodyText = autoCorrectGermanText(ltFixed);
         bodyHtml = sanitizeTextToHtml(bodyText);
       }
-      const aiVideoFixed = contentAutocorrectMap[slug];
-      if (aiVideoFixed?.status === 'done' && typeof aiVideoFixed.body === 'string' && aiVideoFixed.body.trim()) {
-        bodyText = autoCorrectGermanText(aiVideoFixed.body.trim());
-        bodyHtml = sanitizeTextToHtml(bodyText);
-      }
       let contentId;
 
       if (!existing) {
@@ -961,6 +951,11 @@ export function syncFromDeArchive(db, sourceDir, options = {}) {
         }
       }
 
+      const aiVideoFixed = contentAutocorrectMap[slug];
+      if (aiVideoFixed?.status === 'done' && typeof aiVideoFixed.body === 'string' && aiVideoFixed.body.trim()) {
+        bodyText = autoCorrectGermanText(aiVideoFixed.body.trim());
+        bodyHtml = sanitizeTextToHtml(bodyText);
+      }
       const videoEnrichment = videoEnrichmentMap[video.videoId];
       const aiSummary =
         videoEnrichment?.status === 'done' && typeof videoEnrichment.summary === 'string'
