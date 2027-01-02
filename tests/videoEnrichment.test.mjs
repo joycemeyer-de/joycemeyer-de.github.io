@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { openDatabase, runMigrations } from '../db/database.mjs';
-import { loadVideoEnrichmentMap } from '../scripts/sync/sourceAdapter.mjs';
+import { loadVideoEnrichmentMap, loadContentAutocorrectMap } from '../scripts/sync/sourceAdapter.mjs';
 
 test('video_metadata includes ai_summary column after migrations', () => {
   const db = openDatabase(':memory:');
@@ -38,6 +38,16 @@ test('loadVideoEnrichmentMap reads de_video_enrichment.json when ENRICHMENT_SOUR
     const map = loadVideoEnrichmentMap('de');
     assert.equal(map.abc123?.summary, 'Kurze Zusammenfassung.');
     assert.deepEqual(map.abc123?.bibleRefs, ['Johannes 3,16']);
+
+    fs.writeFileSync(
+      path.join(tmpDir, 'data', 'de_content_autocorrect.json'),
+      JSON.stringify({
+        'd-2027-01-02-1': { title: 'Titel korrigiert', body: 'Text korrigiert.', status: 'done' },
+      }),
+      'utf8'
+    );
+    const acMap = loadContentAutocorrectMap('de');
+    assert.equal(acMap['d-2027-01-02-1']?.title, 'Titel korrigiert');
   } finally {
     if (prev === undefined) delete process.env.ENRICHMENT_SOURCE_DIR;
     else process.env.ENRICHMENT_SOURCE_DIR = prev;

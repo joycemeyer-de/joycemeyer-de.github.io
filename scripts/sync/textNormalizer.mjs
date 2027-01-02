@@ -8,14 +8,33 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const AUTOCORRECT_WORDS_PATH = path.resolve(__dirname, '../../config/autocorrect-words.json');
 
-function loadAutocorrectWords(filePath = AUTOCORRECT_WORDS_PATH) {
+function readJsonDict(filePath) {
   try {
-    if (!fs.existsSync(filePath)) return {};
     const parsed = JSON.parse(fs.readFileSync(filePath, 'utf8'));
     return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
   } catch {
     return {};
   }
+}
+
+function loadAutocorrectWords(filePath = AUTOCORRECT_WORDS_PATH) {
+  const remoteCandidates = [
+    process.env.ENRICHMENT_SOURCE_DIR
+      ? path.join(process.env.ENRICHMENT_SOURCE_DIR, 'data', 'de_autocorrect_words.json')
+      : null,
+    new URL('../../.enrichment-source/data/de_autocorrect_words.json', import.meta.url),
+    new URL('../../../JoyceMeyerAPI/data/de_autocorrect_words.json', import.meta.url),
+  ].filter(Boolean);
+  let remote = {};
+  for (const candidate of remoteCandidates) {
+    const loaded = readJsonDict(candidate);
+    if (Object.keys(loaded).length > 0) {
+      remote = loaded;
+      break;
+    }
+  }
+  const local = fs.existsSync(filePath) ? readJsonDict(filePath) : {};
+  return { ...remote, ...local };
 }
 
 const GERMAN_WORD_DICT = loadAutocorrectWords();
