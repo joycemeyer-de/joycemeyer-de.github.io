@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Delete completed workflow runs older than 7 days
-        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           RETAIN_DAYS: ${{ inputs.retain_days || '7' }}
           KEEP_MINIMUM_RUNS: ${{ inputs.keep_minimum_runs || '5' }}
