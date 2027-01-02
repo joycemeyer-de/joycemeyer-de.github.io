@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-02
 
+- `77772a8` – Merge pull request #372 from joycemeyer-de/docs/ai-autocorrect-readme-and-ops
+- `6b5c817` – docs: document AI content autocorrect cache and word fixes in README and ops docs
 - `ee8b6e7` – Merge pull request #371 from joycemeyer-de/feat/ai-autocorrect-sync
 - `f9e10a6` – Integrate JoyceMeyerAPI AI content autocorrect cache and word fixes
 - `a8029ab` – Merge pull request #370 from joycemeyer-de/docs/votd-scraping-and-cron-update
