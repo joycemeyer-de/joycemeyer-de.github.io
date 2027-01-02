@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-02
 
+- `a06dc06` – Merge pull request #375 from joycemeyer-de/docs/english-only-comments-rule
+- `43da36b` – docs: add English-only code comments rule
 - `24b8d04` – Merge pull request #374 from joycemeyer-de/docs/english-apiexplorer-comment
 - `ca1cb5e` – Translate apiExplorer.js header comment to English
 - `bad14c4` – Merge pull request #373 from joycemeyer-de/fix/audit-yoy-duplicates-and-bibleparser
