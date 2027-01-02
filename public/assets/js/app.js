@@ -2139,23 +2139,6 @@
       if (mode === 'yoy') {
         const cfD = Math.min(pf.d, daysInMonth(pf.y - 1, pf.m));
         const ctD = Math.min(pt.d, daysInMonth(pt.y - 1, pt.m));
-        return { from: toIso(pf.y - 1, pf.m, cfD), to: toIso(pf.y - 1, pt.m, ctD) };
-      }
-      const msPerDay = 86400000;
-      const t1 = Date.UTC(pf.y, pf.m - 1, pf.d);
-      const t2 = Date.UTC(pt.y, pt.m - 1, pt.d);
-      const span = Math.max(1, Math.round((t2 - t1) / msPerDay) + 1);
-      return { from: addDaysIso(from, -span), to: addDaysIso(from, -1) };
-    }
-
-    function resolveCompareRange(from, to, mode) {
-      if (!from || !to || mode === 'none') return null;
-      const pf = parseIso(from);
-      const pt = parseIso(to);
-      if (!pf || !pt) return null;
-      if (mode === 'yoy') {
-        const cfD = Math.min(pf.d, daysInMonth(pf.y - 1, pf.m));
-        const ctD = Math.min(pt.d, daysInMonth(pt.y - 1, pt.m));
         return { from: toIso(pf.y - 1, pf.m, cfD), to: toIso(pt.y - 1, pt.m, ctD) };
       }
       const msPerDay = 86400000;
@@ -2312,7 +2295,6 @@
       const yearSel = datePopover.querySelector('[data-drp-year]');
       if (monthSel) monthSel.addEventListener('change', () => { viewMonth = Number(monthSel.value); renderDatePopover(); });
       if (yearSel) yearSel.addEventListener('change', () => { viewYear = Number(yearSel.value); renderDatePopover(); });
-      if (typeof window.initCustomSelects === 'function') window.initCustomSelects(datePopover);
       if (typeof window.initCustomSelects === 'function') window.initCustomSelects(datePopover);
       datePopover.querySelectorAll('[data-drp-day]').forEach((btn) => {
         btn.addEventListener('click', () => {
