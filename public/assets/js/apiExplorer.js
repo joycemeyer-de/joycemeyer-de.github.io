@@ -1,5 +1,5 @@
 /**
- * Interaktiver Live-API-Tester für /api/ (Statische JSON-API v1).
+ * Interactive Live API Tester for /api/ (Static JSON API v1).
  */
 (function () {
   const BASE_PATH = document.documentElement.dataset.basePath || '';
